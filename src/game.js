@@ -355,28 +355,7 @@ export class Game {
 			},
 		});
 
-		this.opportunities = new Opportunities(c, {
-
-    onOpen: () => {
-
-        if (!this.paused) {
-            this.pause();
-        }
-
-        this._neutralize();
-        this._syncInput();
-
-        if (document.pointerLockElement) {
-            document.exitPointerLock?.();
-        }
-    },
-
-    onClose: () => {
-        this._syncInput();
-    }
-});
-
-        // ====================================================
+		// ====================================================
         // RECRUITMENT & JOB OPPORTUNITIES
         // ====================================================
 
@@ -586,16 +565,25 @@ export class Game {
 
             this.leaderboard.open();
 
-        } else if (
-            !this.opts.embedded &&
-            !['shift', 'free'].includes(params.get('mode'))
-        ) {
+			 }
 
-            this.openDepartments();
-
+        // Launch only after an intentional play action.
+        if (!this.opts.embedded) {
+            this._listen(document, 'click', (event) => {
+                if (!(event.target instanceof Element)) return;
+                const button = event.target.closest('a[href="#game"], [data-wj-play]');
+                if (!button || event.defaultPrevented || this._disposed || this._starting) return;
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                if (this.leaderboard?.isOpen || this.opportunities?.isOpen ||
+                    this.departmentSelect?.isOpen || this.departmentSelect?.activeDepartment) return;
+                event.preventDefault();
+                this.container.scrollIntoView({ behavior: 'auto', block: 'start' });
+                this.openDepartments();
+            });
         }
 
         return this;
+
     }
 
 	_pixelRatio() {
@@ -1300,6 +1288,7 @@ export class Game {
 			!this._starting &&
 			!this.reported &&
             !this.leaderboard?.isOpen &&
+            !this.opportunities?.isOpen &&
             !this.departmentSelect?.isOpen &&
             !this.departmentSelect?.activeDepartment;
 			
@@ -1436,6 +1425,7 @@ export class Game {
         if (
 			this.departmentSelect?.isOpen ||
             this.departmentSelect?.activeDepartment ||
+            this.leaderboard?.isOpen ||
             this.opportunities?.isOpen
         ) {
             return;
@@ -2003,7 +1993,7 @@ export class Game {
 			event.id === 'park' &&
 			!this.reported
 		) {
-			queueMicrotask(() => { if (!this._disposed && !this.reported && this.sim.tasks.done.has('park')) this._finishShift(); });
+			queueMicrotask(() => { if (!this._disposed && !this.reported && this.sim.tasks.done?.has('park')) this._finishShift(); });
 		}
 	}
 
