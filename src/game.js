@@ -10,9 +10,6 @@ import * as THREE from 'three';
 import { Leaderboard } from './ui/leaderboard.js';
 
 import {
-    submitScore,
-    shareMyScore,
-    getMyProfile,
     supabaseEnabled,
 } from './services/supabase.js';
 
@@ -354,6 +351,14 @@ export class Game {
 			},
 		});
 
+        this.leaderboard = new Leaderboard(c, {
+            onOpen: () => {
+                if (!this.paused) this.pause();
+                this._syncInput();
+            },
+            onClose: () => this._syncInput(),
+        });
+
 		this._listen(
 			this.renderer.domElement,
 			'click',
@@ -465,6 +470,9 @@ export class Game {
 		this.renderer.setAnimationLoop(
 			() => this.frame()
 		);
+        const route = location.pathname.match(/^\/player\/([a-z0-9-]+)\/?$/);
+        if (route) this.leaderboard.openPlayer(route[1]);
+        else if (location.pathname === "/leaderboard") this.leaderboard.open();
 
 		return this;
 	}
@@ -1151,7 +1159,7 @@ export class Game {
 		const active =
 			!this.paused &&
 			!this._starting &&
-			!this.reported;
+			!this.reported && !this.leaderboard?.isOpen;
 
 		const seated =
 			operator?.state === 'seated';
@@ -1841,7 +1849,7 @@ export class Game {
 			event.id === 'park' &&
 			!this.reported
 		) {
-			this._finishShift();
+			queueMicrotask(() => { if (!this._disposed && !this.reported && this.sim.tasks.done.has('park')) this._finishShift(); });
 		}
 	}
 
@@ -1928,6 +1936,7 @@ export class Game {
 		);
 
 		this._addResults();
+		this._brandMenu();
 
 		this._emit({
 			type: 'shift-complete',
@@ -2123,6 +2132,18 @@ export class Game {
 			}
 		};
 
+        const ranked = document.createElement('button');
+        ranked.className = 'fs-btn fs-primary fs-full';
+        ranked.textContent = 'SAVE RANKED SHIFT';
+        const run = {
+            score, certificate: this.lastCert,
+            ...this.sim.tasks.snapshot(),
+            violations: this.sim.safety.violations.length,
+            mode: this.mode,
+        };
+        ranked.onclick = () => this.leaderboard.openSubmission(run);
+        ranked.disabled = !supabaseEnabled || run.mode !== 'shift' || !run.certificate;
+
 		const disclaimer =
 			document.createElement('p');
 
@@ -2140,6 +2161,7 @@ export class Game {
 			scoreDisplay,
 			summary,
 			share,
+            ranked,
 			disclaimer
 		);
 
@@ -2857,6 +2879,22 @@ export class Game {
 			title.textContent = BRAND;
 		}
 
+        const card = this.hud.menu?.querySelector('.fs-card');
+        if (card && !card.querySelector('[data-wj-online]')) {
+            const row = document.createElement('div');
+            row.className = 'fs-row';
+            row.dataset.wjOnline = 'true';
+            for (const [label, action] of [
+                ['GLOBAL LEADERBOARD', () => this.leaderboard.open()],
+                ['MY PLAYER PROFILE', () => this.leaderboard.openAccount()],
+            ]) {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'fs-btn';
+                b.textContent = label; b.onclick = action; row.append(b);
+            }
+            card.append(row);
+        }
+
 		const quality =
 			this.hud.menu?.querySelector(
 				'[data-s="quality"]'
@@ -2936,6 +2974,7 @@ export class Game {
 			cleanup();
 		}
 
+		this.leaderboard?.dispose();
 		this.input?.dispose();
 
 		this.orbit?.dispose();
