@@ -181,28 +181,22 @@ export function cardboard() {
 	const [c, ctx] = canvas(N, N);
 	const r = rng(9);
 	noiseFill(ctx, N, N, '#b48a58', 20, r, 6000, 1);
-	// Carton seams and tape: 3x3 cartons per face.
-	ctx.strokeStyle = 'rgba(80,55,25,0.55)';
-	ctx.lineWidth = 2;
-	for (let k = 1; k < 3; k++) {
-		ctx.beginPath();
-		ctx.moveTo((k * N) / 3, 0);
-		ctx.lineTo((k * N) / 3, N);
-		ctx.moveTo(0, (k * N) / 3);
-		ctx.lineTo(N, (k * N) / 3);
-		ctx.stroke();
-	}
-	ctx.fillStyle = 'rgba(210,190,150,0.6)';
-	for (let k = 0; k < 3; k++) ctx.fillRect(0, (k * N) / 3 + N / 6 - 4, N, 8);
-	// Shipping labels.
-	for (let i = 0; i < 4; i++) {
-		ctx.fillStyle = '#f2f0ea';
-		const x = r() * (N - 40);
-		const y = r() * (N - 30);
-		ctx.fillRect(x, y, 34, 22);
-		ctx.fillStyle = '#222';
-		for (let b = 0; b < 10; b++) ctx.fillRect(x + 3 + b * 3, y + 12, 1 + (b % 3 === 0 ? 1 : 0), 8);
-	}
+	// One carton face: edge shading, centre tape seam and a shipping label.
+	const edge = ctx.createLinearGradient(0, 0, N, 0);
+	edge.addColorStop(0, 'rgba(60,40,15,0.25)');
+	edge.addColorStop(0.08, 'rgba(0,0,0,0)');
+	edge.addColorStop(0.92, 'rgba(0,0,0,0)');
+	edge.addColorStop(1, 'rgba(60,40,15,0.25)');
+	ctx.fillStyle = edge;
+	ctx.fillRect(0, 0, N, N);
+	ctx.fillStyle = 'rgba(220,200,160,0.55)';
+	ctx.fillRect(0, N / 2 - 10, N, 20);
+	ctx.fillStyle = '#f2f0ea';
+	ctx.fillRect(N * 0.58, N * 0.62, 70, 46);
+	ctx.fillStyle = '#222';
+	for (let b = 0; b < 18; b++) ctx.fillRect(N * 0.58 + 6 + b * 3.2, N * 0.62 + 24, b % 3 === 0 ? 2 : 1, 16);
+	ctx.font = 'bold 10px Arial';
+	ctx.fillText('THIS SIDE UP ↑', N * 0.06, N * 0.14);
 	const out = { map: toTexture(c) };
 	cache.set('cardboard', out);
 	return out;

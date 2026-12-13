@@ -50,10 +50,11 @@ function channel(h, w, d, material) {
 	return mesh(g, material);
 }
 
-export function buildForklift(spec, { autonomous = false, label = '' } = {}) {
+export function buildForklift(spec, { autonomous = false, label = '', lib = null } = {}) {
 	const root = new THREE.Group();
 	root.name = 'forklift';
-	const paint = mat(autonomous ? 0x2c6fb7 : PAINT, 0.38, 0.25);
+	// Clearcoated industrial enamel.
+	const paint = new THREE.MeshPhysicalMaterial({ color: autonomous ? 0x2c6fb7 : PAINT, roughness: 0.42, metalness: 0.15, clearcoat: 0.7, clearcoatRoughness: 0.22 });
 	const cw = mat(CW, 0.55, 0.3);
 	const steel = mat(0x5d6166, 0.4, 0.75);
 	const darkSteel = mat(0x26282b, 0.5, 0.6);
@@ -221,8 +222,13 @@ export function buildForklift(spec, { autonomous = false, label = '' } = {}) {
 	lpg.name = 'lpgCylinder';
 	lpg.position.set(rearX + 0.32, 1.42, 0);
 	const cylMat = mat(0xc9ccd0, 0.35, 0.85);
-	const cyl = mesh(new THREE.CapsuleGeometry(0.155, 0.4, 8, 24), cylMat, { rx: Math.PI / 2 });
-	lpg.add(cyl);
+	const real = lib && lib.instance('small_lpg_tank', { height: 0.72 });
+	if (real) {
+		// Upright scan laid on its side, valve end towards +Z.
+		real.rotation.x = Math.PI / 2;
+		real.position.z = -0.36;
+		lpg.add(real);
+	} else lpg.add(mesh(new THREE.CapsuleGeometry(0.155, 0.4, 8, 24), cylMat, { rx: Math.PI / 2 }));
 	const valve = new THREE.Group();
 	valve.position.set(0, 0.0, 0.38);
 	valve.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 12), mat(0xb08d3a, 0.3, 0.9), { rx: Math.PI / 2 }));

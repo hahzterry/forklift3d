@@ -32,7 +32,7 @@ function mats() {
 	M.rackBeam = new THREE.MeshStandardMaterial({ color: 0xe8661c, roughness: 0.45, metalness: 0.3 });
 	M.yellow = new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.5 });
 	M.paintYellow = new THREE.MeshStandardMaterial({ color: 0xf0c419, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 });
-	M.paintWhite = new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 });
+	M.paintWhite = new THREE.MeshStandardMaterial({ color: 0xd8d8d2, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: -2 });
 	M.paintGreen = new THREE.MeshStandardMaterial({ color: 0x2f9e54, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 });
 	M.paintRed = new THREE.MeshStandardMaterial({ color: 0xc8302a, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 });
 	M.hazard = new THREE.MeshStandardMaterial({ map: hazard().map, roughness: 0.6 });
@@ -117,6 +117,7 @@ export class WarehouseView {
 		f.position.set((b.minX + b.maxX) / 2, 0, (b.minZ + b.maxZ) / 2);
 		f.receiveShadow = true;
 		this.group.add(f);
+		this.floorMesh = f;
 
 		// Painted lines.
 		const lines = [];
@@ -246,10 +247,11 @@ export class WarehouseView {
 			m.receiveShadow = true;
 			m.castShadow = shadow;
 			this.group.add(m);
+			return m;
 		};
-		addM(inner, M.wallUpper);
-		addM(lower, M.wallLower);
-		addM(outer, M.exterior);
+		this.wallInner = addM(inner, M.wallUpper);
+		this.wallLower = addM(lower, M.wallLower);
+		this.wallOuter = addM(outer, M.exterior);
 		// Wall thickness tops/door jambs are hidden by the roof; door frames get jamb guards.
 		for (const d of L.docks) {
 			for (const s of [-1, 1]) this.group.add(box(0.15, 1.2, 0.15, M.yellow, d.x + s * (d.doorWidth / 2 + 0.1), 0.6, b.minZ + 0.1));
@@ -285,6 +287,9 @@ export class WarehouseView {
 		for (const z of zs) for (let x = b.minX + 4; x < b.maxX; x += 8) fixtures.push(geomBox(0.5, 0.06, 1.2, x, b.height - 1.6, z));
 		const fm = new THREE.Mesh(mergeGeometries(fixtures), M.lightPanel);
 		this.group.add(fm);
+		this.fixtureMesh = fm;
+		this.fixturePositions = [];
+		for (const z of zs) for (let x = b.minX + 4; x < b.maxX; x += 8) this.fixturePositions.push([x, b.height - 1.6, z]);
 		const sky = [];
 		for (let x = b.minX + 8; x < b.maxX; x += 16) for (const z of [-15, 0, 15]) sky.push(geomBox(1.2, 0.02, 2.4, x, b.height - 0.02, z));
 		this.group.add(new THREE.Mesh(mergeGeometries(sky), M.skylight));
@@ -641,6 +646,7 @@ export class WarehouseView {
 		court.position.set((tc.minX + tc.maxX) / 2, tc.y, (tc.minZ + tc.maxZ) / 2);
 		court.receiveShadow = true;
 		this.group.add(court);
+		this.courtMesh = court;
 		// Parking stripes for trailers.
 		const stripes = [];
 		for (let x = -20; x <= 20; x += 3.7) {
@@ -657,6 +663,7 @@ export class WarehouseView {
 		apron.position.set((ap.minX + ap.maxX) / 2, 0, (ap.minZ + ap.maxZ) / 2);
 		apron.receiveShadow = true;
 		this.group.add(apron);
+		this.apronMesh = apron;
 		// Retaining wall between apron and truck court.
 		this.group.add(box(0.3, DOCK_HEIGHT + 1, ap.maxZ - ap.minZ, M.tiltUp, ap.minX + 0.15, -DOCK_HEIGHT / 2 + 0.5, (ap.minZ + ap.maxZ) / 2));
 		// Grass beyond.

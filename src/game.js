@@ -1,6 +1,14 @@
 // The browser game: sim + renderer + cameras + input + HUD + audio.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { AssetLibrary } from './render/assets.js';
+import { dressWarehouse, drumLoadGeometry } from './render/dressing.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { Sim } from './sim/world.js';
@@ -47,9 +55,9 @@ export class Game {
 		this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.quality === 'high' ? 2 : this.quality === 'medium' ? 1.5 : 1));
 		this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-		this.renderer.toneMappingExposure = 1.0;
+		this.renderer.toneMappingExposure = 1.15;
 		this.renderer.shadowMap.enabled = this.quality !== 'low';
-		this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+		this.renderer.shadowMap.type = THREE.PCFShadowMap;
 		c.appendChild(this.renderer.domElement);
 		this.renderer.domElement.className = 'fs-canvas';
 		this.renderer.domElement.tabIndex = 0;
@@ -59,6 +67,16 @@ export class Game {
 		const pmrem = new THREE.PMREMGenerator(this.renderer);
 		this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 		this.scene.environmentIntensity = 0.55;
+		// Scanned materials, warehouse HDRI and real props (all optional).
+		const loading = document.getElementById('loading');
+		this.lib = new AssetLibrary(this.renderer, (f) => {
+			if (loading) loading.textContent = `Loading the warehouse… ${Math.round(f * 100)}%`;
+		});
+		await this.lib.loadAll();
+		if (this.lib.env) {
+			this.scene.environment = this.lib.env;
+			this.scene.environmentIntensity = 0.85;
+		}
 		this._lights();
 		this._sky();
 
@@ -78,11 +96,12 @@ export class Game {
 		addEventListener('pointerdown', () => this.audio.start(), { once: true });
 		this._resize = () => this.resize();
 		addEventListener('resize', this._resize);
+		this._setupPost();
 		this.resize();
 
 		await this.newRun('preview');
 		this.paused = true;
-		this.clock = new THREE.Clock();
+		this.clock = new THREE.Timer();
 		this.renderer.setAnimationLoop(() => this.frame());
 		return this;
 	}
@@ -120,10 +139,13 @@ export class Game {
 		this.scene.add(this.world);
 		const wv = new WarehouseView(this.world, sim.layout);
 		this.warehouse = wv;
+		if (this.lib) dressWarehouse(wv, this.lib, sim.layout);
 		this.trucks = new Map();
 		for (const t of sim.trucks.values()) this._addTruckView(t);
 		const snaps = [...sim.pallets.values()].map((p) => this._palletSnap(p));
 		this.pallets = new PalletsView(this.world, snaps);
+		const drums = this.lib && drumLoadGeometry(this.lib);
+		if (drums) this.pallets.setLoadGeometry('drums', drums);
 		this.avatar = buildPerson();
 		this.world.add(this.avatar);
 		this.peds = sim.pedestrians.map(() => {
@@ -131,13 +153,13 @@ export class Game {
 			this.world.add(p);
 			return p;
 		});
-		this.carried = buildCylinder();
+		const cyl = () => (this.lib && this.lib.instance('small_lpg_tank', { height: 0.72 })) || buildCylinder();
+		this.carried = cyl();
 		this.carried.visible = false;
 		this.world.add(this.carried);
 		this.cageCyl = [];
 		for (let i = 0; i < 8; i++) {
-			const cy = buildCylinder();
-			cy.rotation.z = Math.PI / 2;
+			const cy = cyl();
 			this.world.add(cy);
 			this.cageCyl.push(cy);
 		}
@@ -148,7 +170,7 @@ export class Game {
 	}
 
 	_addTruckView(t) {
-		const parts = buildForklift(t.spec, { autonomous: t.autonomous, label: t.id });
+		const parts = buildForklift(t.spec, { autonomous: t.autonomous, label: t.id, lib: this.lib });
 		this.world.add(parts.root);
 		this.trucks.set(t.id, parts);
 		return parts;
@@ -161,7 +183,7 @@ export class Game {
 	}
 
 	_lights() {
-		const hemi = new THREE.HemisphereLight(0xe8eef5, 0x5a554d, 0.9);
+		const hemi = new THREE.HemisphereLight(0xeef2f7, 0x6a655c, 1.1);
 		this.scene.add(hemi);
 		const sun = new THREE.DirectionalLight(0xfff2e0, 2.2);
 		sun.position.set(30, 60, 20);
@@ -176,6 +198,7 @@ export class Game {
 		sun.shadow.camera.far = 140;
 		sun.shadow.bias = -0.0004;
 		sun.shadow.normalBias = 0.03;
+		sun.shadow.radius = 3;
 		this.scene.add(sun);
 		this.scene.add(sun.target);
 		this.sun = sun;
@@ -202,10 +225,31 @@ export class Game {
 		this.scene.fog = new THREE.Fog(0xcfd6dd, 120, 600);
 	}
 
+	_setupPost() {
+		this.composer = null;
+		if (this.quality === 'low') return;
+		const c = new EffectComposer(this.renderer);
+		c.addPass(new RenderPass(this.scene, this.camera));
+		if (this.quality === 'high') {
+			const ao = new GTAOPass(this.scene, this.camera, 512, 512);
+			ao.output = GTAOPass.OUTPUT.Default;
+			ao.blendIntensity = 0.9;
+			ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1, samples: 12 });
+			c.addPass(ao);
+			this.aoPass = ao;
+		}
+		this.bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.28, 0.45, 1.6); // only true emitters bloom
+		c.addPass(this.bloom);
+		c.addPass(new OutputPass());
+		c.addPass(new SMAAPass());
+		this.composer = c;
+	}
+
 	resize() {
 		const w = this.container.clientWidth || innerWidth;
 		const h = this.container.clientHeight || innerHeight;
 		this.renderer.setSize(w, h);
+		if (this.composer) this.composer.setSize(w, h);
 		this.camera.aspect = w / h;
 		this.camera.updateProjectionMatrix();
 	}
@@ -217,6 +261,8 @@ export class Game {
 			this.quality = v;
 			this.renderer.shadowMap.enabled = v !== 'low';
 			this.renderer.setPixelRatio(Math.min(devicePixelRatio, v === 'high' ? 2 : v === 'medium' ? 1.5 : 1));
+			this._setupPost();
+			this.resize();
 		}
 	}
 
@@ -250,6 +296,7 @@ export class Game {
 	// ---- frame --------------------------------------------------------------
 
 	frame() {
+		this.clock.update();
 		const dt = Math.min(0.05, this.clock.getDelta());
 		this.time += dt;
 		const sim = this.sim;
@@ -444,7 +491,7 @@ export class Game {
 		this.carried.visible = !!(op.carrying && op.carrying.kind === 'cylinder');
 		if (this.carried.visible) {
 			const fwd = { x: Math.cos(op.yaw), z: -Math.sin(op.yaw) };
-			this.carried.position.set(op.position[0] + fwd.x * 0.45, op.position[1] + 1.0, op.position[2] + fwd.z * 0.45);
+			this.carried.position.set(op.position[0] + fwd.x * 0.45, op.position[1] + 0.85, op.position[2] + fwd.z * 0.45);
 			this.carried.rotation.set(0, op.yaw, Math.PI / 2);
 		}
 		const cage = sim.layout.propaneCage;
@@ -455,11 +502,11 @@ export class Game {
 				if (!cy) return;
 				cy.visible = !!id;
 				cy.position.set(cage.x - cage.width / 2 + 0.35 + i * 0.5, y, cage.z);
-				cy.rotation.set(Math.PI / 2, 0, 0);
+				cy.rotation.set(0, i * 0.7, 0);
 			});
 		};
-		place(snap.lpg.cage.full, 1.15);
-		place(snap.lpg.cage.empty, 0.2);
+		place(snap.lpg.cage.full, 0.98);
+		place(snap.lpg.cage.empty, 0.05);
 		for (; k < this.cageCyl.length; k++) this.cageCyl[k].visible = false;
 
 		this._camera(dt, snap);
@@ -487,7 +534,8 @@ export class Game {
 			{ ...snap, interactables: op.state === 'foot' ? sim.interactables().map((i) => ({ id: i.id, label: i.label })) : [] },
 			{ truck: pt, seated: op.state === 'seated', onFoot: op.state === 'foot', camMode: this.camMode },
 		);
-		this.renderer.render(this.scene, this.camera);
+		if (this.composer) this.composer.render(dt);
+		else this.renderer.render(this.scene, this.camera);
 	}
 
 	_camera(dt, snap) {

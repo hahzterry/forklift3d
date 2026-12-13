@@ -53,7 +53,7 @@ export class PalletsView {
 			bags: new THREE.MeshStandardMaterial({ color: 0xe9e3d6, roughness: 0.95 }),
 			blocks: new THREE.MeshStandardMaterial({ color: 0x9a9a96, roughness: 1 }),
 		};
-		const loadGeo = { cartons: unitBox, drums, bags, blocks: unitBox };
+		const loadGeo = { cartons: cartonStack(P), drums, bags, blocks: blockStack(P) };
 		this.loadMeshes = {};
 		for (const type of Object.keys(loadMats)) {
 			const m = new THREE.InstancedMesh(loadGeo[type], loadMats[type], n);
@@ -72,6 +72,14 @@ export class PalletsView {
 		this._s = new THREE.Vector3(1, 1, 1);
 		this._assign(palletSnaps);
 		this.update(palletSnaps, true);
+	}
+
+	/** Swap the geometry/material used for one load type (e.g. real barrels). */
+	setLoadGeometry(type, { geometry, material }) {
+		const m = this.loadMeshes[type];
+		if (!m) return;
+		m.geometry = geometry;
+		m.material = material;
 	}
 
 	_assign(snaps) {
@@ -207,4 +215,36 @@ export function buildCylinder() {
 	valve.position.y = 0.38;
 	g.add(valve);
 	return g;
+}
+
+/** 3 x 2 cartons per layer, 3 layers, small gaps; unit height (scaled by load height). */
+function cartonStack(P) {
+	const L = P.length * 0.96;
+	const W = P.width * 0.96;
+	const nx = 3;
+	const nz = 2;
+	const ny = 3;
+	const gap = 0.006;
+	const g = [];
+	for (let y = 0; y < ny; y++) {
+		for (let x = 0; x < nx; x++) {
+			for (let z = 0; z < nz; z++) {
+				const bw = L / nx - gap;
+				const bd = W / nz - gap;
+				const bh = 1 / ny - gap / 2;
+				const jitter = ((x * 7 + z * 13 + y * 5) % 5) * 0.002;
+				g.push(new THREE.BoxGeometry(bw - jitter, bh, bd - jitter).translate(-L / 2 + (x + 0.5) * (L / nx), (y + 0.5) / ny, -W / 2 + (z + 0.5) * (W / nz)));
+			}
+		}
+	}
+	return mergeGeometries(g);
+}
+
+/** Concrete block cubes: 4 x 3 per layer, 4 layers, unit height. */
+function blockStack(P) {
+	const L = P.length * 0.95;
+	const W = P.width * 0.95;
+	const g = [];
+	for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) for (let z = 0; z < 3; z++) g.push(new THREE.BoxGeometry(L / 4 - 0.01, 0.25 - 0.004, W / 3 - 0.01).translate(-L / 2 + (x + 0.5) * (L / 4), (y + 0.5) * 0.25, -W / 2 + (z + 0.5) * (W / 3)));
+	return mergeGeometries(g);
 }

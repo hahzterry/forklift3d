@@ -6,3 +6,4 @@ dist/
 .env.*
 keys/
 *.secret.json
+assets-raw/
