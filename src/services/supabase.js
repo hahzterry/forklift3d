@@ -2850,8 +2850,41 @@ export async function checkOnlineServices() {
 /* =========================================================
    DEFAULT SERVICE EXPORT
    ========================================================= */
+/* =========================================================
+   RECRUITER AUTHENTICATION & CHECKOUT COMPATIBILITY
+   ========================================================= */
+
+export async function signInRecruiter(
+    email,
+    publicId = null
+) {
+
+    return signIn(email, {
+
+        recruit: publicId,
+
+        dashboard: publicId
+            ? undefined
+            : 'recruiter'
+    });
+}
+
+export async function createRecruiterCheckout(
+    publicIdOrValues,
+    values = {}
+) {
+
+    return createRecruitmentCheckout(
+        publicIdOrValues,
+        values
+    );
+} 
 
 export default {
+
+    signInRecruiter,
+
+    createRecruiterCheckout,
 
     supabase,
 
