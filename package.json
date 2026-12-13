@@ -1,0 +1,59 @@
+{
+  "name": "@nirholas/forklift-simulator",
+  "version": "0.1.0",
+  "description": "Forklift Simulator 3D: realistic browser forklift game with a headless physics core, an MCP server for AI agents, autonomous fleet swarms and post-quantum signed operator records.",
+  "type": "module",
+  "main": "./src/embed.js",
+  "exports": {
+    ".": "./src/embed.js",
+    "./sim": "./src/sim/index.js",
+    "./mcp": "./mcp/server.mjs"
+  },
+  "bin": {
+    "forklift-simulator-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "src",
+    "mcp",
+    "public",
+    "index.html",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "mcpName": "io.github.nirholas/forklift-simulator",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/",
+    "mcp": "node mcp/server.mjs"
+  },
+  "keywords": [
+    "forklift simulator",
+    "forklift game",
+    "warehouse simulator",
+    "three.js",
+    "rapier",
+    "mcp",
+    "ai agents",
+    "swarm",
+    "post-quantum",
+    "ml-dsa"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/forklift-simulator.git"
+  },
+  "homepage": "https://nirholas.github.io/forklift-simulator/",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@noble/post-quantum": "^0.8.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
