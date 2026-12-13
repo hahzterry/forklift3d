@@ -62,6 +62,7 @@ export class Sim {
 		this.tasks = new Tasks(this);
 		this.pedestrians = this.settings.pedestrians ? makePedestrians(this.layout) : [];
 		this.fleet = null;
+		this.pilots = []; // extra autopilots (MCP high-level tools, scripts)
 		this.recorder = null;
 		this.world.step(this.eventQueue); // settle contact graph
 	}
@@ -206,6 +207,18 @@ export class Sim {
 			t.parkingBrake = false;
 		}
 		return t;
+	}
+
+	/**
+	 * Free-drive setup: PPE on, inspection and paperwork skipped. Recorded, so
+	 * replays reproduce it.
+	 */
+	applyFreeMode() {
+		Object.assign(this.operator.ppe, { gloves: true, glasses: true });
+		for (const id of ['ppe', 'inspect']) this.tasks.done.set(id, 0);
+		this.safety.inspectionNeeded = false;
+		this.setup = [...(this.setup || []), 'free'];
+		if (this.recorder) this.recorder.setup = this.setup;
 	}
 
 	get playerTruck() {
@@ -483,6 +496,7 @@ export class Sim {
 	step() {
 		const dt = DT;
 		if (this.fleet) this.fleet.preStep(dt);
+		for (const p of this.pilots) p.preStep(dt);
 		for (const t of this.trucks.values()) t.preStep(dt);
 		this.operator.step(dt);
 		this._updateDoors(dt);

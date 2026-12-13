@@ -195,7 +195,7 @@ export class Autopilot {
 			}
 			if (t.direction !== 'F') {
 				if (Math.abs(t.speed) > 0.1) return this._ctl({ accelerator: 0, brake: 1 });
-				t.setDirection('F');
+				this.sim.command('direction', { truck: t.id, direction: 'F' });
 			}
 			const want = Math.sign(err);
 			const atLock = Math.abs(t.steerAngle) > t.spec.maxSteerAngle * 0.9 && Math.sign(t.steerAngle) === want;
@@ -213,7 +213,7 @@ export class Autopilot {
 				this._ctl({ accelerator: 0, brake: 1 });
 				return;
 			}
-			t.setDirection(s.reverse ? 'R' : 'F');
+			this.sim.command('direction', { truck: t.id, direction: s.reverse ? 'R' : 'F' });
 		}
 		const pts = s.points;
 		// Project onto the path (monotonic segment index), then look ahead along it.

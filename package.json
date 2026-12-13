@@ -15,17 +15,21 @@
   "files": [
     "src",
     "mcp",
-    "public",
     "index.html",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "llms.txt",
+    "server.json"
   ],
   "mcpName": "io.github.nirholas/forklift-simulator",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test test/",
+    "test": "node --test test/sim.test.mjs",
+    "test:fleet": "node --test test/fleet.test.mjs",
+    "test:e2e": "node test/mcp.e2e.mjs",
+    "test:all": "node --test test/ && node test/mcp.e2e.mjs",
     "mcp": "node mcp/server.mjs"
   },
   "keywords": [
@@ -55,6 +59,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "vite": "^8.4.2"
   }
 }

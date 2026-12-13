@@ -12,6 +12,7 @@ export class Recorder {
 		this.settings = { ...sim.settings };
 		this.startTick = sim.tick;
 		this.inputs = [];
+		this.setup = sim.setup ? [...sim.setup] : [];
 		this._lastLook = null;
 	}
 	controls(tick, truck, partial) {
@@ -31,7 +32,7 @@ export class Recorder {
 		this.inputs.push([tick, 'x', name, { ...args }]);
 	}
 	toJSON(endTick) {
-		return { v: 1, game: 'forklift-simulator', seed: this.seed, settings: this.settings, startTick: this.startTick, endTick, inputs: this.inputs };
+		return { v: 1, game: 'forklift-simulator', seed: this.seed, settings: this.settings, setup: this.setup, startTick: this.startTick, endTick, inputs: this.inputs };
 	}
 }
 
@@ -64,6 +65,7 @@ const round = (v) => Math.round(v * 100) / 100;
 /** Re-run a recording headlessly and return its outcome. */
 export async function replay(rec, { onProgress } = {}) {
 	const sim = await Sim.create({ seed: rec.seed, settings: rec.settings });
+	if ((rec.setup || []).includes('free')) sim.applyFreeMode();
 	let i = 0;
 	const inputs = rec.inputs;
 	while (sim.tick < rec.endTick) {

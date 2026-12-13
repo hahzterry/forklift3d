@@ -94,9 +94,8 @@ export class Game {
 		const sim = await Sim.create({ seed: this.opts.seed, settings });
 		if (mode === 'free') {
 			// Skip the paperwork: gear up, inspected, ready to go.
-			Object.assign(sim.operator.ppe, { gloves: true, glasses: true });
-			for (const ip of sim.tasks.objectives) if (ip.id === 'ppe' || ip.id === 'inspect' || ip.id === 'lpg') sim.tasks.done.set(ip.id, 0);
-			sim.safety.inspectionNeeded = false;
+			this.recorder = record(sim);
+			sim.applyFreeMode();
 			const e = sim.playerTruck.entryPointWorld();
 			sim.operator.body.setTranslation({ x: e.x - 0.6, y: 1, z: e.z - 0.4 }, true);
 			sim.operator.yaw = sim.playerTruck.yaw + Math.PI / 2;
@@ -104,7 +103,7 @@ export class Game {
 		if (this.opts.fleet > 0) new Fleet(sim, { count: Math.min(6, this.opts.fleet) });
 		this._setSim(sim);
 		if (mode === 'shift' || mode === 'free') {
-			this.recorder = record(sim);
+			if (!this.recorder || this.recorder !== sim.recorder) this.recorder = record(sim);
 			this.paused = false;
 			this.hud.hideMenu();
 			this.input.requestLock();
