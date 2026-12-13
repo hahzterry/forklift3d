@@ -199,6 +199,7 @@ export class Sim {
 		const t = new Forklift(this, spec, { id, position, yaw, autonomous });
 		this.trucks.set(id, t);
 		if (autonomous) {
+			if (spec.fuel === 'lpg' && this.lpg && !this.lpg.mountOf(t)) this.lpg.mountInitial(t, 1);
 			t.key = 'on';
 			t.engine = 'running';
 			t.rpm = spec.idleRpm;
@@ -608,6 +609,7 @@ export class Sim {
 			tasks: this.tasks.snapshot(),
 			pedestrians: this.pedestrians.map((p) => ({ id: p.id, position: [p.x, 0, p.z], yaw: p.yaw, walking: p.walking })),
 			interactables: this.interactables().map((i) => ({ id: i.id, label: i.label, group: i.group, distance: Math.round(i.d * 100) / 100 })),
+			fleet: this.fleet ? this.fleet.snapshot() : null,
 		};
 	}
 }

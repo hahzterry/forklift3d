@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { Sim } from './sim/world.js';
+import { Fleet } from './sim/fleet.js';
 import { record } from './sim/replay.js';
 import { WarehouseView } from './render/warehouse.js';
 import { buildForklift, poseForklift, poseLpg } from './render/forkliftMesh.js';
@@ -100,6 +101,7 @@ export class Game {
 			sim.operator.body.setTranslation({ x: e.x - 0.6, y: 1, z: e.z - 0.4 }, true);
 			sim.operator.yaw = sim.playerTruck.yaw + Math.PI / 2;
 		}
+		if (this.opts.fleet > 0) new Fleet(sim, { count: Math.min(6, this.opts.fleet) });
 		this._setSim(sim);
 		if (mode === 'shift' || mode === 'free') {
 			this.recorder = record(sim);

@@ -4,3 +4,6 @@ export { TRUCKS, LPG_PNEUMATIC_25, LPG_CUSHION_25, LPG_CYLINDER, PALLET, derated
 export { RULES } from './safety.js';
 export { INSPECTION_POINTS, OPERATIONAL_CHECKS } from './tasks.js';
 export { buildLayout } from './layout.js';
+export { Fleet, ELECTRIC_25 } from './fleet.js';
+export { Autopilot } from './autopilot.js';
+export { record, replay, outcome, Recorder } from './replay.js';
