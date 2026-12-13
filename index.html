@@ -1,4650 +1,3462 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 
-    <meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warehouse Jobz Simulator | Clock In. Level Up.</title>
 
-    <title>Warehouse Jobz | Play. Train. Rank. Get Hired.</title>
+<meta name="description"
+      content="Play Warehouse Jobz Simulator free. Drive forklifts, complete warehouse missions, earn XP, compete on leaderboards and get discovered by recruiters.">
 
-    <meta name="description"
-          content="Warehouse Jobz connects warehouse applicants, recruiters and employers through interactive warehouse simulations, skills-based candidate profiles and secure recruitment introductions. Play free, demonstrate your skills and get discovered.">
+<meta name="keywords"
+      content="warehouse simulator, forklift game, forklift simulator, warehouse jobs, order picking game, warehouse recruitment, warehouse hiring">
 
-    <meta name="keywords"
-          content="warehouse jobs, warehouse hiring, warehouse staffing, warehouse recruitment, forklift jobs, order picker jobs, warehouse simulator, forklift simulator, warehouse skills assessment, warehouse employment, logistics recruitment, warehouse workers, distribution center staffing, skills based hiring">
+<meta name="theme-color" content="#080910">
+<meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link rel="canonical"
-          href="https://warehousejobz.com/">
+<link rel="canonical" href="https://warehousejobz.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
-    <meta name="theme-color"
-          content="#0d1014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent">
 
-    <meta name="apple-mobile-web-app-capable"
-          content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Warehouse Jobz">
+<meta property="og:title"
+      content="Warehouse Jobz — Clock In. Level Up.">
+<meta property="og:description"
+      content="Play free. Complete warehouse missions. Rank up. Get discovered.">
+<meta property="og:url" content="https://warehousejobz.com/">
+<meta property="og:image" content="https://warehousejobz.com/og.jpg">
 
-    <meta name="apple-mobile-web-app-status-bar-style"
-          content="black-translucent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title"
+      content="Warehouse Jobz Simulator">
+<meta name="twitter:description"
+      content="Your next warehouse career starts with a game.">
+<meta name="twitter:image"
+      content="https://warehousejobz.com/og.jpg">
 
-    <meta name="robots"
-          content="index, follow, max-image-preview:large">
-
-    <!-- OPEN GRAPH -->
-
-    <meta property="og:type"
-          content="website">
-
-    <meta property="og:site_name"
-          content="Warehouse Jobz">
-
-    <meta property="og:title"
-          content="Warehouse Jobz — Don't Just Apply. Prove Your Skills.">
-
-    <meta property="og:description"
-          content="The warehouse talent marketplace powered by interactive simulations. Applicants play free. Recruiters discover talent. Employers build stronger teams.">
-
-    <meta property="og:url"
-          content="https://warehousejobz.com/">
-
-    <meta property="og:image"
-          content="https://warehousejobz.com/og.jpg">
-
-    <!-- SOCIAL MEDIA -->
-
-    <meta name="twitter:card"
-          content="summary_large_image">
-
-    <meta name="twitter:title"
-          content="Warehouse Jobz — Play. Train. Rank. Get Hired.">
-
-    <meta name="twitter:description"
-          content="Demonstrate your warehouse skills, build your Skills Passport and connect with employers.">
-
-    <meta name="twitter:image"
-          content="https://warehousejobz.com/og.jpg">
-
-    <link rel="icon"
-          href="/favicon.svg"
-          type="image/svg+xml">
-
-    <link rel="manifest"
-          href="/manifest.webmanifest">
-
-    <link rel="alternate"
-          type="text/plain"
-          title="llms.txt"
-          href="/llms.txt">
-
-    <!-- STRUCTURED DATA -->
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Organization",
-                "@id": "https://warehousejobz.com/#organization",
-                "name": "Warehouse Jobz",
-                "url": "https://warehousejobz.com/",
-                "description": "A warehouse talent marketplace connecting applicants, recruiters and employers through interactive simulations and skills-based recruitment."
-            },
-            {
-                "@type": "WebSite",
-                "@id": "https://warehousejobz.com/#website",
-                "name": "Warehouse Jobz",
-                "url": "https://warehousejobz.com/",
-                "publisher": {
-                    "@id": "https://warehousejobz.com/#organization"
-                },
-                "inLanguage": "en-US"
-            },
-            {
-                "@type": "WebApplication",
-                "@id": "https://warehousejobz.com/#simulator",
-                "name": "Warehouse Jobz Simulator",
-                "url": "https://warehousejobz.com/",
-                "applicationCategory": "GameApplication",
-                "operatingSystem": "Web browser",
-                "browserRequirements": "JavaScript and WebGL",
-                "description": "Interactive warehouse simulations designed to help applicants practice warehouse operations, demonstrate simulation performance and build a Skills Passport.",
-                "isAccessibleForFree": true,
-                "offers": {
-                    "@type": "Offer",
-                    "price": "0",
-                    "priceCurrency": "USD",
-                    "description": "Free applicant gameplay"
-                },
-                "publisher": {
-                    "@id": "https://warehousejobz.com/#organization"
-                }
-            },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "What is Warehouse Jobz?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Warehouse Jobz is a warehouse talent marketplace that combines interactive simulations, skills profiles and consent-based recruitment introductions."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Is Warehouse Jobz free for applicants?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Yes. Applicants can play available simulations, create a player profile and participate in recruitment without paying an introduction fee."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How much does it cost recruiters?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "The standard candidate introduction fee is $19.99 USD. Candidate contact access requires confirmed payment and candidate acceptance."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Can recruiters see my personal information?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Public recruitment profiles are designed to use anonymous player IDs. Private contact information is shared only through an authorized introduction after candidate consent."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Does Warehouse Jobz provide forklift certification?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Warehouse Jobz is a simulation and recruitment discovery platform, not an operator certification provider or substitute for required workplace training."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Does playing guarantee employment?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Simulation participation provides an additional opportunity to demonstrate skills and connect with employers. Employment decisions remain with the employer."
-                        }
-                    }
-                ]
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://warehousejobz.com/#organization",
+            "name": "Warehouse Jobz",
+            "url": "https://warehousejobz.com/"
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://warehousejobz.com/#website",
+            "name": "Warehouse Jobz",
+            "url": "https://warehousejobz.com/"
+        },
+        {
+            "@type": "WebApplication",
+            "@id": "https://warehousejobz.com/#simulator",
+            "name": "Warehouse Jobz Simulator",
+            "url": "https://warehousejobz.com/",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web browser",
+            "browserRequirements": "JavaScript and WebGL",
+            "isAccessibleForFree": true,
+            "description": "A warehouse simulation game with interactive missions, competitive rankings and consent-based recruitment.",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
             }
-        ]
+        }
+    ]
+}
+</script>
+
+<style>
+
+/* =========================================================
+   WAREHOUSE JOBZ
+   CINEMATIC ARCADE EDITION
+   ========================================================= */
+
+:root {
+
+    color-scheme: dark;
+
+    --black: #080910;
+    --dark: #0d0e17;
+    --panel: #141520;
+    --panel-light: #202131;
+
+    --yellow: #ffd32a;
+    --gold: #ffb800;
+    --orange: #ff7849;
+    --pink: #ff438f;
+    --purple: #8755ff;
+    --blue: #38d9ff;
+    --green: #49ef98;
+
+    --white: #ffffff;
+    --muted: #a7aabd;
+    --border: #36384b;
+
+    --display:
+        Impact,
+        Haettenschweiler,
+        "Arial Narrow Bold",
+        sans-serif;
+
+    --body:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --sunset:
+        linear-gradient(
+            135deg,
+            #ffb347,
+            #ff7849 30%,
+            #ff438f 65%,
+            #8755ff
+        );
+
+    --gold-gradient:
+        linear-gradient(
+            135deg,
+            #fff08a,
+            #ffd32a 45%,
+            #ffb800
+        );
+
+    --width: 1440px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font: 15px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.wj-page-content {
+    min-width: 0;
+}
+
+.arcade-container {
+    width: min(var(--width), calc(100% - 64px));
+    margin-inline: auto;
+}
+
+.arcade-section {
+    padding: 80px 0;
+    scroll-margin-top: 20px;
+}
+
+.arcade-section-dark {
+    background: #0d0e17;
+    border-block: 1px solid var(--border);
+}
+
+.arcade-kicker {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+}
+
+.arcade-heading {
+    margin-bottom: 30px;
+}
+
+.arcade-heading h2 {
+    margin: 8px 0 12px;
+    font-family: var(--display);
+    font-size: clamp(38px, 6vw, 76px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.arcade-heading h2 span {
+    color: var(--yellow);
+}
+
+.arcade-heading p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted);
+}
+
+.arcade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.arcade-header {
+    position: relative;
+    z-index: 20;
+    background: #080910;
+    border-bottom: 1px solid var(--border);
+}
+
+.arcade-header::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: var(--sunset);
+}
+
+.arcade-header-inner {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 14px;
+}
+
+.arcade-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: 27px;
+    font-style: italic;
+    line-height: .95;
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+}
+
+.arcade-logo strong {
+    color: var(--yellow);
+    font-size: 36px;
+}
+
+.arcade-logo small {
+    margin-top: 8px;
+    color: var(--muted);
+    font: 800 8px var(--body);
+    letter-spacing: .28em;
+}
+
+.arcade-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.arcade-nav-link {
+    color: #d1d3df;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .2s ease;
+}
+
+.arcade-nav-link:hover {
+    color: var(--yellow);
+}
+
+/* =========================================================
+   ARCADE BUTTONS
+   ========================================================= */
+
+.arcade-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 48px;
+    padding: 12px 22px;
+
+    border: 1px solid #494b61;
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #282a3c,
+            #151622
+        );
+
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #0008;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.arcade-btn:hover {
+    border-color: var(--yellow);
+    transform: translateY(-3px);
+}
+
+.arcade-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.arcade-btn-primary {
+    background: var(--gold-gradient);
+    border-color: #ffe879;
+    color: #111;
+
+    box-shadow:
+        0 5px 0 #9d7600,
+        0 10px 35px #ffd32a20;
+}
+
+.arcade-btn-primary:hover {
+    box-shadow:
+        0 5px 0 #9d7600,
+        0 0 35px #ffd32a45;
+}
+
+.arcade-btn-green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #08140e;
+    box-shadow: 0 4px 0 #19814a;
+}
+
+.arcade-btn-large {
+    min-height: 64px;
+    padding: 16px 34px;
+    font-size: 15px;
+}
+
+.arcade-btn-full {
+    width: 100%;
+}
+
+/* =========================================================
+   CINEMATIC HERO
+   ========================================================= */
+
+.arcade-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 680px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 90px 0 65px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 15%,
+            #ff784940,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 70%,
+            #ff438f30,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 25% 100%,
+            #8755ff30,
+            transparent 50%
+        ),
+        linear-gradient(
+            120deg,
+            #080910 20%,
+            #20132b 65%,
+            #351d37
+        );
+
+    border-bottom: 1px solid #49405b;
+}
+
+.arcade-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            #080910 0%,
+            #080910d9 30%,
+            #08091030 100%
+        ),
+        url("/images/warehouse-hero.webp");
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -2;
+}
+
+.arcade-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 5px,
+            #0000000d 5px,
+            #0000000d 6px
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.arcade-hero-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(0, .75fr);
+    align-items: center;
+    gap: 60px;
+}
+
+.arcade-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 22px;
+
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.arcade-online-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px #49ef9860;
+}
+
+.arcade-hero h1 {
+    margin: 0 0 25px;
+
+    font-family: var(--display);
+    font-size: clamp(65px, 8.5vw, 138px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+
+    text-shadow: 5px 6px 0 #0005;
+}
+
+.arcade-hero h1 span {
+    display: block;
+}
+
+.arcade-hero h1 .gold {
+    color: var(--yellow);
+}
+
+.arcade-hero h1 .sunset {
+    background: var(--sunset);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.arcade-hero-description {
+    max-width: 570px;
+    margin: 0 0 30px;
+
+    color: #d1d2df;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.7;
+}
+
+.arcade-hero-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.arcade-hero-note span {
+    color: var(--green);
+}
+
+/* =========================================================
+   PLAYER CAREER CARD
+   ========================================================= */
+
+.arcade-passport {
+    position: relative;
+    padding: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #262337f5,
+            #10111af5
+        );
+
+    border: 1px solid #514764;
+    border-top: 4px solid var(--pink);
+    border-radius: 5px;
+
+    box-shadow:
+        0 30px 80px #0008,
+        0 0 50px #8755ff15;
+
+    animation: arcade-enter .6s ease-out;
+}
+
+.arcade-passport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.arcade-passport-title {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.arcade-example {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.arcade-player {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.arcade-avatar {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #433253,
+            #171823
+        );
+
+    border: 3px solid var(--yellow);
+    border-radius: 6px;
+
+    color: var(--yellow);
+
+    font-family: var(--display);
+    font-size: 36px;
+    font-style: italic;
+}
+
+.arcade-player h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 950;
+}
+
+.arcade-player p {
+    margin: 3px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.arcade-player-rank {
+    margin: 18px 0 4px;
+
+    color: var(--yellow);
+
+    font-family: var(--display);
+    font-size: 36px;
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.arcade-available {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.arcade-metric {
+    padding: 15px 5px;
+    text-align: center;
+
+    background: #080910;
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--purple);
+    border-radius: 3px;
+}
+
+.arcade-metric strong {
+    display: block;
+    color: var(--yellow);
+    font-family: var(--display);
+    font-size: clamp(23px, 3vw, 36px);
+    font-style: italic;
+    line-height: 1;
+}
+
+.arcade-metric small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.arcade-skill {
+    margin: 17px 0;
+}
+
+.arcade-skill-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.arcade-skill-label strong {
+    color: var(--yellow);
+}
+
+.arcade-progress {
+    height: 8px;
+    overflow: hidden;
+    background: #303143;
+    border-radius: 2px;
+}
+
+.arcade-progress span {
+    display: block;
+    height: 100%;
+    background:
+        linear-gradient(
+            90deg,
+            var(--orange),
+            var(--yellow)
+        );
+}
+
+.arcade-passport .arcade-btn {
+    margin-top: 16px;
+}
+
+.arcade-private-note {
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+/* =========================================================
+   GAME INFORMATION STRIP
+   ========================================================= */
+
+.arcade-info-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    margin-top: 55px;
+
+    background: #0a0b14e8;
+    border: 1px solid #3c3e50;
+    border-left: 4px solid var(--yellow);
+}
+
+.arcade-info-item {
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.arcade-info-item + .arcade-info-item {
+    border-left: 1px solid var(--border);
+}
+
+.arcade-info-item strong {
+    display: block;
+    color: var(--yellow);
+    font-family: var(--display);
+    font-size: 34px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.arcade-info-item span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   GAME LAUNCH AREA
+   ========================================================= */
+
+.arcade-game-intro {
+    padding: 42px 0 24px;
+    background: var(--dark);
+}
+
+.arcade-game-intro h2 {
+    margin: 8px 0;
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.arcade-game-intro p {
+    margin: 10px 0 0;
+    color: var(--muted);
+}
+
+.arcade-toolbar {
+    background: #151622;
+    border-block: 1px solid var(--border);
+}
+
+.arcade-toolbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 12px;
+}
+
+.arcade-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-toolbar .arcade-btn {
+    min-height: 42px;
+    padding: 9px 15px;
+    font-size: 10px;
+}
+
+#wj-status {
+    margin: 0;
+    color: var(--green);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 320px;
+    background: var(--black);
+    overflow: hidden;
+    scroll-margin-top: 0;
+}
+
+#game:fullscreen {
+    width: 100%;
+    height: 100%;
+}
+
+#loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: grid;
+    place-content: center;
+    gap: 15px;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 10%,
+            #ff438f30,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 20% 90%,
+            #8755ff30,
+            transparent 50%
+        ),
+        var(--black);
+
+    color: var(--yellow);
+    text-align: center;
+    font-weight: 900;
+}
+
+.arcade-loading-logo {
+    font-family: var(--display);
+    font-size: clamp(45px, 10vw, 100px);
+    font-style: italic;
+    line-height: .9;
+    text-transform: uppercase;
+}
+
+.arcade-loading-logo span {
+    display: block;
+    color: var(--white);
+}
+
+.arcade-loading-track {
+    width: min(320px, 75vw);
+    height: 6px;
+    margin: 15px auto;
+    overflow: hidden;
+    background: #303143;
+}
+
+.arcade-loading-track::after {
+    content: "";
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: var(--sunset);
+    animation: arcade-loading 1.4s infinite;
+}
+
+.arcade-loading-caption {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   DEPARTMENT SELECTION
+   ========================================================= */
+
+.arcade-departments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.arcade-department {
+    --accent: var(--yellow);
+    --art: none;
+
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-height: 290px;
+    min-width: 0;
+
+    padding: 24px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            color-mix(in srgb, var(--accent) 20%, transparent),
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            #252638,
+            #10111a
+        );
+
+    border: 1px solid #414357;
+    border-bottom: 4px solid var(--accent);
+    border-radius: 4px;
+
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.arcade-department::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: var(--art);
+    background-size: cover;
+    background-position: center;
+
+    opacity: .85;
+    z-index: -2;
+
+    transition: transform .4s ease;
+}
+
+.arcade-department::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #08091005 0%,
+            #08091055 35%,
+            #080910f5 100%
+        );
+
+    z-index: -1;
+}
+
+a.arcade-department:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px #0006;
+}
+
+a.arcade-department:hover::before {
+    transform: scale(1.06);
+}
+
+.arcade-department-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    color: #ffffff35;
+
+    font-family: var(--display);
+    font-size: 70px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.arcade-department-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 5px 8px #0006);
+}
+
+.arcade-department h3 {
+    margin: 5px 0 8px;
+
+    color: var(--white);
+
+    font-family: var(--display);
+    font-size: clamp(27px, 3vw, 38px);
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.arcade-department p {
+    margin: 5px 0 18px;
+    color: #c5c7d4;
+    font-size: 13px;
+}
+
+.arcade-department-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-department-status.live {
+    color: var(--green);
+}
+
+.arcade-department.locked {
+    border-bottom-color: #56586c;
+}
+
+.arcade-department.locked
+.arcade-department-status {
+    color: var(--muted);
+}
+
+.arcade-department.locked
+.arcade-department-icon {
+    opacity: .7;
+}
+
+.arcade-forklift {
+    --accent: #ffd32a;
+    --art: url("/images/forklift.webp");
+}
+
+.arcade-picking {
+    --accent: #38d9ff;
+    --art: url("/images/picking.webp");
+}
+
+.arcade-inbound {
+    --accent: #49ef98;
+    --art: url("/images/inbound.webp");
+}
+
+.arcade-packing {
+    --accent: #ff7849;
+    --art: url("/images/packing.webp");
+}
+
+.arcade-inventory {
+    --accent: #8755ff;
+    --art: url("/images/inventory.webp");
+}
+
+.arcade-outbound {
+    --accent: #638cff;
+    --art: url("/images/outbound.webp");
+}
+
+.arcade-quality {
+    --accent: #2de2c5;
+    --art: url("/images/quality.webp");
+}
+
+.arcade-dock {
+    --accent: #ff438f;
+    --art: url("/images/dock.webp");
+}
+
+.arcade-management {
+    --accent: #ff6868;
+    --art: url("/images/management.webp");
+}
+
+/* =========================================================
+   CAREER PROGRESSION
+   ========================================================= */
+
+.arcade-progression {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.arcade-level {
+    position: relative;
+
+    min-height: 220px;
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #242536,
+            #11121c
+        );
+
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent, var(--yellow));
+    border-radius: 4px;
+}
+
+.arcade-level-number {
+    color: var(--accent, var(--yellow));
+    font-family: var(--display);
+    font-size: 50px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.arcade-level h3 {
+    margin: 14px 0 10px;
+    font-family: var(--display);
+    font-size: 30px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.arcade-level p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   RECRUITMENT
+   ========================================================= */
+
+.arcade-recruitment {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            #49ef9810,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 15% 90%,
+            #8755ff15,
+            transparent 50%
+        ),
+        var(--dark);
+}
+
+.arcade-recruitment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.arcade-recruitment-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #232536,
+            #11121c
+        );
+
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent, var(--yellow));
+    border-radius: 4px;
+}
+
+.arcade-recruitment-card h3 {
+    margin: 10px 0;
+
+    font-family: var(--display);
+    font-size: 32px;
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.arcade-recruitment-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.arcade-recruitment-card .arcade-btn {
+    margin-top: auto;
+}
+
+.arcade-recruitment-icon {
+    font-size: 40px;
+}
+
+.arcade-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 25px;
+}
+
+.arcade-checklist li {
+    position: relative;
+    padding-left: 22px;
+    margin: 10px 0;
+    color: #d0d2df;
+    font-size: 13px;
+}
+
+.arcade-checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 950;
+}
+
+/* =========================================================
+   PRICING
+   ========================================================= */
+
+.arcade-pricing {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.arcade-price-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #242536,
+            #11121c
+        );
+
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--yellow);
+    border-radius: 4px;
+}
+
+.arcade-price-card.recruiter {
+    border-top-color: var(--green);
+}
+
+.arcade-price-card h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 30px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.arcade-price {
+    margin: 20px 0 8px;
+    color: var(--yellow);
+    font-family: var(--display);
+    font-size: 76px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.arcade-price-caption {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.arcade-price-card .arcade-btn {
+    margin-top: auto;
+}
+
+.arcade-disclaimer {
+    max-width: 900px;
+    margin: 25px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+.arcade-faq {
+    max-width: 950px;
+    margin-inline: auto;
+}
+
+.arcade-faq details {
+    margin-bottom: 8px;
+    padding: 18px 20px;
+
+    background: #141520;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 3px;
+}
+
+.arcade-faq details[open] {
+    border-left-color: var(--yellow);
+}
+
+.arcade-faq summary {
+    cursor: pointer;
+    color: var(--white);
+    font-weight: 850;
+}
+
+.arcade-faq details p {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================================
+   FINAL CALL TO ACTION
+   ========================================================= */
+
+.arcade-final {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: 100px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            #ff438f40,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            #8755ff40,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #17101e,
+            #080910
+        );
+
+    border-block: 1px solid #45394f;
+    text-align: center;
+}
+
+.arcade-final h2 {
+    margin: 15px auto;
+
+    font-family: var(--display);
+    font-size: clamp(50px, 9vw, 110px);
+    font-style: italic;
+    line-height: .95;
+    text-transform: uppercase;
+}
+
+.arcade-final h2 span {
+    color: var(--yellow);
+}
+
+.arcade-final p {
+    max-width: 650px;
+    margin: 20px auto 30px;
+    color: #c8cad8;
+}
+
+.arcade-final .arcade-actions {
+    justify-content: center;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.arcade-footer {
+    padding: 45px 0 25px;
+    background: #06070c;
+}
+
+.arcade-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.arcade-footer h4 {
+    margin: 0 0 15px;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.arcade-footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.arcade-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.arcade-footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.arcade-footer-links a:hover {
+    color: var(--yellow);
+}
+
+.arcade-footer-bottom {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   MOBILE PLAY BUTTON
+   ========================================================= */
+
+.arcade-mobile-play {
+    display: none;
+}
+
+/* =========================================================
+   EMBEDDED GAME MODE
+   ========================================================= */
+
+body.embedded .wj-page-content {
+    display: none !important;
+}
+
+body.embedded #game {
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes arcade-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
     }
-    </script>
-
-    <style>
-
-        /* ===================================================
-           WAREHOUSE JOBZ DESIGN SYSTEM
-           =================================================== */
-
-        :root {
-
-            color-scheme: dark;
-
-            --yellow: #facc15;
-            --yellow-hover: #fde047;
-
-            --background: #0d1014;
-            --surface: #141a22;
-            --surface-light: #1c2530;
-
-            --border: #2c3643;
-
-            --text: #f8fafc;
-            --muted: #aeb8c5;
-
-            --green: #4ade80;
-            --blue: #93c5fd;
-
-            --radius: 16px;
-            --max-width: 1240px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-
-            margin: 0;
-
-            background: var(--background);
-
-            color: var(--text);
-
-            font: 16px/1.65 system-ui,
-                  -apple-system,
-                  BlinkMacSystemFont,
-                  "Segoe UI",
-                  sans-serif;
-
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        button,
-        input {
-            font: inherit;
-        }
-
-        button,
-        a {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        summary:focus-visible {
-
-            outline: 3px solid var(--blue);
-
-            outline-offset: 4px;
-        }
-
-        .wj-container {
-
-            width: min(
-                var(--max-width),
-                calc(100% - 40px)
-            );
-
-            margin-inline: auto;
-        }
-
-        .wj-section {
-
-            padding: 80px 0;
-
-            scroll-margin-top: 30px;
-        }
-
-        .wj-section-alt {
-
-            background: #11161d;
-
-            border-block: 1px solid var(--border);
-        }
-
-        .wj-kicker {
-
-            color: var(--yellow);
-
-            font-size: 12px;
-
-            font-weight: 900;
-
-            letter-spacing: 0.16em;
-
-            text-transform: uppercase;
-        }
-
-        .wj-section-heading {
-
-            max-width: 800px;
-
-            margin-bottom: 34px;
-        }
-
-        .wj-section-heading h2 {
-
-            margin: 10px 0 14px;
-
-            font-size: clamp(30px, 5vw, 48px);
-
-            line-height: 1.12;
-
-            letter-spacing: -0.045em;
-        }
-
-        .wj-section-heading p {
-
-            color: var(--muted);
-
-            margin: 0;
-
-            font-size: 17px;
-        }
-
-        .wj-center {
-
-            text-align: center;
-
-            margin-inline: auto;
-        }
-
-        /* HEADER */
-
-        .wj-header {
-
-            background: #11161d;
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .wj-header-inner {
-
-            min-height: 76px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 24px;
-
-            flex-wrap: wrap;
-
-            padding-block: 14px;
-        }
-
-        .wj-brand {
-
-            color: var(--yellow);
-
-            text-decoration: none;
-
-            font-size: 24px;
-
-            font-weight: 950;
-
-            letter-spacing: -0.055em;
-
-            line-height: 1;
-        }
-
-        .wj-brand small {
-
-            display: block;
-
-            color: var(--text);
-
-            font-size: 9px;
-
-            letter-spacing: 0.18em;
-
-            margin-top: 7px;
-        }
-
-        .wj-nav {
-
-            display: flex;
-
-            align-items: center;
-
-            flex-wrap: wrap;
-
-            gap: 20px;
-        }
-
-        .wj-nav-link {
-
-            color: var(--muted);
-
-            text-decoration: none;
-
-            font-size: 14px;
-
-            font-weight: 700;
-        }
-
-        .wj-nav-link:hover {
-            color: var(--yellow);
-        }
-
-        /* BUTTONS */
-
-        .wj-button {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            min-height: 48px;
-
-            padding: 12px 20px;
-
-            border: 1px solid #475569;
-
-            border-radius: 9px;
-
-            background: var(--surface-light);
-
-            color: var(--text);
-
-            font-size: 13px;
-
-            font-weight: 850;
-
-            text-decoration: none;
-
-            text-align: center;
-
-            cursor: pointer;
-
-            transition:
-                background 160ms ease,
-                border-color 160ms ease,
-                transform 160ms ease;
-        }
-
-        .wj-button:hover {
-
-            border-color: var(--yellow);
-
-            transform: translateY(-1px);
-        }
-
-        .wj-button.primary {
-
-            background: var(--yellow);
-
-            color: #111111;
-
-            border-color: var(--yellow);
-        }
-
-        .wj-button.primary:hover {
-
-            background: var(--yellow-hover);
-        }
-
-        .wj-button.green {
-
-            background: #14532d;
-
-            border-color: #22c55e;
-
-            color: #ffffff;
-        }
-
-        .wj-button.large {
-
-            min-height: 56px;
-
-            padding-inline: 28px;
-        }
-
-        .wj-actions {
-
-            display: flex;
-
-            align-items: center;
-
-            flex-wrap: wrap;
-
-            gap: 12px;
-        }
-
-        /* HERO */
-
-        .wj-hero {
-
-            padding: 90px 0 60px;
-
-            background:
-                radial-gradient(
-                    ellipse at 85% 10%,
-                    rgba(250,204,21,0.13),
-                    transparent 45%
-                ),
-                linear-gradient(
-                    135deg,
-                    #11161d,
-                    #0d1014
-                );
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .wj-hero-grid {
-
-            display: grid;
-
-            grid-template-columns: 1.15fr 0.85fr;
-
-            gap: 60px;
-
-            align-items: center;
-        }
-
-        .wj-hero h1 {
-
-            font-size: clamp(42px, 6vw, 76px);
-
-            line-height: 1.02;
-
-            letter-spacing: -0.065em;
-
-            margin: 18px 0 24px;
-
-            font-weight: 950;
-        }
-
-        .wj-hero h1 span {
-
-            color: var(--yellow);
-        }
-
-        .wj-hero-description {
-
-            color: var(--muted);
-
-            font-size: clamp(17px, 2vw, 20px);
-
-            max-width: 680px;
-
-            margin-bottom: 28px;
-        }
-
-        .wj-hero-note {
-
-            color: var(--muted);
-
-            font-size: 13px;
-
-            margin-top: 18px;
-        }
-
-        /* SAMPLE SKILLS PASSPORT */
-
-        .wj-passport {
-
-            background: var(--surface);
-
-            border: 1px solid #46515f;
-
-            border-radius: 20px;
-
-            padding: 26px;
-
-            box-shadow:
-                0 25px 70px rgba(0,0,0,0.3);
-        }
-
-        .wj-passport-header {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            gap: 10px;
-
-            border-bottom: 1px solid var(--border);
-
-            padding-bottom: 16px;
-
-            margin-bottom: 20px;
-        }
-
-        .wj-passport-title {
-
-            color: var(--yellow);
-
-            font-weight: 900;
-
-            font-size: 12px;
-
-            letter-spacing: 0.1em;
-        }
-
-        .wj-example-label {
-
-            color: var(--muted);
-
-            font-size: 11px;
-        }
-
-        .wj-player {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 14px;
-        }
-
-        .wj-avatar {
-
-            width: 58px;
-
-            height: 58px;
-
-            flex-shrink: 0;
-
-            border-radius: 14px;
-
-            background: var(--yellow);
-
-            color: #111111;
-
-            display: grid;
-
-            place-items: center;
-
-            font-size: 22px;
-
-            font-weight: 950;
-        }
-
-        .wj-player h3 {
-
-            margin: 0;
-
-            font-size: 19px;
-        }
-
-        .wj-player p {
-
-            margin: 4px 0 0;
-
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-        .wj-available {
-
-            color: var(--green);
-
-            font-size: 12px;
-
-            font-weight: 800;
-
-            margin-top: 14px;
-        }
-
-        .wj-metrics {
-
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 8px;
-
-            margin: 20px 0;
-        }
-
-        .wj-metric {
-
-            background: #0d1014;
-
-            border: 1px solid var(--border);
-
-            border-radius: 10px;
-
-            padding: 14px 8px;
-
-            text-align: center;
-        }
-
-        .wj-metric strong {
-
-            display: block;
-
-            color: var(--yellow);
-
-            font-size: clamp(20px, 3vw, 28px);
-
-            line-height: 1.1;
-        }
-
-        .wj-metric small {
-
-            color: var(--muted);
-
-            font-size: 11px;
-        }
-
-        .wj-skill {
-
-            margin: 18px 0;
-        }
-
-        .wj-skill-label {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 10px;
-
-            font-size: 13px;
-
-            margin-bottom: 8px;
-        }
-
-        .wj-progress {
-
-            height: 7px;
-
-            background: #303a46;
-
-            border-radius: 10px;
-
-            overflow: hidden;
-        }
-
-        .wj-progress span {
-
-            display: block;
-
-            height: 100%;
-
-            background: var(--yellow);
-
-            border-radius: 10px;
-        }
-
-        .wj-passport .wj-button {
-
-            width: 100%;
-
-            margin-top: 12px;
-        }
-
-        .wj-private-note {
-
-            text-align: center;
-
-            color: var(--muted);
-
-            font-size: 11px;
-
-            margin: 14px 0 0;
-        }
-
-        /* VALUE STRIP */
-
-        .wj-value-strip {
-
-            display: grid;
-
-            grid-template-columns: repeat(4, 1fr);
-
-            border: 1px solid var(--border);
-
-            background: var(--surface);
-
-            border-radius: var(--radius);
-
-            margin-top: 60px;
-        }
-
-        .wj-value {
-
-            text-align: center;
-
-            padding: 25px 12px;
-        }
-
-        .wj-value + .wj-value {
-
-            border-left: 1px solid var(--border);
-        }
-
-        .wj-value strong {
-
-            display: block;
-
-            font-size: 30px;
-
-            color: var(--yellow);
-
-            font-weight: 950;
-        }
-
-        .wj-value span {
-
-            font-size: 13px;
-
-            color: var(--muted);
-        }
-
-        /* CARDS */
-
-        .wj-grid {
-
-            display: grid;
-
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-
-            gap: 20px;
-        }
-
-        .wj-card {
-
-            padding: 28px;
-
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: var(--radius);
-
-            display: flex;
-
-            flex-direction: column;
-        }
-
-        .wj-card-icon {
-
-            width: 50px;
-
-            height: 50px;
-
-            display: grid;
-
-            place-items: center;
-
-            border-radius: 12px;
-
-            background: rgba(250,204,21,0.09);
-
-            font-size: 25px;
-
-            margin-bottom: 14px;
-        }
-
-        .wj-card h3 {
-
-            margin: 6px 0 12px;
-
-            font-size: 23px;
-
-            line-height: 1.2;
-        }
-
-        .wj-card p {
-
-            color: var(--muted);
-
-            margin: 0 0 16px;
-        }
-
-        .wj-card .wj-button {
-
-            margin-top: auto;
-        }
-
-        .wj-checklist {
-
-            list-style: none;
-
-            padding: 0;
-
-            margin: 0 0 24px;
-        }
-
-        .wj-checklist li {
-
-            position: relative;
-
-            padding-left: 24px;
-
-            margin-bottom: 12px;
-
-            font-size: 14px;
-
-            color: #dbe2ea;
-        }
-
-        .wj-checklist li::before {
-
-            content: "✓";
-
-            position: absolute;
-
-            left: 0;
-
-            color: var(--green);
-
-            font-weight: 900;
-        }
-
-        /* COMPARISON TABLE */
-
-        .wj-table-wrap {
-
-            overflow-x: auto;
-
-            border: 1px solid var(--border);
-
-            border-radius: var(--radius);
-
-            background: var(--surface);
-        }
-
-        .wj-table {
-
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 620px;
-        }
-
-        .wj-table th,
-        .wj-table td {
-
-            padding: 19px 22px;
-
-            text-align: left;
-
-            border-bottom: 1px solid var(--border);
-
-            vertical-align: top;
-        }
-
-        .wj-table th {
-
-            color: var(--yellow);
-
-            background: var(--surface-light);
-
-            font-size: 13px;
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.06em;
-        }
-
-        .wj-table td {
-
-            color: var(--muted);
-
-            font-size: 14px;
-        }
-
-        .wj-table td:last-child {
-
-            color: var(--text);
-        }
-
-        .wj-table tr:last-child td {
-
-            border-bottom: 0;
-        }
-
-        /* HOW IT WORKS */
-
-        .wj-steps {
-
-            display: grid;
-
-            grid-template-columns: repeat(4, 1fr);
-
-            gap: 20px;
-        }
-
-        .wj-step {
-
-            border-top: 2px solid var(--yellow);
-
-            padding: 24px 6px 0;
-        }
-
-        .wj-step-number {
-
-            font-size: 38px;
-
-            font-weight: 950;
-
-            color: var(--yellow);
-
-            line-height: 1;
-        }
-
-        .wj-step h3 {
-
-            font-size: 21px;
-
-            margin: 14px 0 10px;
-        }
-
-        .wj-step p {
-
-            color: var(--muted);
-
-            font-size: 14px;
-        }
-
-        /* DEPARTMENTS */
-
-        .wj-departments {
-
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 14px;
-        }
-
-        .wj-department {
-
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: 13px;
-
-            padding: 22px;
-        }
-
-        .wj-department h3 {
-
-            font-size: 18px;
-
-            margin: 10px 0;
-        }
-
-        .wj-department p {
-
-            color: var(--muted);
-
-            font-size: 14px;
-
-            margin: 8px 0 16px;
-        }
-
-        .wj-department-icon {
-
-            font-size: 28px;
-        }
-
-        .wj-department-status {
-
-            display: inline-block;
-
-            font-size: 11px;
-
-            font-weight: 850;
-
-            color: var(--muted);
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.08em;
-        }
-
-        .wj-department-status.available {
-
-            color: var(--green);
-        }
-
-        /* GAME CONTAINER */
-
-        .wj-simulator-heading {
-
-            padding: 40px 0 24px;
-        }
-
-        .wj-simulator-heading h2 {
-
-            font-size: clamp(28px, 4vw, 42px);
-
-            margin: 8px 0;
-        }
-
-        .wj-simulator-heading p {
-
-            color: var(--muted);
-
-            margin: 0;
-        }
-
-        .wj-toolbar {
-
-            background: var(--surface-light);
-
-            border-block: 1px solid var(--border);
-        }
-
-        .wj-toolbar-inner {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            flex-wrap: wrap;
-
-            gap: 12px;
-
-            padding-block: 12px;
-        }
-
-        .wj-toolbar p {
-
-            margin: 0;
-
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-        #game {
-
-            position: relative;
-
-            width: 100%;
-
-            height: 100vh;
-
-            height: 100dvh;
-
-            background: var(--background);
-
-            overflow: hidden;
-        }
-
-        #game:fullscreen {
-
-            width: 100%;
-
-            height: 100%;
-        }
-
-        #loading {
-
-            position: absolute;
-
-            inset: 0;
-
-            display: grid;
-
-            place-items: center;
-
-            text-align: center;
-
-            padding: 24px;
-
-            color: var(--yellow);
-
-            font-weight: 800;
-
-            background: #10151c;
-
-            z-index: 2;
-        }
-
-        /* PRICING */
-
-        .wj-pricing {
-
-            display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 22px;
-
-            max-width: 950px;
-
-            margin-inline: auto;
-        }
-
-        .wj-price-card {
-
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: 20px;
-
-            padding: 34px;
-
-            display: flex;
-
-            flex-direction: column;
-        }
-
-        .wj-price-card.recruiter {
-
-            border-color: var(--yellow);
-        }
-
-        .wj-price-card h3 {
-
-            font-size: 24px;
-
-            margin: 0;
-        }
-
-        .wj-price {
-
-            font-size: 60px;
-
-            font-weight: 950;
-
-            color: var(--yellow);
-
-            letter-spacing: -0.065em;
-
-            line-height: 1;
-
-            margin: 20px 0 10px;
-        }
-
-        .wj-price-caption {
-
-            color: var(--muted);
-
-            font-size: 14px;
-
-            margin-bottom: 26px;
-        }
-
-        .wj-price-card .wj-button {
-
-            margin-top: auto;
-        }
-
-        .wj-disclaimer {
-
-            color: var(--muted);
-
-            font-size: 13px;
-
-            margin: 22px auto 0;
-
-            max-width: 850px;
-
-            text-align: center;
-        }
-
-        /* PRIVACY */
-
-        .wj-privacy {
-
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 24px;
-        }
-
-        .wj-privacy-card {
-
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: var(--radius);
-
-            padding: 30px;
-        }
-
-        .wj-privacy-card h3 {
-
-            color: var(--yellow);
-
-            margin-top: 0;
-        }
-
-        .wj-privacy-card p {
-
-            color: var(--muted);
-        }
-
-        /* FAQ */
-
-        .wj-faq {
-
-            max-width: 900px;
-
-            margin-inline: auto;
-        }
-
-        .wj-faq details {
-
-            border-bottom: 1px solid var(--border);
-
-            padding: 20px 0;
-        }
-
-        .wj-faq summary {
-
-            cursor: pointer;
-
-            font-size: 17px;
-
-            font-weight: 750;
-        }
-
-        .wj-faq details p {
-
-            color: var(--muted);
-
-            margin: 14px 0 0;
-
-            max-width: 820px;
-        }
-
-        /* FINAL CALL TO ACTION */
-
-        .wj-final {
-
-            text-align: center;
-
-            padding: 80px 20px;
-
-            background:
-                radial-gradient(
-                    ellipse at center,
-                    #292718,
-                    #11161d 75%
-                );
-
-            border-block: 1px solid var(--border);
-        }
-
-        .wj-final h2 {
-
-            font-size: clamp(34px, 6vw, 60px);
-
-            letter-spacing: -0.055em;
-
-            line-height: 1.1;
-
-            margin: 14px auto;
-
-            max-width: 850px;
-        }
-
-        .wj-final p {
-
-            color: var(--muted);
-
-            max-width: 680px;
-
-            margin: 18px auto 28px;
-        }
-
-        .wj-final .wj-actions {
-
-            justify-content: center;
-        }
-
-        /* FOOTER */
-
-        .wj-footer {
-
-            background: #0a0d11;
-
-            padding: 50px 0 24px;
-        }
-
-        .wj-footer-grid {
-
-            display: grid;
-
-            grid-template-columns: 1.5fr 1fr 1fr 1fr;
-
-            gap: 30px;
-        }
-
-        .wj-footer h4 {
-
-            margin: 0 0 14px;
-
-            color: var(--text);
-
-            font-size: 14px;
-        }
-
-        .wj-footer p {
-
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-        .wj-footer-links {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 10px;
-        }
-
-        .wj-footer-links a {
-
-            text-decoration: none;
-
-            color: var(--muted);
-
-            font-size: 13px;
-        }
-
-        .wj-footer-links a:hover {
-
-            color: var(--yellow);
-        }
-
-        .wj-footer-bottom {
-
-            border-top: 1px solid var(--border);
-
-            margin-top: 36px;
-
-            padding-top: 22px;
-
-            color: var(--muted);
-
-            font-size: 12px;
-        }
-
-        /* EMBEDDED GAME MODE */
-
-        body.embedded .wj-page-content {
-
-            display: none !important;
-        }
-
-        body.embedded #game {
-
-            height: 100vh;
-
-            height: 100dvh;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 960px) {
-
-            .wj-hero-grid {
-
-                grid-template-columns: 1fr;
-
-                gap: 36px;
-            }
-
-            .wj-passport {
-
-                max-width: 600px;
-
-                width: 100%;
-            }
-
-            .wj-grid {
-
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .wj-steps {
-
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .wj-departments {
-
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .wj-footer-grid {
-
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-
-            .wj-container {
-
-                width: calc(100% - 28px);
-            }
-
-            .wj-header-inner {
-
-                justify-content: center;
-
-                gap: 16px;
-            }
-
-            .wj-brand {
-
-                text-align: center;
-            }
-
-            .wj-nav {
-
-                justify-content: center;
-
-                gap: 12px;
-            }
-
-            .wj-nav-link {
-
-                font-size: 12px;
-            }
-
-            .wj-nav .wj-button {
-
-                min-height: 40px;
-
-                padding: 8px 12px;
-
-                font-size: 11px;
-            }
-
-            .wj-hero {
-
-                padding: 48px 0 32px;
-            }
-
-            .wj-hero h1 {
-
-                font-size: 46px;
-            }
-
-            .wj-section {
-
-                padding: 48px 0;
-            }
-
-            .wj-grid,
-            .wj-pricing,
-            .wj-privacy {
-
-                grid-template-columns: 1fr;
-            }
-
-            .wj-departments {
-
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-
-                gap: 10px;
-            }
-
-            .wj-department {
-
-                padding: 16px;
-            }
-
-            .wj-department h3 {
-
-                font-size: 16px;
-            }
-
-            .wj-value-strip {
-
-                grid-template-columns: repeat(2, 1fr);
-
-                margin-top: 32px;
-            }
-
-            .wj-value + .wj-value {
-
-                border-left: 0;
-            }
-
-            .wj-value:nth-child(even) {
-
-                border-left: 1px solid var(--border);
-            }
-
-            .wj-value:nth-child(n+3) {
-
-                border-top: 1px solid var(--border);
-            }
-
-            .wj-hero .wj-actions,
-            .wj-final .wj-actions {
-
-                flex-direction: column;
-
-                align-items: stretch;
-            }
-
-            .wj-passport {
-
-                padding: 18px;
-            }
-
-            .wj-card,
-            .wj-price-card {
-
-                padding: 24px;
-            }
-
-            .wj-footer-grid {
-
-                grid-template-columns: 1fr 1fr;
-
-                gap: 24px;
-            }
-
-            .wj-footer-brand {
-
-                grid-column: 1 / -1;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-
-                scroll-behavior: auto;
-            }
-
-            .wj-button {
-
-                transition: none;
-            }
-        }
-
-    </style>
-
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arcade-loading {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .arcade-container {
+        width: calc(100% - 40px);
+    }
+
+    .arcade-header-inner {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .arcade-nav {
+        gap: 15px;
+    }
+
+    .arcade-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .arcade-hero {
+        padding: 65px 0 40px;
+    }
+
+    .arcade-hero h1 {
+        font-size: clamp(70px, 12vw, 115px);
+    }
+
+    .arcade-passport {
+        width: min(100%, 550px);
+    }
+
+    .arcade-departments {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arcade-progression {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arcade-recruitment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arcade-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .arcade-container {
+        width: calc(100% - 28px);
+    }
+
+    .arcade-section {
+        padding: 45px 0;
+    }
+
+    .arcade-header-inner {
+        justify-content: space-between;
+        min-height: 70px;
+    }
+
+    .arcade-logo {
+        font-size: 19px;
+    }
+
+    .arcade-logo strong {
+        font-size: 27px;
+    }
+
+    .arcade-logo small {
+        font-size: 7px;
+    }
+
+    .arcade-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+    }
+
+    .arcade-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .arcade-nav-link {
+        flex-shrink: 0;
+        font-size: 10px;
+    }
+
+    .arcade-nav .arcade-btn {
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .arcade-hero {
+        min-height: auto;
+        padding: 45px 0 28px;
+    }
+
+    .arcade-hero::before {
+        background-image:
+            linear-gradient(
+                180deg,
+                #08091050,
+                #080910e8 75%
+            ),
+            url("/images/warehouse-hero.webp");
+
+        background-position: center top;
+    }
+
+    .arcade-hero h1 {
+        font-size: clamp(55px, 14vw, 85px);
+    }
+
+    .arcade-hero-description {
+        font-size: 15px;
+    }
+
+    .arcade-hero-grid {
+        gap: 28px;
+    }
+
+    .arcade-hero .arcade-actions,
+    .arcade-final .arcade-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .arcade-btn-large {
+        min-height: 58px;
+        font-size: 13px;
+    }
+
+    .arcade-passport {
+        padding: 18px;
+    }
+
+    .arcade-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+    }
+
+    .arcade-player h3 {
+        font-size: 17px;
+    }
+
+    .arcade-player-rank {
+        font-size: 30px;
+    }
+
+    .arcade-info-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 28px;
+    }
+
+    .arcade-info-item {
+        padding: 17px 8px;
+    }
+
+    .arcade-info-item strong {
+        font-size: 29px;
+    }
+
+    .arcade-info-item + .arcade-info-item {
+        border-left: 0;
+    }
+
+    .arcade-info-item:nth-child(even) {
+        border-left: 1px solid var(--border);
+    }
+
+    .arcade-info-item:nth-child(n+3) {
+        border-top: 1px solid var(--border);
+    }
+
+    .arcade-departments {
+        gap: 9px;
+    }
+
+    .arcade-department {
+        min-height: 230px;
+        padding: 13px;
+    }
+
+    .arcade-department h3 {
+        font-size: 24px;
+    }
+
+    .arcade-department p {
+        font-size: 11px;
+    }
+
+    .arcade-department-icon {
+        font-size: 34px;
+    }
+
+    .arcade-department-number {
+        font-size: 44px;
+        top: 10px;
+        right: 12px;
+    }
+
+    .arcade-department-status {
+        font-size: 9px;
+    }
+
+    .arcade-progression {
+        gap: 10px;
+    }
+
+    .arcade-level {
+        padding: 17px;
+        min-height: 210px;
+    }
+
+    .arcade-level h3 {
+        font-size: 24px;
+    }
+
+    .arcade-level p {
+        font-size: 12px;
+    }
+
+    .arcade-recruitment-grid,
+    .arcade-pricing {
+        grid-template-columns: 1fr;
+    }
+
+    .arcade-price-card {
+        padding: 24px;
+    }
+
+    .arcade-toolbar-inner {
+        gap: 10px;
+    }
+
+    .arcade-toolbar .arcade-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .arcade-toolbar .arcade-btn {
+        padding: 8px;
+    }
+
+    .arcade-footer-grid {
+        gap: 22px;
+    }
+
+    .arcade-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .arcade-mobile-play {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 100;
+
+        display: flex;
+        gap: 8px;
+
+        padding:
+            10px
+            14px
+            calc(10px + env(safe-area-inset-bottom, 0px));
+
+        background: #080910f5;
+        border-top: 1px solid var(--border);
+    }
+
+    .arcade-mobile-play .arcade-btn {
+        flex: 1;
+    }
+
+    .arcade-footer {
+        padding-bottom: 100px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .arcade-departments {
+        grid-template-columns: 1fr;
+    }
+
+    .arcade-hero h1 {
+        font-size: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .wj-page-content *,
+    .wj-page-content *::before,
+    .wj-page-content *::after,
+    #loading * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- ===================================================
-         HEADER
-         =================================================== -->
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
 
-    <header class="wj-header wj-page-content">
+<header class="arcade-header wj-page-content">
 
-        <div class="wj-container wj-header-inner">
+    <div class="arcade-container arcade-header-inner">
 
-            <a class="wj-brand" href="/">
+        <a href="/" class="arcade-logo">
 
-                WAREHOUSE JOBZ
+            WAREHOUSE
+            <strong>JOBZ</strong>
+            <small>THE SIMULATOR</small>
 
-                <small>PLAY. TRAIN. RANK. GET HIRED.</small>
+        </a>
+
+        <nav class="arcade-nav" aria-label="Main navigation">
+
+            <a class="arcade-nav-link" href="#departments">
+                Game Modes
+            </a>
+
+            <a class="arcade-nav-link" href="/leaderboard#game">
+                Leaderboard
+            </a>
+
+            <a class="arcade-nav-link"
+               href="/?dashboard=candidate#game">
+                My Career
+            </a>
+
+            <a class="arcade-nav-link" href="#recruiters">
+                Talent Scout
+            </a>
+
+            <a class="arcade-btn arcade-btn-primary" href="#game">
+                ▶ Play Free
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="arcade-hero wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-hero-grid">
+
+            <div>
+
+                <div class="arcade-online">
+
+                    <span class="arcade-online-dot"></span>
+
+                    FREE TO PLAY · BROWSER GAME
+
+                </div>
+
+                <h1>
+
+                    <span>CLOCK IN.</span>
+
+                    <span class="gold">LEVEL UP.</span>
+
+                    <span class="sunset">GET DISCOVERED.</span>
+
+                </h1>
+
+                <p class="arcade-hero-description">
+
+                    Think you've got what it takes to run the warehouse?
+
+                    Drive forklifts. Complete missions.
+                    Earn XP. Climb the leaderboard.
+
+                    Turn your gameplay into real-world
+                    career opportunities.
+
+                </p>
+
+                <div class="arcade-actions">
+
+                    <a href="#game"
+                       class="arcade-btn
+                              arcade-btn-primary
+                              arcade-btn-large">
+
+                        ▶ PLAY FREE
+
+                    </a>
+
+                    <a href="#departments"
+                       class="arcade-btn arcade-btn-large">
+
+                        EXPLORE GAME MODES
+
+                    </a>
+
+                </div>
+
+                <p class="arcade-hero-note">
+
+                    <span>✓</span> No download required
+                    &nbsp;·&nbsp;
+                    <span>✓</span> Free for players
+                    &nbsp;·&nbsp;
+                    Desktop &amp; mobile
+
+                </p>
+
+            </div>
+
+            <!-- SAMPLE PLAYER CARD -->
+
+            <article class="arcade-passport">
+
+                <div class="arcade-passport-header">
+
+                    <span class="arcade-passport-title">
+                        Skills Passport
+                    </span>
+
+                    <span class="arcade-example">
+                        Sample Player
+                    </span>
+
+                </div>
+
+                <div class="arcade-player">
+
+                    <div class="arcade-avatar">
+                        WJ
+                    </div>
+
+                    <div>
+
+                        <h3>PLAYER WJ-10482</h3>
+
+                        <p>Atlanta Metro, Georgia</p>
+
+                    </div>
+
+                </div>
+
+                <div class="arcade-player-rank">
+                    Forklift Legend
+                </div>
+
+                <div class="arcade-available">
+                    ● Open to Work
+                </div>
+
+                <div class="arcade-metrics">
+
+                    <div class="arcade-metric">
+                        <strong>9,850</strong>
+                        <small>Score</small>
+                    </div>
+
+                    <div class="arcade-metric">
+                        <strong>99%</strong>
+                        <small>Accuracy</small>
+                    </div>
+
+                    <div class="arcade-metric">
+                        <strong>24</strong>
+                        <small>Missions</small>
+                    </div>
+
+                </div>
+
+                <div class="arcade-skill">
+
+                    <div class="arcade-skill-label">
+
+                        <span>Forklift Operations</span>
+                        <strong>98%</strong>
+
+                    </div>
+
+                    <div class="arcade-progress">
+
+                        <span style="width:98%"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="arcade-skill">
+
+                    <div class="arcade-skill-label">
+
+                        <span>Order Picking</span>
+                        <strong>99%</strong>
+
+                    </div>
+
+                    <div class="arcade-progress">
+
+                        <span style="width:99%"></span>
+
+                    </div>
+
+                </div>
+
+                <a href="/leaderboard#game"
+                   class="arcade-btn
+                          arcade-btn-green
+                          arcade-btn-full">
+
+                    VIEW GLOBAL LEADERBOARD
+
+                </a>
+
+                <p class="arcade-private-note">
+
+                    Illustrative player profile and fictional scores.
+                    Public candidate identities are protected by design.
+
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="arcade-info-strip">
+
+            <div class="arcade-info-item">
+                <strong>FREE</strong>
+                <span>Player Access</span>
+            </div>
+
+            <div class="arcade-info-item">
+                <strong>9</strong>
+                <span>Planned Departments</span>
+            </div>
+
+            <div class="arcade-info-item">
+                <strong>XP</strong>
+                <span>Career Progression</span>
+            </div>
+
+            <div class="arcade-info-item">
+                <strong>24/7</strong>
+                <span>Browser Access</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     GAME INTRO
+     ===================================================== -->
+
+<section class="arcade-game-intro wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-kicker">
+            Ready Player One
+        </div>
+
+        <h2>YOUR SHIFT STARTS NOW.</h2>
+
+        <p>
+
+            Select your department and start your first mission.
+
+            Landscape mode is recommended for mobile 3D gameplay.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- GAME TOOLBAR -->
+
+<div class="arcade-toolbar wj-page-content">
+
+    <div class="arcade-container arcade-toolbar-inner">
+
+        <div class="arcade-toolbar-title">
+
+            🎮 WAREHOUSE JOBZ SIMULATOR
+
+        </div>
+
+        <div class="arcade-actions">
+
+            <a href="/leaderboard#game"
+               class="arcade-btn">
+
+                🏆 Leaderboard
 
             </a>
 
-            <nav class="wj-nav"
-                 aria-label="Main navigation">
+            <a href="/?dashboard=candidate#game"
+               class="arcade-btn">
 
-                <a class="wj-nav-link"
-                   href="#applicants">
+                💼 My Opportunities
 
-                    Applicants
+            </a>
+
+            <button id="wj-fullscreen"
+                    class="arcade-btn"
+                    type="button">
+
+                Fullscreen
+
+            </button>
+
+            <button id="wj-share"
+                    class="arcade-btn"
+                    type="button">
+
+                Share Game
+
+            </button>
+
+        </div>
+
+        <p id="wj-status"
+           role="status"
+           aria-live="polite"></p>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     REQUIRED GAME CONTAINER
+
+     DO NOT RENAME #game OR #loading
+     ===================================================== -->
+
+<section id="game"
+         aria-label="Warehouse Jobz Simulator">
+
+    <div id="loading"
+         role="status"
+         aria-live="polite">
+
+        <div class="arcade-loading-logo">
+
+            <span>WAREHOUSE</span>
+            JOBZ
+
+        </div>
+
+        <div class="arcade-loading-track"></div>
+
+        <div class="arcade-loading-caption">
+
+            Loading your next shift...
+
+        </div>
+
+    </div>
+
+    <noscript>
+
+        <p style="padding:24px">
+
+            Warehouse Jobz requires JavaScript
+            and a compatible WebGL browser.
+
+        </p>
+
+    </noscript>
+
+</section>
+
+<!-- =====================================================
+     DEPARTMENT SELECTION
+     ===================================================== -->
+
+<section id="departments"
+         class="arcade-section
+                arcade-section-dark
+                wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-heading">
+
+            <div class="arcade-kicker">
+                Career Mode
+            </div>
+
+            <h2>CHOOSE YOUR <span>JOB.</span></h2>
+
+            <p>
+
+                Explore the warehouse, master new skills
+                and complete department-specific missions.
+
+            </p>
+
+        </div>
+
+        <div class="arcade-departments">
+
+            <!-- FORKLIFT -->
+
+            <a href="#game"
+               class="arcade-department arcade-forklift">
+
+                <span class="arcade-department-number">01</span>
+
+                <div class="arcade-department-icon">🚜</div>
+
+                <h3>Forklift Operations</h3>
+
+                <p>
+
+                    Drive heavy equipment.
+                    Move pallets.
+                    Complete your shift safely.
+
+                </p>
+
+                <span class="arcade-department-status live">
+                    ▶ PLAY NOW
+                </span>
+
+            </a>
+
+            <!-- PICKING -->
+
+            <a href="#game"
+               class="arcade-department arcade-picking">
+
+                <span class="arcade-department-number">02</span>
+
+                <div class="arcade-department-icon">📦</div>
+
+                <h3>Order Picking</h3>
+
+                <p>
+
+                    Scan locations, verify products
+                    and master order accuracy.
+
+                </p>
+
+                <span class="arcade-department-status live">
+                    ▶ PLAY NOW
+                </span>
+
+            </a>
+
+            <!-- INBOUND -->
+
+            <article class="arcade-department
+                            arcade-inbound
+                            locked">
+
+                <span class="arcade-department-number">03</span>
+
+                <div class="arcade-department-icon">🚚</div>
+
+                <h3>Inbound Receiving</h3>
+
+                <p>
+
+                    Receive freight, inspect shipments
+                    and verify incoming inventory.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- PACKING -->
+
+            <article class="arcade-department
+                            arcade-packing
+                            locked">
+
+                <span class="arcade-department-number">04</span>
+
+                <div class="arcade-department-icon">📫</div>
+
+                <h3>Packing</h3>
+
+                <p>
+
+                    Pack orders, verify shipments
+                    and prepare customer deliveries.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- INVENTORY -->
+
+            <article class="arcade-department
+                            arcade-inventory
+                            locked">
+
+                <span class="arcade-department-number">05</span>
+
+                <div class="arcade-department-icon">📋</div>
+
+                <h3>Inventory Control</h3>
+
+                <p>
+
+                    Perform cycle counts,
+                    locate missing inventory
+                    and maintain accuracy.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- OUTBOUND -->
+
+            <article class="arcade-department
+                            arcade-outbound
+                            locked">
+
+                <span class="arcade-department-number">06</span>
+
+                <div class="arcade-department-icon">🚛</div>
+
+                <h3>Outbound Shipping</h3>
+
+                <p>
+
+                    Stage freight, coordinate shipments
+                    and keep deliveries moving.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- QUALITY -->
+
+            <article class="arcade-department
+                            arcade-quality
+                            locked">
+
+                <span class="arcade-department-number">07</span>
+
+                <div class="arcade-department-icon">🔍</div>
+
+                <h3>Quality Assurance</h3>
+
+                <p>
+
+                    Inspect products, identify damage
+                    and catch costly mistakes.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- DOCK -->
+
+            <article class="arcade-department
+                            arcade-dock
+                            locked">
+
+                <span class="arcade-department-number">08</span>
+
+                <div class="arcade-department-icon">🏗️</div>
+
+                <h3>Dock &amp; Yard</h3>
+
+                <p>
+
+                    Coordinate trailers, assign docks
+                    and manage freight movement.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+            <!-- MANAGEMENT -->
+
+            <article class="arcade-department
+                            arcade-management
+                            locked">
+
+                <span class="arcade-department-number">09</span>
+
+                <div class="arcade-department-icon">📊</div>
+
+                <h3>Warehouse Management</h3>
+
+                <p>
+
+                    Manage operations, allocate labor
+                    and make leadership decisions.
+
+                </p>
+
+                <span class="arcade-department-status">
+                    🔒 COMING SOON
+                </span>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CAREER PROGRESSION
+     ===================================================== -->
+
+<section id="how-it-works"
+         class="arcade-section wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-heading">
+
+            <div class="arcade-kicker">
+                From Rookie to Legend
+            </div>
+
+            <h2>THE <span>GRIND.</span></h2>
+
+            <p>
+
+                Every completed mission is another opportunity
+                to improve your simulation performance.
+
+            </p>
+
+        </div>
+
+        <div class="arcade-progression">
+
+            <article class="arcade-level"
+                     style="--accent:#ffd32a">
+
+                <div class="arcade-level-number">01</div>
+
+                <h3>Clock In</h3>
+
+                <p>
+
+                    Choose your department and enter
+                    your first warehouse mission.
+
+                </p>
+
+            </article>
+
+            <article class="arcade-level"
+                     style="--accent:#38d9ff">
+
+                <div class="arcade-level-number">02</div>
+
+                <h3>Level Up</h3>
+
+                <p>
+
+                    Complete objectives, improve accuracy
+                    and earn experience points.
+
+                </p>
+
+            </article>
+
+            <article class="arcade-level"
+                     style="--accent:#8755ff">
+
+                <div class="arcade-level-number">03</div>
+
+                <h3>Rank Up</h3>
+
+                <p>
+
+                    Save eligible scores and compete
+                    on department leaderboards
+                    after applicable verification.
+
+                </p>
+
+            </article>
+
+            <article class="arcade-level"
+                     style="--accent:#49ef98">
+
+                <div class="arcade-level-number">04</div>
+
+                <h3>Get Discovered</h3>
+
+                <p>
+
+                    Enable Open to Work and receive
+                    real-world recruitment opportunities.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     RECRUITMENT
+     ===================================================== -->
+
+<section class="arcade-section
+                arcade-recruitment
+                wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-heading">
+
+            <div class="arcade-kicker">
+                Real-World Rewards
+            </div>
+
+            <h2>MORE THAN <span>A GAME.</span></h2>
+
+            <p>
+
+                Warehouse Jobz connects simulation players
+                with recruiters, staffing agencies and
+                warehouse employers.
+
+            </p>
+
+        </div>
+
+        <div class="arcade-recruitment-grid">
+
+            <article id="applicants"
+                     class="arcade-recruitment-card"
+                     style="--accent:#ffd32a">
+
+                <div class="arcade-recruitment-icon">🎮</div>
+
+                <div class="arcade-kicker">
+                    Players
+                </div>
+
+                <h3>Build Your Career</h3>
+
+                <p>
+
+                    Show what you can do instead of
+                    relying on a résumé alone.
+
+                </p>
+
+                <ul class="arcade-checklist">
+
+                    <li>Free warehouse simulation gameplay.</li>
+                    <li>Earn scores and experience points.</li>
+                    <li>Build your Skills Passport.</li>
+                    <li>Compete on global leaderboards.</li>
+                    <li>Enable Open to Work.</li>
+                    <li>Accept or decline job introductions.</li>
+
+                </ul>
+
+                <a href="#game"
+                   class="arcade-btn arcade-btn-primary">
+
+                    START YOUR CAREER
 
                 </a>
 
-                <a class="wj-nav-link"
-                   href="#recruiters">
+            </article>
 
-                    Recruiters
+            <article id="recruiters"
+                     class="arcade-recruitment-card"
+                     style="--accent:#49ef98">
 
-                </a>
+                <div class="arcade-recruitment-icon">🎯</div>
 
-                <a class="wj-nav-link"
-                   href="#employers">
+                <div class="arcade-kicker">
+                    Recruiters &amp; Staffing Agencies
+                </div>
 
-                    Employers
+                <h3>Scout New Talent</h3>
 
-                </a>
+                <p>
 
-                <a class="wj-nav-link"
-                   href="#how-it-works">
+                    Discover players who have demonstrated
+                    warehouse simulation performance.
 
-                    How It Works
+                </p>
 
-                </a>
+                <ul class="arcade-checklist">
 
-                <a class="wj-button"
-                   href="/leaderboard#game">
+                    <li>Browse candidate profiles.</li>
+                    <li>Filter by supported departments and regions.</li>
+                    <li>Review simulation performance.</li>
+                    <li>Discover Open to Work players.</li>
+                    <li>Request a $19.99 introduction.</li>
+                    <li>Access contacts after payment and consent.</li>
+
+                </ul>
+
+                <a href="/leaderboard#game"
+                   class="arcade-btn arcade-btn-green">
 
                     FIND TALENT
 
                 </a>
 
-                <a class="wj-button primary"
-                   href="#game">
+            </article>
+
+            <article id="employers"
+                     class="arcade-recruitment-card"
+                     style="--accent:#8755ff">
+
+                <div class="arcade-recruitment-icon">🏭</div>
+
+                <div class="arcade-kicker">
+                    Warehouse Companies
+                </div>
+
+                <h3>Build Your Crew</h3>
+
+                <p>
+
+                    Add a simulation-based talent discovery
+                    channel to your hiring strategy.
+
+                </p>
+
+                <ul class="arcade-checklist">
+
+                    <li>Discover department-specific candidates.</li>
+                    <li>Supplement traditional résumé screening.</li>
+                    <li>Support seasonal and direct hiring.</li>
+                    <li>Communicate job requirements.</li>
+                    <li>Identify potential training needs.</li>
+                    <li>Retain control of hiring decisions.</li>
+
+                </ul>
+
+                <a href="/?dashboard=recruiter#game"
+                   class="arcade-btn">
+
+                    EMPLOYER DASHBOARD
+
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     PRICING
+     ===================================================== -->
+
+<section id="pricing"
+         class="arcade-section wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-heading"
+             style="text-align:center">
+
+            <div class="arcade-kicker">
+                Simple Access
+            </div>
+
+            <h2>PLAY FREE. <span>SCOUT TALENT.</span></h2>
+
+        </div>
+
+        <div class="arcade-pricing">
+
+            <article class="arcade-price-card">
+
+                <h3>Player Access</h3>
+
+                <div class="arcade-price">$0</div>
+
+                <div class="arcade-price-caption">
+                    Free gameplay and candidate access
+                </div>
+
+                <ul class="arcade-checklist">
+
+                    <li>Available simulation departments.</li>
+                    <li>Interactive warehouse missions.</li>
+                    <li>Player profiles and Skills Passport.</li>
+                    <li>Eligible leaderboard participation.</li>
+                    <li>No candidate introduction fee.</li>
+
+                </ul>
+
+                <a href="#game"
+                   class="arcade-btn arcade-btn-primary">
 
                     PLAY FREE
 
                 </a>
 
-            </nav>
+            </article>
+
+            <article class="arcade-price-card recruiter">
+
+                <h3>Talent Scout</h3>
+
+                <div class="arcade-price">$19.99</div>
+
+                <div class="arcade-price-caption">
+                    Per candidate introduction request
+                </div>
+
+                <ul class="arcade-checklist">
+
+                    <li>Browse public candidate profiles.</li>
+                    <li>Review simulation performance.</li>
+                    <li>Send compensation and shift details.</li>
+                    <li>Request a candidate introduction.</li>
+                    <li>Contact access requires candidate acceptance.</li>
+
+                </ul>
+
+                <a href="/leaderboard#game"
+                   class="arcade-btn arcade-btn-green">
+
+                    DISCOVER PLAYERS
+
+                </a>
+
+            </article>
 
         </div>
 
-    </header>
+        <p class="arcade-disclaimer">
 
-    <main>
+            Warehouse Jobz is a simulation and recruitment
+            discovery platform. Gameplay does not provide
+            operator certification or guarantee employment.
 
-        <!-- ===================================================
-             HERO
-             =================================================== -->
+        </p>
 
-        <section class="wj-hero wj-page-content">
+    </div>
 
-            <div class="wj-container">
+</section>
 
-                <div class="wj-hero-grid">
+<!-- =====================================================
+     FAQ
+     ===================================================== -->
 
-                    <div>
+<section id="faq"
+         class="arcade-section
+                arcade-section-dark
+                wj-page-content">
 
-                        <div class="wj-kicker">
+    <div class="arcade-container">
 
-                            THE WAREHOUSE TALENT MARKETPLACE
+        <div class="arcade-heading"
+             style="text-align:center">
 
-                        </div>
-
-                        <h1>
-
-                            Don't just apply.
-
-                            <span>Prove your skills.</span>
-
-                        </h1>
-
-                        <p class="wj-hero-description">
-
-                            Warehouse Jobz connects warehouse
-                            applicants, recruiters and employers
-                            through interactive simulations,
-                            skills-based candidate profiles
-                            and secure recruitment introductions.
-
-                            Practice warehouse operations,
-                            demonstrate your abilities and
-                            discover your next career opportunity.
-
-                        </p>
-
-                        <div class="wj-actions">
-
-                            <a class="wj-button primary large"
-                               href="#game">
-
-                                PLAY &amp; GET DISCOVERED
-
-                            </a>
-
-                            <a class="wj-button large"
-                               href="/leaderboard#game">
-
-                                FIND WAREHOUSE TALENT
-
-                            </a>
-
-                        </div>
-
-                        <p class="wj-hero-note">
-
-                            Free for applicants.
-                            No recruitment fee for job seekers.
-                            Play directly in your browser.
-
-                        </p>
-
-                    </div>
-
-                    <!-- ILLUSTRATIVE CANDIDATE PROFILE -->
-
-                    <div class="wj-passport">
-
-                        <div class="wj-passport-header">
-
-                            <span class="wj-passport-title">
-
-                                WAREHOUSE SKILLS PASSPORT
-
-                            </span>
-
-                            <span class="wj-example-label">
-
-                                SAMPLE PROFILE
-
-                            </span>
-
-                        </div>
-
-                        <div class="wj-player">
-
-                            <div class="wj-avatar">
-
-                                WJ
-
-                            </div>
-
-                            <div>
-
-                                <h3>Player WJ-10482</h3>
-
-                                <p>Atlanta Metro, Georgia</p>
-
-                            </div>
-
-                        </div>
-
-                        <div class="wj-available">
-
-                            ● OPEN TO WORK
-
-                        </div>
-
-                        <div class="wj-metrics">
-
-                            <div class="wj-metric">
-
-                                <strong>9,850</strong>
-
-                                <small>Game Score</small>
-
-                            </div>
-
-                            <div class="wj-metric">
-
-                                <strong>99%</strong>
-
-                                <small>Pick Accuracy</small>
-
-                            </div>
-
-                            <div class="wj-metric">
-
-                                <strong>24</strong>
-
-                                <small>Missions</small>
-
-                            </div>
-
-                        </div>
-
-                        <div class="wj-skill">
-
-                            <div class="wj-skill-label">
-
-                                <span>Forklift Operations</span>
-
-                                <strong>98%</strong>
-
-                            </div>
-
-                            <div class="wj-progress">
-
-                                <span style="width:98%"></span>
-
-                            </div>
-
-                        </div>
-
-                        <div class="wj-skill">
-
-                            <div class="wj-skill-label">
-
-                                <span>Order Picking</span>
-
-                                <strong>99%</strong>
-
-                            </div>
-
-                            <div class="wj-progress">
-
-                                <span style="width:99%"></span>
-
-                            </div>
-
-                        </div>
-
-                        <a class="wj-button green"
-                           href="/leaderboard#game">
-
-                            DISCOVER AVAILABLE CANDIDATES
-
-                        </a>
-
-                        <p class="wj-private-note">
-
-                            Illustrative profile and fictional scores.
-                            Candidate identity is protected.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="wj-value-strip">
-
-                    <div class="wj-value">
-
-                        <strong>$0</strong>
-
-                        <span>Applicant Access</span>
-
-                    </div>
-
-                    <div class="wj-value">
-
-                        <strong>$19.99</strong>
-
-                        <span>Candidate Introduction</span>
-
-                    </div>
-
-                    <div class="wj-value">
-
-                        <strong>9</strong>
-
-                        <span>Planned Departments</span>
-
-                    </div>
-
-                    <div class="wj-value">
-
-                        <strong>24/7</strong>
-
-                        <span>Online Talent Discovery</span>
-
-                    </div>
-
-                </div>
-
+            <div class="arcade-kicker">
+                Player Support
             </div>
 
-        </section>
+            <h2>NEED <span>HELP?</span></h2>
 
-        <!-- ===================================================
-             APPLICANTS, RECRUITERS AND EMPLOYERS
-             =================================================== -->
+        </div>
 
-        <section class="wj-section wj-page-content">
+        <div class="arcade-faq">
 
-            <div class="wj-container">
+            <details>
 
-                <div class="wj-section-heading wj-center">
-
-                    <div class="wj-kicker">
-
-                        ONE PLATFORM. THREE SOLUTIONS.
-
-                    </div>
-
-                    <h2>
-
-                        A smarter way to work and hire.
-
-                    </h2>
-
-                    <p>
-
-                        Warehouse Jobz brings applicants,
-                        staffing professionals and warehouse
-                        companies together around demonstrated
-                        simulation performance rather than
-                        relying on résumés alone.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-grid">
-
-                    <!-- APPLICANTS -->
-
-                    <article class="wj-card"
-                             id="applicants">
-
-                        <div class="wj-card-icon">
-
-                            🎮
-
-                        </div>
-
-                        <div class="wj-kicker">
-
-                            FOR APPLICANTS
-
-                        </div>
-
-                        <h3>
-
-                            Turn your skills into opportunities.
-
-                        </h3>
-
-                        <p>
-
-                            Looking for warehouse work but
-                            struggling to get noticed?
-                            Build a profile that demonstrates
-                            what you can do.
-
-                        </p>
-
-                        <ul class="wj-checklist">
-
-                            <li>
-
-                                Play available warehouse simulations
-                                for free.
-
-                            </li>
-
-                            <li>
-
-                                Practice warehouse procedures
-                                and improve your performance.
-
-                            </li>
-
-                            <li>
-
-                                Build your Warehouse Skills Passport.
-
-                            </li>
-
-                            <li>
-
-                                Compete on department leaderboards.
-
-                            </li>
-
-                            <li>
-
-                                Enable Open to Work to receive
-                                recruitment introductions.
-
-                            </li>
-
-                            <li>
-
-                                Review job details before sharing
-                                your private contact information.
-
-                            </li>
-
-                            <li>
-
-                                Accept or decline opportunities
-                                on your own terms.
-
-                            </li>
-
-                        </ul>
-
-                        <a class="wj-button primary"
-                           href="#game">
-
-                            START PLAYING FREE
-
-                        </a>
-
-                    </article>
-
-                    <!-- RECRUITERS -->
-
-                    <article class="wj-card"
-                             id="recruiters">
-
-                        <div class="wj-card-icon">
-
-                            🎯
-
-                        </div>
-
-                        <div class="wj-kicker">
-
-                            FOR RECRUITERS &amp; STAFFING AGENCIES
-
-                        </div>
-
-                        <h3>
-
-                            Spend less time searching.
-
-                        </h3>
-
-                        <p>
-
-                            Discover warehouse candidates
-                            who have demonstrated simulation
-                            performance and indicated that
-                            they are interested in employment.
-
-                        </p>
-
-                        <ul class="wj-checklist">
-
-                            <li>
-
-                                Browse available candidate profiles.
-
-                            </li>
-
-                            <li>
-
-                                Filter talent by department
-                                and supported geographic regions.
-
-                            </li>
-
-                            <li>
-
-                                Review simulation scores
-                                and completed missions.
-
-                            </li>
-
-                            <li>
-
-                                Focus on candidates who
-                                are Open to Work.
-
-                            </li>
-
-                            <li>
-
-                                Send job title, location,
-                                compensation and shift details.
-
-                            </li>
-
-                            <li>
-
-                                Request a candidate introduction
-                                for a flat $19.99 fee.
-
-                            </li>
-
-                            <li>
-
-                                Access authorized contact information
-                                after payment and candidate acceptance.
-
-                            </li>
-
-                        </ul>
-
-                        <a class="wj-button primary"
-                           href="/leaderboard#game">
-
-                            BROWSE AVAILABLE TALENT
-
-                        </a>
-
-                    </article>
-
-                    <!-- WAREHOUSE COMPANIES -->
-
-                    <article class="wj-card"
-                             id="employers">
-
-                        <div class="wj-card-icon">
-
-                            🏭
-
-                        </div>
-
-                        <div class="wj-kicker">
-
-                            FOR WAREHOUSE COMPANIES
-
-                        </div>
-
-                        <h3>
-
-                            Build a more prepared workforce.
-
-                        </h3>
-
-                        <p>
-
-                            Distribution centers, fulfillment
-                            operations, manufacturers and
-                            third-party logistics providers
-                            can use Warehouse Jobz as an
-                            additional talent sourcing channel.
-
-                        </p>
-
-                        <ul class="wj-checklist">
-
-                            <li>
-
-                                Discover candidates by
-                                warehouse department.
-
-                            </li>
-
-                            <li>
-
-                                Supplement résumé screening
-                                with simulation performance.
-
-                            </li>
-
-                            <li>
-
-                                Build candidate pipelines
-                                before peak hiring periods.
-
-                            </li>
-
-                            <li>
-
-                                Support direct hiring
-                                and seasonal staffing.
-
-                            </li>
-
-                            <li>
-
-                                Identify potential training
-                                and onboarding needs.
-
-                            </li>
-
-                            <li>
-
-                                Communicate job requirements
-                                before scheduling interviews.
-
-                            </li>
-
-                            <li>
-
-                                Retain control of interviews,
-                                assessments and hiring decisions.
-
-                            </li>
-
-                        </ul>
-
-                        <a class="wj-button primary"
-                           href="/?dashboard=recruiter#game">
-
-                            EMPLOYER DASHBOARD
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             INDUSTRY PAIN POINTS
-             =================================================== -->
-
-        <section class="wj-section
-                        wj-section-alt
-                        wj-page-content">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        THE WAREHOUSE HIRING PROBLEM
-
-                    </div>
-
-                    <h2>
-
-                        Traditional hiring wasn't built
-                        around warehouse performance.
-
-                    </h2>
-
-                    <p>
-
-                        Warehouse hiring teams often face
-                        high application volumes, inconsistent
-                        candidate information, urgent staffing
-                        needs and costly recruitment processes.
-
-                        Warehouse Jobz is designed to make
-                        candidate discovery more focused,
-                        transparent and efficient.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-table-wrap">
-
-                    <table class="wj-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>Hiring Pain Point</th>
-
-                                <th>Traditional Process</th>
-
-                                <th>Warehouse Jobz Approach</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-
-                                <td>Candidate qualifications</td>
-
-                                <td>
-
-                                    Rely heavily on self-reported
-                                    experience and résumés.
-
-                                </td>
-
-                                <td>
-
-                                    Review additional job-related
-                                    simulation performance.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>High application volume</td>
-
-                                <td>
-
-                                    Manually review large numbers
-                                    of applications.
-
-                                </td>
-
-                                <td>
-
-                                    Discover candidates through
-                                    department-specific profiles.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Candidate availability</td>
-
-                                <td>
-
-                                    Contact candidates who may
-                                    no longer be interested.
-
-                                </td>
-
-                                <td>
-
-                                    Focus on opt-in Open to Work
-                                    profiles and request consent.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Recruitment costs</td>
-
-                                <td>
-
-                                    Spend on advertising,
-                                    subscriptions or sourcing tools.
-
-                                </td>
-
-                                <td>
-
-                                    Browse profiles and request
-                                    individual $19.99 introductions.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Entry-level hiring</td>
-
-                                <td>
-
-                                    Limited work history can make
-                                    applicants difficult to evaluate.
-
-                                </td>
-
-                                <td>
-
-                                    Give applicants another way
-                                    to demonstrate their abilities.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Candidate privacy</td>
-
-                                <td>
-
-                                    Personal information may be
-                                    distributed across job boards.
-
-                                </td>
-
-                                <td>
-
-                                    Use anonymous public profiles
-                                    and consent-based contact access.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Peak-season staffing</td>
-
-                                <td>
-
-                                    Begin sourcing when
-                                    staffing shortages occur.
-
-                                </td>
-
-                                <td>
-
-                                    Build a searchable talent
-                                    pipeline before hiring demand peaks.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Job expectation mismatch</td>
-
-                                <td>
-
-                                    Candidates may not understand
-                                    warehouse tasks before applying.
-
-                                </td>
-
-                                <td>
-
-                                    Explore simulated operations
-                                    and review job details before connecting.
-
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Interview preparation</td>
-
-                                <td>
-
-                                    Start with limited information
-                                    about practical knowledge.
-
-                                </td>
-
-                                <td>
-
-                                    Use simulation results to guide
-                                    more focused interview questions.
-
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             HOW IT WORKS
-             =================================================== -->
-
-        <section class="wj-section wj-page-content"
-                 id="how-it-works">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading wj-center">
-
-                    <div class="wj-kicker">
-
-                        FROM GAMEPLAY TO CAREER OPPORTUNITIES
-
-                    </div>
-
-                    <h2>
-
-                        Play. Train. Rank. Get Hired.
-
-                    </h2>
-
-                    <p>
-
-                        A new approach to warehouse talent
-                        discovery that gives applicants
-                        more ways to demonstrate their abilities.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-steps">
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            01
-
-                        </div>
-
-                        <h3>Play</h3>
-
-                        <p>
-
-                            Choose an available warehouse
-                            department and complete interactive
-                            simulation missions directly
-                            in your browser.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            02
-
-                        </div>
-
-                        <h3>Train</h3>
-
-                        <p>
-
-                            Practice operational procedures,
-                            improve accuracy, develop familiarity
-                            with warehouse tasks and learn
-                            from simulation feedback.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            03
-
-                        </div>
-
-                        <h3>Rank</h3>
-
-                        <p>
-
-                            Save eligible results, build your
-                            Skills Passport and participate
-                            in department leaderboards
-                            after applicable verification.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            04
-
-                        </div>
-
-                        <h3>Get Discovered</h3>
-
-                        <p>
-
-                            Enable Open to Work, receive
-                            recruitment introductions and
-                            decide which employment opportunities
-                            you want to pursue.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-                <div class="wj-actions"
-                     style="justify-content:center;margin-top:36px">
-
-                    <a class="wj-button primary large"
-                       href="#game">
-
-                        BUILD YOUR SKILLS PASSPORT
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             WAREHOUSE DEPARTMENTS
-             =================================================== -->
-
-        <section class="wj-section
-                        wj-section-alt
-                        wj-page-content"
-                 id="departments">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        MORE THAN A FORKLIFT GAME
-
-                    </div>
-
-                    <h2>
-
-                        Explore the entire warehouse.
-
-                    </h2>
-
-                    <p>
-
-                        Warehouse Jobz is expanding into
-                        nine warehouse departments to support
-                        a wider range of logistics careers
-                        and operational skills.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-departments">
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            🚜
-
-                        </div>
-
-                        <h3>Forklift Operations</h3>
-
-                        <p>
-
-                            Equipment inspection, simulated
-                            forklift operation, pallet handling,
-                            putaway and trailer loading.
-
-                        </p>
-
-                        <span class="wj-department-status available">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            📦
-
-                        </div>
-
-                        <h3>Order Picking</h3>
-
-                        <p>
-
-                            Location verification, SKU scanning,
-                            quantity accuracy and order
-                            fulfillment missions.
-
-                        </p>
-
-                        <span class="wj-department-status available">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            🚚
-
-                        </div>
-
-                        <h3>Inbound Receiving</h3>
-
-                        <p>
-
-                            Planned receiving, freight inspection,
-                            inventory verification and
-                            discrepancy management.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            📫
-
-                        </div>
-
-                        <h3>Packing</h3>
-
-                        <p>
-
-                            Planned order verification,
-                            packaging selection, labeling
-                            and shipment preparation.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            📋
-
-                        </div>
-
-                        <h3>Inventory Control</h3>
-
-                        <p>
-
-                            Planned cycle counting,
-                            inventory reconciliation,
-                            location accuracy and auditing.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            🚛
-
-                        </div>
-
-                        <h3>Outbound Shipping</h3>
-
-                        <p>
-
-                            Planned shipment verification,
-                            staging, freight coordination
-                            and outbound documentation.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            🔍
-
-                        </div>
-
-                        <h3>Quality Assurance</h3>
-
-                        <p>
-
-                            Planned product inspections,
-                            damage identification,
-                            defect tracking and quality checks.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            🏗️
-
-                        </div>
-
-                        <h3>Dock &amp; Yard Management</h3>
-
-                        <p>
-
-                            Planned trailer coordination,
-                            dock assignments, yard operations
-                            and freight movement.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                    <article class="wj-department">
-
-                        <div class="wj-department-icon">
-
-                            📊
-
-                        </div>
-
-                        <h3>Warehouse Management</h3>
-
-                        <p>
-
-                            Planned labor allocation,
-                            productivity monitoring,
-                            operational decisions and
-                            workflow management.
-
-                        </p>
-
-                        <span class="wj-department-status">
-
-                            ● AVAILABLE
-
-                        </span>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             SIMULATOR INTRODUCTION
-             =================================================== -->
-
-        <section class="wj-page-content">
-
-            <div class="wj-container wj-simulator-heading">
-
-                <div class="wj-kicker">
-
-                    YOUR CAREER STARTS HERE
-
-                </div>
-
-                <h2>
-
-                    Enter the Warehouse Jobz Simulator.
-
-                </h2>
+                <summary>
+                    What is Warehouse Jobz?
+                </summary>
 
                 <p>
 
-                    Select a department, complete missions
-                    and start building your Skills Passport.
+                    Warehouse Jobz is a warehouse simulation
+                    game and talent discovery platform
+                    connecting players with potential employers.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Is Warehouse Jobz free to play?
+                </summary>
+
+                <p>
+
+                    Yes. Players can access available simulations,
+                    create profiles and participate in recruitment
+                    without paying a candidate introduction fee.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I play on my phone?
+                </summary>
+
+                <p>
+
+                    Warehouse Jobz supports compatible mobile
+                    browsers. Landscape orientation is recommended
+                    for the 3D forklift simulation.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    How do recruiters contact players?
+                </summary>
+
+                <p>
+
+                    Recruiters can request a candidate introduction
+                    for $19.99. Authorized contact access requires
+                    confirmed payment and candidate acceptance.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Is my personal information public?
+                </summary>
+
+                <p>
+
+                    Public recruitment profiles are designed
+                    to use anonymous player IDs. Private contact
+                    information should only be shared through
+                    authorized, consent-based introductions.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Can I earn forklift certification?
+                </summary>
+
+                <p>
+
+                    No. Warehouse Jobz provides simulation practice
+                    and talent discovery. It does not replace
+                    required workplace training, evaluation
+                    or operator certification.
+
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Does playing guarantee a warehouse job?
+                </summary>
+
+                <p>
+
+                    No. Gameplay provides another opportunity
+                    to demonstrate simulation performance.
+                    Employment decisions remain with employers.
+
+                </p>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FINAL CTA
+     ===================================================== -->
+
+<section class="arcade-final wj-page-content">
+
+    <div class="arcade-kicker">
+        Your Next Shift Awaits
+    </div>
+
+    <h2>
+
+        READY TO
+        <br>
+        <span>CLOCK IN?</span>
+
+    </h2>
+
+    <p>
+
+        Start your warehouse career mode.
+        Complete missions, build your Skills Passport
+        and see how far your skills can take you.
+
+    </p>
+
+    <div class="arcade-actions">
+
+        <a href="#game"
+           class="arcade-btn
+                  arcade-btn-primary
+                  arcade-btn-large">
+
+            ▶ PLAY WAREHOUSE JOBZ
+
+        </a>
+
+        <a href="/leaderboard#game"
+           class="arcade-btn arcade-btn-large">
+
+            🏆 VIEW LEADERBOARD
+
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="arcade-footer wj-page-content">
+
+    <div class="arcade-container">
+
+        <div class="arcade-footer-grid">
+
+            <div class="arcade-footer-brand">
+
+                <a href="/" class="arcade-logo">
+
+                    WAREHOUSE
+                    <strong>JOBZ</strong>
+                    <small>THE SIMULATOR</small>
+
+                </a>
+
+                <p>
+
+                    Clock in. Level up. Get discovered.
+
+                    A warehouse simulation game
+                    with real-world career opportunities.
 
                 </p>
 
             </div>
 
-        </section>
+            <div>
 
-        <!-- GAME TOOLBAR -->
+                <h4>The Game</h4>
 
-        <div class="wj-toolbar wj-page-content">
+                <div class="arcade-footer-links">
 
-            <div class="wj-container wj-toolbar-inner">
+                    <a href="#game">Play Free</a>
+                    <a href="#departments">Game Modes</a>
+                    <a href="/leaderboard#game">Leaderboard</a>
+                    <a href="#how-it-works">Career Mode</a>
 
-                <p>
+                </div>
 
-                    Free browser gameplay.
-                    Landscape recommended for mobile 3D gameplay.
+            </div>
 
-                </p>
+            <div>
 
-                <div class="wj-actions">
+                <h4>Recruitment</h4>
 
-                    <a class="wj-button"
-                       href="/leaderboard#game">
+                <div class="arcade-footer-links">
 
-                        Leaderboard
+                    <a href="#applicants">Players</a>
+                    <a href="#recruiters">Recruiters</a>
+                    <a href="#employers">Employers</a>
+                    <a href="#pricing">Pricing</a>
 
-                    </a>
+                </div>
 
-                    <a class="wj-button"
-                       href="/?dashboard=candidate#game">
+            </div>
 
+            <div>
+
+                <h4>Support</h4>
+
+                <div class="arcade-footer-links">
+
+                    <a href="#faq">FAQ</a>
+
+                    <a href="/?dashboard=candidate#game">
                         My Opportunities
-
                     </a>
 
-                    <button class="wj-button"
-                            id="wj-fullscreen"
-                            type="button">
-
-                        Fullscreen
-
-                    </button>
-
-                    <button class="wj-button"
-                            id="wj-share"
-                            type="button">
-
-                        Share
-
-                    </button>
+                    <a href="/?dashboard=recruiter#game">
+                        Recruiter Dashboard
+                    </a>
 
                 </div>
-
-                <p id="wj-status"
-                   role="status"
-                   aria-live="polite">
-
-                </p>
 
             </div>
 
         </div>
 
-        <!-- ===================================================
-             REQUIRED GAME CONTAINER
+        <div class="arcade-footer-bottom">
 
-             DO NOT REMOVE OR RENAME #game OR #loading.
-             src/main.js depends on the existing game structure.
-             =================================================== -->
-
-        <section id="game"
-                 aria-label="Warehouse Jobz Simulator">
-
-            <div id="loading"
-                 role="status"
-                 aria-live="polite">
-
-                WAREHOUSE JOBZ SIMULATOR
-                · Loading the warehouse…
-
-            </div>
-
-            <noscript>
-
-                <p style="padding:2em">
-
-                    Warehouse Jobz Simulator requires
-                    JavaScript and a compatible WebGL browser.
-
-                    Enable JavaScript to access gameplay,
-                    rankings and recruitment features.
-
-                </p>
-
-            </noscript>
-
-        </section>
-
-        <!-- ===================================================
-             RECRUITMENT PROCESS
-             =================================================== -->
-
-        <section class="wj-section wj-page-content"
-                 id="recruitment">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        RECRUITMENT WITHOUT THE GUESSWORK
-
-                    </div>
-
-                    <h2>
-
-                        How candidate introductions work.
-
-                    </h2>
-
-                    <p>
-
-                        Employers and staffing professionals
-                        can discover interested warehouse
-                        candidates without exposing personal
-                        information publicly.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-steps">
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            01
-
-                        </div>
-
-                        <h3>Discover Talent</h3>
-
-                        <p>
-
-                            Browse department leaderboards,
-                            review available performance
-                            information and identify candidates
-                            who are Open to Work.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            02
-
-                        </div>
-
-                        <h3>Submit an Opportunity</h3>
-
-                        <p>
-
-                            Provide your company name,
-                            job title, location, compensation,
-                            shift and recruitment message.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            03
-
-                        </div>
-
-                        <h3>Request an Introduction</h3>
-
-                        <p>
-
-                            Pay the standard $19.99 introduction
-                            fee through secure Stripe checkout.
-
-                            The candidate can then review
-                            your recruitment opportunity.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-step">
-
-                        <div class="wj-step-number">
-
-                            04
-
-                        </div>
-
-                        <h3>Connect With Consent</h3>
-
-                        <p>
-
-                            Once payment is confirmed and
-                            the candidate accepts, access
-                            their authorized contact information
-                            through your recruiter dashboard.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             PRICING
-             =================================================== -->
-
-        <section class="wj-section
-                        wj-section-alt
-                        wj-page-content"
-                 id="pricing">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading wj-center">
-
-                    <div class="wj-kicker">
-
-                        SIMPLE &amp; TRANSPARENT
-
-                    </div>
-
-                    <h2>
-
-                        Free for talent. Simple for employers.
-
-                    </h2>
-
-                    <p>
-
-                        Applicants should not have to pay
-                        to be discovered.
-
-                        Recruiters and employers pay
-                        for individual candidate introductions.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-pricing">
-
-                    <article class="wj-price-card">
-
-                        <h3>Applicants</h3>
-
-                        <div class="wj-price">
-
-                            $0
-
-                        </div>
-
-                        <div class="wj-price-caption">
-
-                            Free applicant access
-
-                        </div>
-
-                        <ul class="wj-checklist">
-
-                            <li>Available warehouse simulations</li>
-
-                            <li>Player profile</li>
-
-                            <li>Warehouse Skills Passport</li>
-
-                            <li>Eligible leaderboard participation</li>
-
-                            <li>Open to Work availability</li>
-
-                            <li>Recruitment opportunity inbox</li>
-
-                            <li>Accept or decline introductions</li>
-
-                            <li>No candidate introduction fee</li>
-
-                        </ul>
-
-                        <a class="wj-button primary large"
-                           href="#game">
-
-                            PLAY FOR FREE
-
-                        </a>
-
-                    </article>
-
-                    <article class="wj-price-card recruiter">
-
-                        <h3>Recruiters &amp; Employers</h3>
-
-                        <div class="wj-price">
-
-                            $19.99
-
-                        </div>
-
-                        <div class="wj-price-caption">
-
-                            USD per candidate introduction request
-
-                        </div>
-
-                        <ul class="wj-checklist">
-
-                            <li>Browse anonymous candidate profiles</li>
-
-                            <li>Department-specific talent discovery</li>
-
-                            <li>Review available simulation results</li>
-
-                            <li>Discover Open to Work candidates</li>
-
-                            <li>Submit detailed employment opportunities</li>
-
-                            <li>Secure Stripe payment processing</li>
-
-                            <li>Consent-based candidate contact access</li>
-
-                            <li>No subscription required for individual introductions</li>
-
-                        </ul>
-
-                        <a class="wj-button primary large"
-                           href="/leaderboard#game">
-
-                            FIND YOUR NEXT HIRE
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-                <p class="wj-disclaimer">
-
-                    Introduction fees do not guarantee
-                    candidate acceptance, an interview,
-                    employment or successful placement.
-
-                    Contact information is available only
-                    after confirmed payment and candidate
-                    acceptance. Applicable payment and
-                    refund terms must be reviewed at checkout.
-
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             CANDIDATE PRIVACY
-             =================================================== -->
-
-        <section class="wj-section wj-page-content"
-                 id="privacy">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        PRIVACY BY DESIGN
-
-                    </div>
-
-                    <h2>
-
-                        Your skills are public.
-                        Your identity is your decision.
-
-                    </h2>
-
-                    <p>
-
-                        Warehouse Jobz is designed to protect
-                        applicants from unwanted contact
-                        while allowing legitimate recruiters
-                        to discover potential candidates.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-privacy">
-
-                    <article class="wj-privacy-card">
-
-                        <h3>
-
-                            Public Skills Passport
-
-                        </h3>
-
-                        <p>
-
-                            Information intended for public
-                            talent discovery includes:
-
-                        </p>
-
-                        <ul class="wj-checklist">
-
-                            <li>Anonymous Warehouse Jobz player ID</li>
-
-                            <li>General geographic region</li>
-
-                            <li>Warehouse department performance</li>
-
-                            <li>Eligible simulation results</li>
-
-                            <li>Completed missions</li>
-
-                            <li>Open to Work availability</li>
-
-                        </ul>
-
-                    </article>
-
-                    <article class="wj-privacy-card">
-
-                        <h3>
-
-                            Protected Candidate Information
-
-                        </h3>
-
-                        <p>
-
-                            Private information is intended
-                            to remain protected from public
-                            recruitment searches.
-
-                        </p>
-
-                        <ul class="wj-checklist">
-
-                            <li>Full name</li>
-
-                            <li>Email address</li>
-
-                            <li>Mobile phone number</li>
-
-                            <li>Current warehouse employer</li>
-
-                            <li>Private account information</li>
-
-                            <li>Contact-sharing preferences</li>
-
-                        </ul>
-
-                    </article>
-
-                </div>
-
-                <p class="wj-disclaimer">
-
-                    Applicants control whether they participate
-                    in recruitment and which authorized contact
-                    details they share.
-
-                    Public profile links should be shared carefully,
-                    since posting an anonymous profile through
-                    an identifiable social account may reveal
-                    the applicant's identity.
-
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             WAREHOUSE COMPANY BENEFITS
-             =================================================== -->
-
-        <section class="wj-section
-                        wj-section-alt
-                        wj-page-content">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        BUILT FOR WAREHOUSE OPERATIONS
-
-                    </div>
-
-                    <h2>
-
-                        A new talent sourcing channel
-                        for the logistics industry.
-
-                    </h2>
-
-                    <p>
-
-                        Warehouse Jobz is designed for
-                        distribution centers, fulfillment
-                        companies, staffing agencies,
-                        manufacturers, retailers and
-                        third-party logistics operations.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-grid">
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">⏱️</div>
-
-                        <h3>Time-to-Hire</h3>
-
-                        <p>
-
-                            Reduce unnecessary sourcing steps
-                            by discovering interested candidates
-                            and reviewing relevant simulation
-                            information before interviews.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">📈</div>
-
-                        <h3>Peak-Season Staffing</h3>
-
-                        <p>
-
-                            Develop a talent pipeline ahead
-                            of holiday demand, seasonal surges,
-                            new warehouse openings and
-                            operational expansion.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">🎯</div>
-
-                        <h3>Skills-Based Discovery</h3>
-
-                        <p>
-
-                            Supplement traditional recruiting
-                            with department-specific simulation
-                            performance rather than relying
-                            exclusively on résumé keywords.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">💰</div>
-
-                        <h3>Predictable Sourcing Costs</h3>
-
-                        <p>
-
-                            Use a transparent individual
-                            introduction fee instead of
-                            committing to a subscription
-                            for basic candidate introductions.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">🤝</div>
-
-                        <h3>Candidate Engagement</h3>
-
-                        <p>
-
-                            Present compensation, shift and
-                            location details before connecting,
-                            helping applicants determine
-                            whether an opportunity fits.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <div class="wj-card-icon">🛡️</div>
-
-                        <h3>Training Awareness</h3>
-
-                        <p>
-
-                            Use simulation activities as
-                            supplementary practice and
-                            discussion material to help identify
-                            potential onboarding needs.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-                <p class="wj-disclaimer">
-
-                    These are intended benefits, not measured
-                    guarantees of reduced hiring costs,
-                    improved retention or employee productivity.
-
-                    Employers should validate the job relevance
-                    and fairness of any assessment used in hiring.
-
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             SIMULATOR DETAILS
-             =================================================== -->
-
-        <section class="wj-section wj-page-content"
-                 id="controls">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading">
-
-                    <div class="wj-kicker">
-
-                        INTERACTIVE WAREHOUSE SIMULATION
-
-                    </div>
-
-                    <h2>
-
-                        Practice warehouse operations.
-
-                    </h2>
-
-                    <p>
-
-                        The Warehouse Jobz Simulator combines
-                        interactive warehouse missions with
-                        performance feedback and competitive
-                        gameplay.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-grid">
-
-                    <article class="wj-card">
-
-                        <h3>Forklift Operations</h3>
-
-                        <p>
-
-                            Explore a simulated warehouse,
-                            complete pre-shift inspection tasks,
-                            operate an LPG counterbalance
-                            forklift, move pallets and
-                            load trailers.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <h3>Order Picking</h3>
-
-                        <p>
-
-                            Practice location identification,
-                            SKU verification, quantity entry
-                            and order fulfillment using
-                            simulated scanning workflows.
-
-                        </p>
-
-                    </article>
-
-                    <article class="wj-card">
-
-                        <h3>Performance Feedback</h3>
-
-                        <p>
-
-                            Review available mission results,
-                            accuracy, task completion,
-                            safety-awareness feedback and
-                            competitive performance metrics.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-                <div class="wj-section-heading"
-                     style="margin-top:40px">
-
-                    <h2>Forklift controls</h2>
-
-                    <p>
-
-                        Keyboard, compatible gamepad
-                        and supported mobile touch controls.
-
-                        Refer to the in-game controls
-                        for the current configuration.
-
-                    </p>
-
-                </div>
-
-                <div class="wj-table-wrap">
-
-                    <table class="wj-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>Action</th>
-
-                                <th>Keyboard</th>
-
-                                <th>Gamepad</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-
-                                <td>Accelerator / Brake</td>
-
-                                <td>W / S</td>
-
-                                <td>RT / LT</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Steering</td>
-
-                                <td>A / D</td>
-
-                                <td>Left stick</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Inching Pedal</td>
-
-                                <td>Q</td>
-
-                                <td>LB</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Forward / Neutral / Reverse</td>
-
-                                <td>F / N / R</td>
-
-                                <td>See in-game controls</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Lift / Lower</td>
-
-                                <td>I / K</td>
-
-                                <td>Right stick up / down</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Tilt</td>
-
-                                <td>J / L</td>
-
-                                <td>Right stick left / right</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Side Shift</td>
-
-                                <td>U / O</td>
-
-                                <td>D-pad left / right</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Ignition</td>
-
-                                <td>T</td>
-
-                                <td>Start</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Seatbelt / Brake / Horn</td>
-
-                                <td>B / P / H</td>
-
-                                <td>Y / B / X</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Interact / Mount / Dismount</td>
-
-                                <td>E</td>
-
-                                <td>A</td>
-
-                            </tr>
-
-                            <tr>
-
-                                <td>Camera</td>
-
-                                <td>C</td>
-
-                                <td>Back</td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <p class="wj-disclaimer">
-
-                    Warehouse Jobz Simulator is an interactive
-                    practice and awareness platform.
-
-                    It does not provide forklift operator
-                    certification, replace required practical
-                    training or establish that an individual
-                    is qualified to operate real equipment.
-
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             FAQ
-             =================================================== -->
-
-        <section class="wj-section
-                        wj-section-alt
-                        wj-page-content"
-                 id="faq">
-
-            <div class="wj-container">
-
-                <div class="wj-section-heading wj-center">
-
-                    <div class="wj-kicker">
-
-                        FREQUENTLY ASKED QUESTIONS
-
-                    </div>
-
-                    <h2>
-
-                        Everything you need to know.
-
-                    </h2>
-
-                </div>
-
-                <div class="wj-faq">
-
-                    <details>
-
-                        <summary>
-
-                            What is Warehouse Jobz?
-
-                        </summary>
-
-                        <p>
-
-                            Warehouse Jobz is a warehouse
-                            talent marketplace that combines
-                            interactive simulations,
-                            skills profiles and consent-based
-                            recruitment introductions.
-
-                            It connects applicants with
-                            recruiters, staffing agencies
-                            and warehouse employers.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Is Warehouse Jobz free for applicants?
-
-                        </summary>
-
-                        <p>
-
-                            Yes. Applicants can play available
-                            simulations, create a player profile
-                            and participate in recruitment
-                            without paying an introduction fee.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            How do I get discovered by employers?
-
-                        </summary>
-
-                        <p>
-
-                            Complete available simulation missions,
-                            create your player profile and
-                            enable Open to Work.
-
-                            Eligible results can contribute
-                            to your Skills Passport and
-                            leaderboard visibility.
-
-                            Recruiters can then request
-                            an introduction.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Can I participate without warehouse experience?
-
-                        </summary>
-
-                        <p>
-
-                            Yes. Warehouse Jobz provides
-                            opportunities for beginners and
-                            experienced warehouse workers
-                            to explore simulated operations.
-
-                            Actual employment requirements
-                            vary by employer and position.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            How much does it cost recruiters?
-
-                        </summary>
-
-                        <p>
-
-                            The standard candidate introduction
-                            fee is $19.99 USD.
-
-                            Candidate contact access requires
-                            confirmed payment and candidate
-                            acceptance.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Can recruiters see my personal information?
-
-                        </summary>
-
-                        <p>
-
-                            Public recruitment profiles
-                            are designed to use anonymous
-                            player IDs.
-
-                            Private contact information is
-                            shared only through an authorized
-                            introduction after candidate consent.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            What happens if a candidate declines?
-
-                        </summary>
-
-                        <p>
-
-                            The recruiter does not receive
-                            the candidate's protected contact
-                            information.
-
-                            Any refund or credit eligibility
-                            is governed by the recruitment
-                            terms presented during checkout.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Can staffing agencies use Warehouse Jobz?
-
-                        </summary>
-
-                        <p>
-
-                            Yes. Staffing professionals can
-                            use Warehouse Jobz to discover
-                            potential warehouse candidates,
-                            review available simulation
-                            performance and request
-                            candidate introductions.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Can warehouse companies hire directly?
-
-                        </summary>
-
-                        <p>
-
-                            Yes. Warehouse employers can use
-                            the recruitment marketplace
-                            to connect with interested candidates.
-
-                            Employers remain responsible for
-                            interviews, qualification checks,
-                            employment offers and onboarding.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Does Warehouse Jobz provide forklift certification?
-
-                        </summary>
-
-                        <p>
-
-                            No. Warehouse Jobz is a simulation
-                            and recruitment discovery platform,
-                            not an operator certification provider
-                            or substitute for required
-                            workplace training.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Does playing guarantee employment?
-
-                        </summary>
-
-                        <p>
-
-                            No. Simulation participation
-                            provides an additional opportunity
-                            to demonstrate skills and connect
-                            with employers.
-
-                            Employment decisions remain
-                            with the employer.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Should employers hire based only on game scores?
-
-                        </summary>
-
-                        <p>
-
-                            No. Simulation results should be
-                            treated as supplementary information.
-
-                            Employers should use job-relevant
-                            and accessible hiring procedures,
-                            validate assessment suitability,
-                            and consider experience, interviews,
-                            qualifications and practical evaluations.
-
-                        </p>
-
-                    </details>
-
-                    <details>
-
-                        <summary>
-
-                            Can I play on my phone?
-
-                        </summary>
-
-                        <p>
-
-                            Warehouse Jobz supports compatible
-                            mobile browsers and supported
-                            touch controls.
-
-                            Landscape mode is recommended
-                            for the 3D forklift simulator.
-
-                        </p>
-
-                    </details>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ===================================================
-             FINAL CTA
-             =================================================== -->
-
-        <section class="wj-final wj-page-content">
-
-            <div class="wj-kicker">
-
-                THE NEXT GENERATION OF WAREHOUSE RECRUITMENT
-
-            </div>
-
-            <h2>
-
-                Your next opportunity
-                could start with a game.
-
-            </h2>
+            © <span id="wj-year">2026</span>
+            Warehouse Jobz. All rights reserved.
 
             <p>
 
-                Whether you're looking for your first
-                warehouse job, your next career opportunity
-                or your next great hire, Warehouse Jobz
-                gives you a new way to connect.
+                Simulation scores do not constitute
+                professional certification or a guarantee
+                of employment.
 
             </p>
 
-            <div class="wj-actions">
-
-                <a class="wj-button primary large"
-                   href="#game">
-
-                    PLAY. TRAIN. RANK. GET HIRED.
-
-                </a>
-
-                <a class="wj-button large"
-                   href="/leaderboard#game">
-
-                    DISCOVER WAREHOUSE TALENT
-
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- ===================================================
-         FOOTER
-         =================================================== -->
-
-    <footer class="wj-footer wj-page-content">
-
-        <div class="wj-container">
-
-            <div class="wj-footer-grid">
-
-                <div class="wj-footer-brand">
-
-                    <a class="wj-brand"
-                       href="/">
-
-                        WAREHOUSE JOBZ
-
-                        <small>
-
-                            PLAY. TRAIN. RANK. GET HIRED.
-
-                        </small>
-
-                    </a>
-
-                    <p>
-
-                        The warehouse talent marketplace
-                        powered by interactive simulations,
-                        skills-based discovery and
-                        consent-based recruitment.
-
-                    </p>
-
-                </div>
-
-                <div>
-
-                    <h4>Applicants</h4>
-
-                    <div class="wj-footer-links">
-
-                        <a href="#game">
-
-                            Play Free
-
-                        </a>
-
-                        <a href="#departments">
-
-                            Warehouse Departments
-
-                        </a>
-
-                        <a href="/leaderboard#game">
-
-                            Leaderboard
-
-                        </a>
-
-                        <a href="/?dashboard=candidate#game">
-
-                            My Job Opportunities
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <div>
-
-                    <h4>Recruitment</h4>
-
-                    <div class="wj-footer-links">
-
-                        <a href="#recruiters">
-
-                            For Recruiters
-
-                        </a>
-
-                        <a href="#employers">
-
-                            For Employers
-
-                        </a>
-
-                        <a href="/leaderboard#game">
-
-                            Find Candidates
-
-                        </a>
-
-                        <a href="/?dashboard=recruiter#game">
-
-                            Recruiter Dashboard
-
-                        </a>
-
-                        <a href="#pricing">
-
-                            Pricing
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <div>
-
-                    <h4>Resources</h4>
-
-                    <div class="wj-footer-links">
-
-                        <a href="#how-it-works">
-
-                            How It Works
-
-                        </a>
-
-                        <a href="#privacy">
-
-                            Candidate Privacy
-
-                        </a>
-
-                        <a href="#controls">
-
-                            Simulator Controls
-
-                        </a>
-
-                        <a href="#faq">
-
-                            FAQ
-
-                        </a>
-
-                        <a href="https://vidwms.com/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-
-                            Enterprise Software — VIDWMS
-
-                        </a>
-
-                        <a href="https://github.com/nirholas/forklift-simulator"
-                           target="_blank"
-                           rel="noopener noreferrer">
-
-                            Original Forklift Project
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="wj-footer-bottom">
-
-                <p>
-
-                    © <span id="wj-year">2026</span>
-                    Warehouse Jobz.
-                    All rights reserved to their respective owners.
-
-                </p>
-
-                <p>
-
-                    Warehouse Jobz is a talent discovery
-                    and simulation platform.
-
-                    Simulation performance is not a professional
-                    certification or guarantee of employment.
-
-                    Employers are responsible for lawful,
-                    accessible and job-relevant hiring decisions.
-
-                </p>
-
-            </div>
-
         </div>
 
-    </footer>
+    </div>
 
-    <!-- ===================================================
-         PAGE INTERACTIONS
-         =================================================== -->
+</footer>
 
-    <script>
+<!-- =====================================================
+     MOBILE QUICK ACCESS
+     ===================================================== -->
 
-        (() => {
+<div class="arcade-mobile-play wj-page-content"
+     id="wj-mobile-play">
 
-            'use strict';
+    <a href="#game"
+       class="arcade-btn arcade-btn-primary">
 
-            const game =
-                document.getElementById('game');
+        ▶ PLAY FREE
 
-            const full =
-                document.getElementById('wj-fullscreen');
+    </a>
 
-            const share =
-                document.getElementById('wj-share');
+    <a href="/leaderboard#game"
+       class="arcade-btn">
 
-            const status =
-                document.getElementById('wj-status');
+        🏆 RANKINGS
 
-            const year =
-                document.getElementById('wj-year');
+    </a>
 
-            const params =
-                new URLSearchParams(location.search);
+</div>
 
-            const canonical =
-                'https://warehousejobz.com/';
+<!-- =====================================================
+     APPLICATION UTILITIES
+     ===================================================== -->
 
-            if (year) {
+<script>
 
-                year.textContent =
-                    new Date().getFullYear();
-            }
+(() => {
 
-            // =================================================
-            // FULLSCREEN
-            // =================================================
+    'use strict';
 
-            full?.addEventListener(
-                'click',
-                async () => {
+    const game =
+        document.getElementById('game');
 
-                    try {
+    const full =
+        document.getElementById('wj-fullscreen');
 
-                        if (document.fullscreenElement) {
+    const share =
+        document.getElementById('wj-share');
 
-                            await document.exitFullscreen();
+    const status =
+        document.getElementById('wj-status');
 
-                        } else if (
-                            document.documentElement.requestFullscreen
-                        ) {
+    const year =
+        document.getElementById('wj-year');
 
-                            await document.documentElement
-                                .requestFullscreen();
+    const mobilePlay =
+        document.getElementById('wj-mobile-play');
 
-                            game.scrollIntoView({
+    const params =
+        new URLSearchParams(location.search);
 
-                                block: 'start',
+    const canonical =
+        'https://warehousejobz.com/';
 
-                                behavior: 'auto'
-                            });
+    if (year) {
 
-                        } else {
+        year.textContent =
+            new Date().getFullYear();
 
-                            game.scrollIntoView({
+    }
 
-                                block: 'start'
-                            });
+    // =============================================
+    // EMBEDDED MODE
+    // =============================================
 
-                            status.textContent =
-                                'Fullscreen is unavailable. ' +
-                                'Rotate to landscape for more space.';
-                        }
+    if (params.get('embed') === '1' ||
+        params.get('embedded') === '1') {
 
-                    } catch {
+        document.body.classList.add('embedded');
 
-                        status.textContent =
-                            'Fullscreen is unavailable in this browser.';
-                    }
-                }
-            );
+    }
 
-            document.addEventListener(
-                'fullscreenchange',
-                () => {
+    // =============================================
+    // FULLSCREEN
+    // =============================================
 
-                    if (!full) return;
+    full?.addEventListener('click', async () => {
 
-                    full.textContent =
-                        document.fullscreenElement
+        try {
 
-                            ? 'Exit fullscreen'
+            if (document.fullscreenElement) {
 
-                            : 'Fullscreen';
-                }
-            );
+                await document.exitFullscreen();
 
-            // =================================================
-            // SHARE WAREHOUSE JOBZ
-            // =================================================
+            } else if (
+                document.documentElement.requestFullscreen
+            ) {
 
-            share?.addEventListener(
-                'click',
-                async () => {
+                await document.documentElement
+                    .requestFullscreen();
 
-                    const shareData = {
+                game?.scrollIntoView({
 
-                        title:
-                            'Warehouse Jobz',
+                    block: 'start',
+                    behavior: 'auto'
 
-                        text:
-                            'Play. Train. Rank. Get Hired. ' +
-                            'Demonstrate your warehouse skills ' +
-                            'and get discovered by employers.',
-
-                        url:
-                            canonical
-                    };
-
-                    try {
-
-                        if (navigator.share) {
-
-                            await navigator.share(
-                                shareData
-                            );
-
-                        } else if (navigator.clipboard) {
-
-                            await navigator.clipboard.writeText(
-                                canonical
-                            );
-
-                            status.textContent =
-                                'Warehouse Jobz link copied.';
-
-                        } else {
-
-                            status.textContent =
-                                canonical;
-                        }
-
-                    } catch (error) {
-
-                        if (error.name !== 'AbortError') {
-
-                            status.textContent =
-                                canonical;
-                        }
-                    }
-                }
-            );
-
-            // =================================================
-            // DIRECT APPLICATION ROUTES
-            //
-            // game.js handles the actual dashboards,
-            // candidate profiles and recruitment actions.
-            // This section only scrolls to the application.
-            // =================================================
-
-            const directApplicationRoute =
-
-                location.pathname === '/leaderboard' ||
-
-                /^\/player\/[a-z0-9-]+\/?$/i
-                    .test(location.pathname) ||
-
-                params.has('recruit') ||
-
-                params.has('dashboard') ||
-
-                params.has('recruitment') ||
-
-                ['shift', 'free'].includes(
-                    params.get('mode')
-                ) ||
-
-                location.hash === '#game';
-
-            if (directApplicationRoute) {
-
-                requestAnimationFrame(() => {
-
-                    game?.scrollIntoView({
-
-                        block: 'start',
-
-                        behavior: 'auto'
-                    });
                 });
+
+            } else {
+
+                game?.scrollIntoView({
+
+                    block: 'start',
+                    behavior: 'auto'
+
+                });
+
+                if (status) {
+
+                    status.textContent =
+                        'Fullscreen unavailable. ' +
+                        'Rotate to landscape for more space.';
+
+                }
+
             }
 
-        })();
+        } catch {
 
-    </script>
+            if (status) {
 
-    <!-- REQUIRED VITE APPLICATION ENTRY POINT -->
+                status.textContent =
+                    'Fullscreen is unavailable in this browser.';
 
-    <script type="module"
-            src="/src/main.js">
-    </script>
+            }
+
+        }
+
+    });
+
+    document.addEventListener(
+        'fullscreenchange',
+        () => {
+
+            if (full) {
+
+                full.textContent =
+                    document.fullscreenElement
+
+                        ? 'Exit Fullscreen'
+
+                        : 'Fullscreen';
+
+            }
+
+        }
+    );
+
+    // =============================================
+    // SHARE GAME
+    // =============================================
+
+    share?.addEventListener('click', async () => {
+
+        const shareData = {
+
+            title: 'Warehouse Jobz Simulator',
+
+            text:
+                'Clock In. Level Up. Get Discovered. ' +
+                'Play Warehouse Jobz Simulator free!',
+
+            url: canonical
+
+        };
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share(shareData);
+
+            } else if (navigator.clipboard) {
+
+                await navigator.clipboard
+                    .writeText(canonical);
+
+                if (status) {
+
+                    status.textContent =
+                        'Game link copied!';
+
+                }
+
+            } else if (status) {
+
+                status.textContent = canonical;
+
+            }
+
+        } catch (error) {
+
+            if (
+                error.name !== 'AbortError' &&
+                status
+            ) {
+
+                status.textContent = canonical;
+
+            }
+
+        }
+
+    });
+
+    // =============================================
+    // HIDE MOBILE CTA DURING GAMEPLAY
+    // =============================================
+
+    if (
+        game &&
+        mobilePlay &&
+        'IntersectionObserver' in window
+    ) {
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    for (const entry of entries) {
+
+                        mobilePlay.hidden =
+                            entry.isIntersecting;
+
+                    }
+
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+        observer.observe(game);
+
+    }
+
+    // =============================================
+    // DIRECT APPLICATION ROUTES
+    //
+    // game.js handles actual dashboards, profiles,
+    // recruitment and game mode selection.
+    // =============================================
+
+    const directApplicationRoute =
+
+        location.pathname === '/leaderboard' ||
+
+        /^\/player\/[a-z0-9-]+\/?$/i
+            .test(location.pathname) ||
+
+        params.has('recruit') ||
+
+        params.has('dashboard') ||
+
+        params.has('recruitment') ||
+
+        ['shift', 'free'].includes(
+            params.get('mode')
+        ) ||
+
+        location.hash === '#game';
+
+    if (directApplicationRoute) {
+
+        requestAnimationFrame(() => {
+
+            game?.scrollIntoView({
+
+                block: 'start',
+                behavior: 'auto'
+
+            });
+
+        });
+
+    }
+
+})();
+
+</script>
+
+<!-- REQUIRED VITE APPLICATION ENTRY POINT -->
+
+<script type="module" src="/src/main.js"></script>
 
 </body>
 </html>
