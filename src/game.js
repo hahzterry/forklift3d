@@ -9,6 +9,8 @@ import * as THREE from 'three';
 
 import DepartmentSelect from './ui/department-select.js';
 
+import Opportunities from './ui/opportunities.js';
+
 import { Leaderboard } from './ui/leaderboard.js';
 
 import {
