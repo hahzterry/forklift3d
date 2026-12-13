@@ -1,0 +1,12 @@
+{
+    "rewrites": [
+        {
+            "source": "/player/:username",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/leaderboard",
+            "destination": "/index.html"
+        }
+    ]
+}
