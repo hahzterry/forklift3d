@@ -1,11 +1,13 @@
 
 // ============================================================
-// WAREHOUSE JOBZ FORKLIFT
+// WAREHOUSE JOBZ SIMULATOR
 // src/game.js
 // Mobile-first 3D warehouse gaming controller
 // ============================================================
 
 import * as THREE from 'three';
+
+import DepartmentSelect from './ui/department-select.js';
 
 import { Leaderboard } from './ui/leaderboard.js';
 
@@ -66,7 +68,7 @@ import {
 // CONFIGURATION
 // ============================================================
 
-const BRAND = 'Warehouse Jobz Forklift';
+const BRAND = 'Warehouse Jobz Simulator';
 
 const STATS_KEY = 'wj-forklift-stats-v1';
 
@@ -116,7 +118,7 @@ export class Game {
 	constructor(container, opts = {}) {
 		if (!container) {
 			throw new Error(
-				'Warehouse Jobz Forklift requires a game container.'
+				'Warehouse Jobz Simulator requires a game container.'
 			);
 		}
 
@@ -259,7 +261,7 @@ export class Game {
 
 		this.renderer.domElement.setAttribute(
 			'aria-label',
-			'Warehouse Jobz Forklift 3D game'
+			'Warehouse Jobz Simulator 3D game'
 		);
 
 		this.scene = new THREE.Scene();
@@ -296,7 +298,7 @@ export class Game {
 			(progress) => {
 				if (loading) {
 					loading.textContent =
-						`Loading Warehouse Jobz Forklift… ${
+						`Loading Warehouse Jobz Simulator… ${
 							Math.round(progress * 100)
 						}%`;
 				}
@@ -459,6 +461,8 @@ export class Game {
 
 		await this.newRun('preview');
 
+        this._brandMenu();
+
 		this.paused = true;
 
 		this._syncInput();
@@ -472,7 +476,18 @@ export class Game {
 		);
         const route = location.pathname.match(/^\/player\/([a-z0-9-]+)\/?$/);
         if (route) this.leaderboard.openPlayer(route[1]);
-        else if (location.pathname === "/leaderboard") this.leaderboard.open();
+        else if (location.pathname === "/leaderboard") {
+            this.leaderboard.open();
+        }
+
+        else if (
+            !this.opts.embedded &&
+            !['shift', 'free'].includes(
+                new URLSearchParams(location.search).get('mode')
+            )
+        ) {
+            this.openDepartments();
+        }
 
 		return this;
 	}
@@ -503,7 +518,20 @@ export class Game {
 			return;
 		}
 
-		const token = ++this._runToken;
+		if (this.departmentSelect?.activeDepartment) {
+            this.departmentSelect.activeDepartment.dispose();
+            this.departmentSelect.activeDepartment = null;
+        }
+
+        if (this.departmentSelect?.isOpen) {
+            this.departmentSelect.close({
+                notify: false
+            });
+        }
+
+        this.activeDepartmentId = 'forklift';
+
+        const token = ++this._runToken;
 
 		this._starting = true;
 		this.paused = true;
@@ -1085,7 +1113,10 @@ export class Game {
 		if (
 			this._starting ||
 			this.reported ||
-			this.mode === 'preview'
+			this.mode === 'preview' ||
+            this.departmentSelect?.isOpen ||
+            this.departmentSelect?.activeDepartment ||
+            this.leaderboard?.isOpen
 		) {
 			return;
 		}
@@ -1159,7 +1190,10 @@ export class Game {
 		const active =
 			!this.paused &&
 			!this._starting &&
-			!this.reported && !this.leaderboard?.isOpen;
+			!this.reported &&
+            !this.leaderboard?.isOpen &&
+            !this.departmentSelect?.isOpen &&
+            !this.departmentSelect?.activeDepartment;
 
 		const seated =
 			operator?.state === 'seated';
@@ -1287,7 +1321,17 @@ export class Game {
 
 		this._syncInput();
 
-		this._updatePerformance(raw, dt);
+		// Suspend the forklift simulation while another
+        // department is active.
+
+        if (
+            this.departmentSelect?.isOpen ||
+            this.departmentSelect?.activeDepartment
+        ) {
+            return;
+        }
+
+        this._updatePerformance(raw, dt);
 
 		this.time += dt;
 
@@ -2092,7 +2136,7 @@ export class Game {
 
 		share.onclick = async () => {
 			const text =
-				`I scored ${score} in Warehouse Jobz Forklift. Think you can beat my shift?`;
+				`I scored ${score} in Warehouse Jobz Simulator. Think you can beat my shift?`;
 
 			const url = new URL(
 				location.pathname,
@@ -2871,7 +2915,80 @@ export class Game {
 	// WAREHOUSE JOBZ BRANDING
 	// ========================================================
 
-	_brandMenu() {
+	openDepartments() {
+        if (
+            this._disposed ||
+            this._starting
+        ) {
+            return;
+        }
+
+        if (!this.departmentSelect) {
+            this.departmentSelect = new DepartmentSelect({
+
+                onOpen: () => {
+                    if (!this.paused) {
+                        this.pause();
+                    }
+
+                    this._neutralize();
+
+                    this._syncInput();
+
+                    if (document.pointerLockElement) {
+                        document.exitPointerLock?.();
+                    }
+                },
+
+                onClose: () => {
+                    this._syncInput();
+                },
+
+                onForklift: async (mode) => {
+                    this.activeDepartmentId = 'forklift';
+
+                    try {
+                        await this.newRun(mode);
+                    } catch (error) {
+                        this._runError(error);
+                    }
+                },
+
+                onLeaderboard: () => {
+                    this.leaderboard.open();
+                },
+
+                onProfile: () => {
+                    this.leaderboard.openAccount();
+                },
+
+                onComplete: (result) => {
+                    this.lastDepartmentResult = result;
+
+                    try {
+                        localStorage.setItem(
+                            'wj-last-department-result-v1',
+                            JSON.stringify(result)
+                        );
+                    } catch (error) {
+                        console.warn(
+                            'Local result storage unavailable',
+                            error
+                        );
+                    }
+
+                    this._emit({
+                        type: 'department-complete',
+                        result
+                    });
+                }
+            });
+        }
+
+        this.departmentSelect.open();
+    }
+
+    _brandMenu() {
 		const title =
 			this.hud.menu?.querySelector('h1');
 
@@ -2885,6 +3002,7 @@ export class Game {
             row.className = 'fs-row';
             row.dataset.wjOnline = 'true';
             for (const [label, action] of [
+                ['ALL DEPARTMENTS', () => this.openDepartments()],
                 ['GLOBAL LEADERBOARD', () => this.leaderboard.open()],
                 ['MY PLAYER PROFILE', () => this.leaderboard.openAccount()],
             ]) {
@@ -2911,7 +3029,7 @@ export class Game {
 
 	_runError(error) {
 		console.error(
-			'Warehouse Jobz Forklift error:',
+			'Warehouse Jobz Simulator error:',
 			error
 		);
 
@@ -2974,7 +3092,8 @@ export class Game {
 			cleanup();
 		}
 
-		this.leaderboard?.dispose();
+		this.departmentSelect?.dispose();
+        this.leaderboard?.dispose();
 		this.input?.dispose();
 
 		this.orbit?.dispose();
@@ -3017,5 +3136,5 @@ export class Game {
 }
 
 // ============================================================
-// END — WAREHOUSE JOBZ FORKLIFT
+// END — WAREHOUSE JOBZ SIMULATOR
 // ============================================================
