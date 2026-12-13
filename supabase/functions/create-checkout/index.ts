@@ -24,7 +24,7 @@ const STRIPE_SECRET_KEY =
 
 const APP_URL = (
     Deno.env.get("APP_URL") ||
-    "https://forklift.warehousejobz.com"
+    "https://warehousejobz.com"
 ).replace(/\/+$/, "");
 
 const PRICE_CENTS = 1999;

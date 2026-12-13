@@ -39,7 +39,7 @@ export const DIFFICULTIES = Object.freeze({
     }
 });
 
-export const DEPARTMENTS = Object.freeze([
+const BASE_DEPARTMENTS = [
 
     {
         id: 'forklift',
@@ -362,7 +362,127 @@ export const DEPARTMENTS = Object.freeze([
 
         missions: []
     }
-]);
+];
+
+const MISSION_NAMES = {
+    inbound: [
+        'First Delivery',
+        'Receiving Rush',
+        'Freight Crisis',
+        'Receiving Champion'
+    ],
+
+    packing: [
+        'First Package',
+        'Pack Attack',
+        'Peak Season Packing',
+        'Packing Champion'
+    ],
+
+    inventory: [
+        'First Count',
+        'Count It',
+        'Inventory Investigation',
+        'Inventory Champion'
+    ],
+
+    outbound: [
+        'First Shipment',
+        'Ship It',
+        'Dispatch Deadline',
+        'Shipping Champion'
+    ],
+
+    quality: [
+        'First Inspection',
+        'Spot the Defect',
+        'Quality Crisis',
+        'Quality Champion'
+    ],
+
+    dock: [
+        'First Arrival',
+        'Dock Boss',
+        'Yard Congestion',
+        'Dock Champion'
+    ],
+
+    management: [
+        'First Shift',
+        'Shift Supervisor',
+        'Peak Season Manager',
+        'Warehouse Tycoon'
+    ]
+};
+
+const MISSION_LEVELS = [
+    {
+        difficulty: 'beginner',
+        tasks: 5,
+        targetSeconds: 180
+    },
+
+    {
+        difficulty: 'intermediate',
+        tasks: 10,
+        targetSeconds: 300
+    },
+
+    {
+        difficulty: 'advanced',
+        tasks: 20,
+        targetSeconds: 480
+    },
+
+    {
+        difficulty: 'expert',
+        tasks: 30,
+        targetSeconds: 720
+    }
+];
+
+export const DEPARTMENTS = Object.freeze(
+    BASE_DEPARTMENTS.map(department => {
+
+        const names = MISSION_NAMES[department.id];
+
+        if (!names) {
+            return department;
+        }
+
+        return {
+            ...department,
+
+            available: true,
+
+            scoring: {
+                accuracy: 50,
+                completion: 30,
+                efficiency: 10,
+                perfect: 10
+            },
+
+            missions: MISSION_LEVELS.map(
+                (level, index) => ({
+                    id: `${department.id}-${level.difficulty}`,
+
+                    name: names[index],
+
+                    description:
+                        `Complete ${level.tasks} ${department.shortName.toLowerCase()} operational tasks with maximum accuracy.`,
+
+                    ...level,
+
+                    available: true,
+
+                    ranked: false,
+
+                    scoringVersion: 'wj-operations-v1'
+                })
+            )
+        };
+    })
+);
 
 export function getDepartments() {
     return DEPARTMENTS;

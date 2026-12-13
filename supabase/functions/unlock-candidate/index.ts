@@ -16,7 +16,7 @@ const SUPABASE_ANON_KEY =
 
 const APP_URL =
     Deno.env.get("APP_URL") ||
-    "https://forklift.warehousejobz.com";
+    "https://warehousejobz.com";
 
 const corsHeaders = {
 

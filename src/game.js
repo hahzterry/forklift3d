@@ -355,12 +355,89 @@ export class Game {
 			},
 		});
 
-        this.leaderboard = new Leaderboard(c, {
+		this.opportunities = new Opportunities(c, {
+
+    onOpen: () => {
+
+        if (!this.paused) {
+            this.pause();
+        }
+
+        this._neutralize();
+        this._syncInput();
+
+        if (document.pointerLockElement) {
+            document.exitPointerLock?.();
+        }
+    },
+
+    onClose: () => {
+        this._syncInput();
+    }
+});
+
+        // ====================================================
+        // RECRUITMENT & JOB OPPORTUNITIES
+        // ====================================================
+
+        this.opportunities = new Opportunities(c, {
+
             onOpen: () => {
-                if (!this.paused) this.pause();
+
+                if (!this.paused) {
+                    this.pause();
+                }
+
+                this._neutralize();
+                this._syncInput();
+
+                if (document.pointerLockElement) {
+                    document.exitPointerLock?.();
+                }
+            },
+
+            onClose: () => {
+                this._syncInput();
+            }
+        });
+
+        // ====================================================
+        // GLOBAL LEADERBOARD & SKILLS PASSPORT
+        // ====================================================
+
+        this.leaderboard = new Leaderboard(c, {
+
+            onOpen: () => {
+
+                if (!this.paused) {
+                    this.pause();
+                }
+
+                this._neutralize();
+                this._syncInput();
+
+                if (document.pointerLockElement) {
+                    document.exitPointerLock?.();
+                }
+            },
+
+            onClose: () => {
                 this._syncInput();
             },
-            onClose: () => this._syncInput(),
+
+            onRecruiterDashboard: () => {
+
+                this.leaderboard.close?.();
+
+                this.opportunities.open('recruiter');
+            },
+
+            onCandidateDashboard: () => {
+
+                this.leaderboard.close?.();
+
+                this.opportunities.open('candidate');
+            }
         });
 
 		this._listen(
@@ -476,23 +553,50 @@ export class Game {
 		this.renderer.setAnimationLoop(
 			() => this.frame()
 		);
-        const route = location.pathname.match(/^\/player\/([a-z0-9-]+)\/?$/);
-        if (route) this.leaderboard.openPlayer(route[1]);
-        else if (location.pathname === "/leaderboard") {
-            this.leaderboard.open();
-        }
+		        const params = new URLSearchParams(location.search);
 
-        else if (
-            !this.opts.embedded &&
-            !['shift', 'free'].includes(
-                new URLSearchParams(location.search).get('mode')
-            )
+        const route = location.pathname.match(
+            /^\/player\/([a-z0-9-]+)\/?$/i
+        );
+
+        const dashboard = params.get('dashboard');
+
+        if (
+            params.get('recruitment') === 'success' ||
+            dashboard === 'recruiter'
         ) {
+
+            this.opportunities.open('recruiter');
+
+        } else if (dashboard === 'candidate') {
+
+            this.opportunities.open('candidate');
+
+        } else if (params.get('recruit')) {
+
+            this.leaderboard.openPlayer(
+                params.get('recruit')
+            );
+
+        } else if (route) {
+
+            this.leaderboard.openPlayer(route[1]);
+
+        } else if (location.pathname === '/leaderboard') {
+
+            this.leaderboard.open();
+
+        } else if (
+            !this.opts.embedded &&
+            !['shift', 'free'].includes(params.get('mode'))
+        ) {
+
             this.openDepartments();
+
         }
 
-		return this;
-	}
+        return this;
+    }
 
 	_pixelRatio() {
 		const limit =
@@ -1118,7 +1222,9 @@ export class Game {
 			this.mode === 'preview' ||
             this.departmentSelect?.isOpen ||
             this.departmentSelect?.activeDepartment ||
-            this.leaderboard?.isOpen
+            this.leaderboard?.isOpen ||
+            this.opportunities?.isOpen
+
 		) {
 			return;
 		}
@@ -1196,6 +1302,7 @@ export class Game {
             !this.leaderboard?.isOpen &&
             !this.departmentSelect?.isOpen &&
             !this.departmentSelect?.activeDepartment;
+			
 
 		const seated =
 			operator?.state === 'seated';
@@ -1327,8 +1434,9 @@ export class Game {
         // department is active.
 
         if (
-            this.departmentSelect?.isOpen ||
-            this.departmentSelect?.activeDepartment
+			this.departmentSelect?.isOpen ||
+            this.departmentSelect?.activeDepartment ||
+            this.opportunities?.isOpen
         ) {
             return;
         }
@@ -3004,9 +3112,11 @@ export class Game {
             row.className = 'fs-row';
             row.dataset.wjOnline = 'true';
             for (const [label, action] of [
-                ['ALL DEPARTMENTS', () => this.openDepartments()],
+				['ALL DEPARTMENTS', () => this.openDepartments()],
                 ['GLOBAL LEADERBOARD', () => this.leaderboard.open()],
                 ['MY PLAYER PROFILE', () => this.leaderboard.openAccount()],
+                ['MY JOB OPPORTUNITIES', () => this.opportunities.open('candidate')],
+                ['RECRUITER DASHBOARD', () => this.opportunities.open('recruiter')],
             ]) {
                 const b = document.createElement('button');
                 b.type = 'button'; b.className = 'fs-btn';
@@ -3096,6 +3206,7 @@ export class Game {
 
 		this.departmentSelect?.dispose();
         this.leaderboard?.dispose();
+		this.opportunities?.dispose?.();
 		this.input?.dispose();
 
 		this.orbit?.dispose();

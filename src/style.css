@@ -1,38 +1,134 @@
+/* =========================================================
+   WAREHOUSE JOBZ SIMULATOR
+   CINEMATIC CAREER GAMING EXPERIENCE
+   src/style.css
+
+   CLOCK IN. LEVEL UP. GET DISCOVERED.
+
+   Design:
+   - Cinematic industrial street aesthetic
+   - Arcade-inspired gaming interface
+   - Mobile-first gameplay
+   - Competitive career progression
+   ========================================================= */
 
 /* =========================================================
-   WAREHOUSE JOBZ FORKLIFT
-   Premium Mobile-First Gaming Interface
-   src/style.css
+   01. DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+    --game-black: #080910;
+    --game-dark: #0d0e17;
+    --game-panel: #141520;
+    --game-panel-light: #202131;
+
+    --game-yellow: #ffd32a;
+    --game-gold: #ffb800;
+    --game-orange: #ff7849;
+    --game-pink: #ff438f;
+    --game-purple: #8755ff;
+    --game-blue: #38d9ff;
+    --game-green: #49ef98;
+    --game-red: #ff5252;
+
+    --game-white: #ffffff;
+    --game-muted: #a7aabd;
+    --game-border: #36384b;
+
+    --game-display:
+        Impact,
+        Haettenschweiler,
+        "Arial Narrow Bold",
+        sans-serif;
+
+    --game-body:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --game-mono:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    --game-sunset:
+        linear-gradient(
+            135deg,
+            #ffb347 0%,
+            #ff7849 25%,
+            #ff438f 60%,
+            #8755ff 100%
+        );
+
+    --game-gold-gradient:
+        linear-gradient(
+            135deg,
+            #fff08a,
+            #ffd32a 45%,
+            #ffb800
+        );
+
+    --game-panel-gradient:
+        linear-gradient(
+            145deg,
+            #202131,
+            #10111a
+        );
+
+    --game-shadow:
+        0 20px 70px rgba(0, 0, 0, .45);
+}
+
+/* =========================================================
+   02. GAME ROOT
    ========================================================= */
 
 .fs-root {
-    --wj-bg: #090b0e;
-    --wj-panel: #11151b;
-    --wj-panel-light: #1b222c;
-    --wj-yellow: #facc15;
-    --wj-yellow-hover: #ffe047;
-    --wj-green: #4ade80;
-    --wj-red: #ff5252;
-    --wj-blue: #60a5fa;
-    --wj-text: #f8fafc;
-    --wj-muted: #9ca9ba;
-    --wj-border: #2a3442;
-    --wj-radius: 16px;
-    --wj-safe-top: env(safe-area-inset-top, 0px);
-    --wj-safe-bottom: env(safe-area-inset-bottom, 0px);
-    --wj-safe-left: env(safe-area-inset-left, 0px);
-    --wj-safe-right: env(safe-area-inset-right, 0px);
+    --wj-bg: var(--game-black);
+    --wj-panel: var(--game-panel);
+    --wj-panel-light: var(--game-panel-light);
+
+    --wj-yellow: var(--game-yellow);
+    --wj-yellow-hover: #ffe66b;
+    --wj-green: var(--game-green);
+    --wj-red: var(--game-red);
+    --wj-blue: var(--game-blue);
+
+    --wj-text: var(--game-white);
+    --wj-muted: var(--game-muted);
+    --wj-border: var(--game-border);
+    --wj-radius: 6px;
+
+    --wj-safe-top:
+        env(safe-area-inset-top, 0px);
+
+    --wj-safe-bottom:
+        env(safe-area-inset-bottom, 0px);
+
+    --wj-safe-left:
+        env(safe-area-inset-left, 0px);
+
+    --wj-safe-right:
+        env(safe-area-inset-right, 0px);
 
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+
     width: 100%;
     height: 100%;
     min-height: 240px;
-    background: var(--wj-bg);
-    color: var(--wj-text);
-    font: 14px/1.45 system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    overflow: hidden;
+
+    background: var(--game-black);
+    color: var(--game-white);
+
+    font-family: var(--game-body);
+    font-size: 14px;
+    line-height: 1.45;
+
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -60,15 +156,45 @@
 .fs-root button:focus-visible,
 .fs-root a:focus-visible,
 .fs-root input:focus-visible,
-.fs-root select:focus-visible {
-    outline: 2px solid var(--wj-yellow);
-    outline-offset: 3px;
+.fs-root select:focus-visible,
+.fs-root textarea:focus-visible {
+    outline: 2px solid var(--game-yellow);
+    outline-offset: 4px;
 }
+
+.fs-root ::selection {
+    background: var(--game-yellow);
+    color: var(--game-black);
+}
+
+.fs-root ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.fs-root ::-webkit-scrollbar-track {
+    background: #10111a;
+}
+
+.fs-root ::-webkit-scrollbar-thumb {
+    background: #696b7e;
+    border-radius: 3px;
+}
+
+.fs-root ::-webkit-scrollbar-thumb:hover {
+    background: var(--game-yellow);
+}
+
+/* =========================================================
+   03. GAME CANVAS
+   ========================================================= */
 
 .fs-canvas {
     display: block;
+
     width: 100%;
     height: 100%;
+
     outline: none;
     touch-action: none;
 }
@@ -76,6 +202,7 @@
 .fs-hud {
     position: absolute;
     inset: 0;
+
     pointer-events: none;
     z-index: 10;
 }
@@ -98,48 +225,83 @@
 }
 
 /* =========================================================
-   BUTTON SYSTEM
+   04. ARCADE BUTTON SYSTEM
    ========================================================= */
 
 .fs-btn {
+    position: relative;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
-    min-height: 44px;
-    padding: 10px 16px;
-    background: var(--wj-panel-light);
-    color: var(--wj-text);
-    border: 1px solid var(--wj-border);
-    border-radius: 10px;
-    font-weight: 750;
-    font-size: 13px;
-    cursor: pointer;
+
+    min-height: 48px;
+    padding: 12px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #282a3c,
+            #171823
+        );
+
+    border: 1px solid #44465d;
+    border-radius: 4px;
+
+    color: var(--game-white);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    text-align: center;
     text-decoration: none;
+
+    cursor: pointer;
     touch-action: manipulation;
-    transition: background .15s,
-        transform .15s, border-color .15s;
+
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, .3);
+
+    transition:
+        transform .18s ease,
+        background .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
 }
 
-.fs-btn:active {
-    transform: scale(.97);
+.fs-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: none;
 }
 
 .fs-btn:disabled {
-    opacity: .45;
+    opacity: .4;
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 .fs-primary {
-    background: var(--wj-yellow);
+    min-height: 54px;
+
+    background: var(--game-gold-gradient);
+    border-color: #ffe879;
+
     color: #111;
-    border-color: var(--wj-yellow);
-    font-weight: 900;
+
+    font-size: 15px;
+    font-weight: 950;
+
+    box-shadow:
+        0 4px 0 #a77c00,
+        0 8px 24px rgba(255, 196, 0, .18);
 }
 
 .fs-danger {
-    color: var(--wj-red);
-    border-color: rgba(255,82,82,.35);
+    color: var(--game-red);
+    border-color: rgba(255, 82, 82, .5);
 }
 
 .fs-full {
@@ -147,106 +309,169 @@
 }
 
 @media (hover: hover) {
-    .fs-btn:hover {
-        background: #303a47;
-        border-color: #64748b;
+
+    .fs-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+
+        background: #34364b;
+        border-color: var(--game-yellow);
+
+        box-shadow:
+            0 5px 0 rgba(0, 0, 0, .4);
     }
 
-    .fs-primary:hover {
-        background: var(--wj-yellow-hover);
-        border-color: var(--wj-yellow-hover);
+    .fs-primary:hover:not(:disabled) {
+        background: #ffe875;
+        color: #111;
+
+        box-shadow:
+            0 5px 0 #a77c00,
+            0 0 28px rgba(255, 211, 42, .3);
+    }
+
+    .fs-danger:hover:not(:disabled) {
+        border-color: var(--game-red);
+        background: #40202b;
     }
 }
 
 .fs-root kbd {
     display: inline-block;
+
     min-width: 24px;
-    padding: 3px 6px;
-    border: 1px solid #465364;
-    border-radius: 5px;
-    background: #222b36;
-    color: var(--wj-yellow);
-    font: 700 11px/1.4 ui-monospace, monospace;
+    padding: 4px 7px;
+
+    background: var(--game-yellow);
+    border: 1px solid #ffe779;
+    border-radius: 3px;
+
+    color: #111;
+
+    font: 900 11px/1.4 var(--game-mono);
     text-align: center;
 }
 
 /* =========================================================
-   TOP HUD
+   05. TOP GAME HUD
    ========================================================= */
 
 .fs-top {
     position: absolute;
-    top: calc(12px + var(--wj-safe-top));
-    right: calc(12px + var(--wj-safe-right));
+
+    top: calc(14px + var(--wj-safe-top));
+    right: calc(14px + var(--wj-safe-right));
+
     display: flex;
-    gap: 8px;
     align-items: center;
+
+    gap: 8px;
     z-index: 15;
 }
 
 .fs-score {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 7px 14px;
-    background: rgba(9,11,14,.94);
-    border: 1px solid var(--wj-border);
-    border-radius: 10px;
-    color: var(--wj-muted);
+
+    gap: 10px;
+
+    min-height: 48px;
+    padding: 7px 15px;
+
+    background: rgba(8, 9, 16, .94);
+
+    border: 1px solid #3c3e50;
+    border-left: 4px solid var(--game-yellow);
+    border-radius: 3px;
+
+    color: var(--game-muted);
+
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .1em;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, .25);
 }
 
 .fs-score b {
-    color: var(--wj-yellow);
-    font-size: 22px;
-    font-weight: 950;
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
     font-variant-numeric: tabular-nums;
+
+    text-shadow:
+        0 0 16px rgba(255, 211, 42, .25);
 }
 
 .fs-menu-btn {
-    min-width: 44px;
+    min-width: 48px;
     padding: 8px;
+
+    background: rgba(10, 11, 19, .95);
+
     font-size: 20px;
 }
 
 /* =========================================================
-   MISSIONS
+   06. MISSION OBJECTIVES
    ========================================================= */
 
 .fs-tasks {
     position: absolute;
-    top: calc(12px + var(--wj-safe-top));
-    left: calc(12px + var(--wj-safe-left));
-    width: min(330px, 36%);
+
+    top: calc(14px + var(--wj-safe-top));
+    left: calc(14px + var(--wj-safe-left));
+
+    width: min(340px, 36%);
     max-height: 46%;
-    padding: 14px;
+
+    padding: 15px;
+
     overflow: auto;
     overscroll-behavior: contain;
-    background: rgba(9,11,14,.93);
-    border: 1px solid var(--wj-border);
-    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 21, 33, .97),
+            rgba(8, 9, 16, .94)
+        );
+
+    border: 1px solid #393b4e;
+    border-left: 4px solid var(--game-yellow);
+    border-radius: 4px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, .35);
+
     scrollbar-width: thin;
 }
 
 .fs-tasks h4,
 .fs-checklist h4 {
     margin: 0 0 12px;
-    color: var(--wj-yellow);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .12em;
+
+    color: var(--game-yellow);
+
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: .13em;
     text-transform: uppercase;
 }
 
 .fs-task {
-    padding: 7px 5px;
-    color: var(--wj-muted);
+    padding: 8px 5px;
+
+    color: var(--game-muted);
+
     font-size: 12px;
-    border-bottom: 1px solid rgba(255,255,255,.05);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, .06);
 }
 
 .fs-task:last-child {
@@ -259,75 +484,122 @@
 }
 
 .fs-task em {
-    color: var(--wj-yellow);
-    font-style: normal;
-    font-weight: 800;
     margin-left: 5px;
+
+    color: var(--game-yellow);
+
+    font-style: normal;
+    font-weight: 900;
 }
 
 .fs-task p {
     margin: 7px 0 2px;
-    color: #d6dce5;
+
+    color: #d9dbe5;
+
     font-size: 12px;
     font-weight: 400;
     line-height: 1.5;
 }
 
 .fs-task.fs-done {
-    color: #718096;
+    color: #9094a6;
 }
 
 .fs-task.fs-done span {
-    color: var(--wj-green);
+    color: var(--game-green);
 }
 
 .fs-task.fs-cur {
     margin: 5px 0;
-    padding: 10px;
-    background: rgba(250,204,21,.07);
-    border: 1px solid rgba(250,204,21,.28);
-    border-radius: 9px;
+    padding: 11px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 211, 42, .18),
+            rgba(255, 211, 42, .025)
+        );
+
+    border: 0;
+    border-left: 3px solid var(--game-yellow);
+    border-radius: 2px;
+
     color: #fff;
-    font-weight: 800;
+    font-weight: 850;
 }
 
-.fs-tasks.fs-collapsed .fs-task:not(.fs-cur) {
+.fs-tasks.fs-collapsed
+.fs-task:not(.fs-cur) {
     display: none;
 }
 
+/* =========================================================
+   07. XP & PROGRESS BARS
+   ========================================================= */
+
 .wj-progress {
-    height: 7px;
-    background: #27313c;
-    border-radius: 99px;
-    overflow: hidden;
+    height: 8px;
+
     margin: 8px 0;
+
+    overflow: hidden;
+
+    background: #2c2d3d;
+    border-radius: 2px;
 }
 
 .wj-progress > span {
     display: block;
+
     height: 100%;
-    background: var(--wj-yellow);
+    max-width: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--game-orange),
+            var(--game-yellow)
+        );
+
     border-radius: inherit;
-    transition: width .2s;
+
+    transition: width .25s ease;
 }
 
 /* =========================================================
-   INSPECTION CHECKLIST
+   08. EQUIPMENT INSPECTION
    ========================================================= */
 
 .fs-checklist {
     position: absolute;
-    top: calc(72px + var(--wj-safe-top));
-    left: calc(min(330px, 36%) + 24px);
+
+    top: calc(76px + var(--wj-safe-top));
+    left: calc(min(340px, 36%) + 28px);
+
     width: min(480px, 38%);
     max-height: 45%;
+
+    padding: 15px;
     overflow: auto;
-    padding: 14px;
-    background: rgba(9,11,14,.95);
-    border: 1px solid var(--wj-border);
-    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 21, 33, .98),
+            rgba(8, 9, 16, .96)
+        );
+
+    border: 1px solid #393b4e;
+    border-left: 3px solid var(--game-blue);
+    border-radius: 4px;
+
     color: #dce3ec;
+
     font-size: 12px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, .35);
 }
 
 .fs-cols2 {
@@ -337,7 +609,7 @@
 }
 
 .fs-checklist .fs-done {
-    color: var(--wj-green);
+    color: var(--game-green);
 }
 
 .fs-checklist .fs-cols2 > div > div {
@@ -345,69 +617,107 @@
 }
 
 /* =========================================================
-   INTERACTION PROMPTS
+   09. INTERACTION PROMPTS
    ========================================================= */
 
 .fs-prompt {
     position: absolute;
+
     left: 50%;
-    bottom: 160px;
+    bottom: 165px;
+
     transform: translateX(-50%);
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     gap: 5px;
+
     width: max-content;
     max-width: 65%;
 }
 
 .fs-act {
-    padding: 7px 12px;
-    background: rgba(9,11,14,.92);
-    border: 1px solid var(--wj-border);
-    border-radius: 8px;
+    padding: 8px 13px;
+
+    background: rgba(8, 9, 16, .95);
+
+    border: 1px solid #424459;
+    border-radius: 3px;
+
     color: #fff;
+
     font-size: 12px;
+    font-weight: 800;
     text-align: center;
+
     overflow-wrap: anywhere;
 }
 
 .fs-act.fs-first {
-    border-color: var(--wj-yellow);
+    border-color: var(--game-yellow);
+
+    box-shadow:
+        0 0 16px rgba(255, 211, 42, .12);
 }
 
 .fs-crosshair {
     position: absolute;
+
     left: 50%;
     top: 50%;
+
     width: 7px;
     height: 7px;
+
     margin: -3.5px;
-    border: 1px solid rgba(0,0,0,.6);
+
+    background: rgba(255, 255, 255, .95);
+
+    border: 1px solid rgba(0, 0, 0, .6);
     border-radius: 50%;
-    background: rgba(255,255,255,.9);
+
+    box-shadow:
+        0 0 5px rgba(0, 0, 0, .8);
 }
 
 /* =========================================================
-   DIGITAL INSTRUMENT CLUSTER
+   10. VEHICLE DASHBOARD
    ========================================================= */
 
 .fs-dash {
     position: absolute;
+
     left: 50%;
     bottom: calc(14px + var(--wj-safe-bottom));
+
     transform: translateX(-50%);
+
     display: grid;
     grid-template-columns: auto auto 170px auto;
+
     gap: 12px 18px;
     align-items: center;
+
     width: max-content;
     max-width: 96%;
+
     padding: 14px 18px;
-    background: rgba(9,11,14,.96);
-    border: 1px solid #354151;
-    border-radius: 16px;
-    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(23, 24, 37, .98),
+            rgba(7, 8, 13, .97)
+        );
+
+    border: 1px solid #414357;
+    border-top: 3px solid var(--game-yellow);
+    border-radius: 6px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .45);
 }
 
 .fs-speed {
@@ -416,17 +726,27 @@
 }
 
 .fs-speed b {
-    color: var(--wj-yellow);
-    font: 900 36px/1 ui-monospace, monospace;
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 44px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+
     font-variant-numeric: tabular-nums;
 }
 
 .fs-speed small {
     display: block;
+
     margin-top: 5px;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 850;
+    letter-spacing: .12em;
     text-transform: uppercase;
 }
 
@@ -438,135 +758,190 @@
 .fs-dir span {
     display: grid;
     place-items: center;
-    width: 29px;
-    height: 34px;
-    background: #1b222c;
-    border: 1px solid #303b48;
-    border-radius: 6px;
-    color: #7b8796;
-    font: 800 16px ui-monospace, monospace;
+
+    width: 30px;
+    height: 35px;
+
+    background: #232435;
+
+    border: 1px solid #414357;
+    border-radius: 3px;
+
+    color: #9a9daf;
+
+    font: 900 16px var(--game-mono);
 }
 
 .fs-dir span.fs-on {
-    background: var(--wj-yellow);
+    background: var(--game-yellow);
+    border-color: var(--game-yellow);
+
     color: #111;
-    border-color: var(--wj-yellow);
+
+    box-shadow:
+        0 0 14px rgba(255, 211, 42, .2);
 }
 
 .fs-bars label {
     display: grid;
     grid-template-columns: 32px 1fr;
+
     align-items: center;
     gap: 6px;
+
     margin: 5px 0;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 850;
 }
 
 .fs-bar {
     display: block;
+
     height: 7px;
+
     overflow: hidden;
-    border-radius: 5px;
-    background: #293340;
+
+    background: #303143;
+    border-radius: 2px;
 }
 
 .fs-bar em {
     display: block;
-    height: 100%;
+
     width: 0;
+    height: 100%;
     max-width: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #16b86a,
+            var(--game-green)
+        );
+
     border-radius: inherit;
-    background: var(--wj-green);
+
     transition: width .1s linear;
 }
 
 .fs-fuel em {
-    background: var(--wj-blue);
+    background:
+        linear-gradient(
+            90deg,
+            #2475ff,
+            var(--game-blue)
+        );
 }
 
 .fs-readouts {
     display: grid;
     grid-template-columns: auto auto;
+
     gap: 5px 12px;
+
+    color: var(--game-muted);
     font-size: 11px;
-    color: var(--wj-muted);
 }
 
 .fs-readouts b {
-    color: var(--wj-text);
-    font-family: ui-monospace, monospace;
+    color: var(--game-white);
+    font-family: var(--game-mono);
 }
 
 .fs-readouts b.fs-bad {
-    color: var(--wj-red);
+    color: var(--game-red);
 }
 
 .fs-lamps {
     grid-column: 1 / -1;
+
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+
     gap: 6px;
 }
 
 .fs-lamps span {
     padding: 3px 7px;
-    background: #151b22;
-    border: 1px solid #2a3442;
-    border-radius: 5px;
-    color: #8491a2;
-    font: 800 10px ui-monospace, monospace;
+
+    background: #191a26;
+
+    border: 1px solid #34364a;
+    border-radius: 2px;
+
+    color: #9296a9;
+
+    font: 800 10px var(--game-mono);
 }
 
 .fs-lamps span.fs-on {
-    color: var(--wj-green);
-    border-color: #245c3a;
+    color: var(--game-green);
+    border-color: #286a49;
 }
 
 .fs-lamps span.fs-warn {
-    color: var(--wj-red);
+    color: var(--game-red);
     border-color: #783b3b;
-    background: rgba(255,82,82,.09);
+
+    background: rgba(255, 82, 82, .09);
 }
 
 /* =========================================================
-   NOTIFICATIONS
+   11. GAME NOTIFICATIONS
    ========================================================= */
 
 .fs-toasts {
     position: absolute;
-    top: calc(68px + var(--wj-safe-top));
-    right: calc(12px + var(--wj-safe-right));
-    width: min(330px, 42%);
+
+    top: calc(74px + var(--wj-safe-top));
+    right: calc(14px + var(--wj-safe-right));
+
     display: flex;
     flex-direction: column;
-    gap: 6px;
+
+    width: min(340px, 42%);
+    gap: 7px;
+
     z-index: 25;
 }
 
 .fs-toast {
-    padding: 10px 12px;
-    background: rgba(9,11,14,.96);
-    border: 1px solid var(--wj-border);
-    border-left: 4px solid var(--wj-blue);
-    border-radius: 8px;
-    color: var(--wj-text);
+    padding: 12px 14px;
+
+    background: rgba(12, 13, 22, .97);
+
+    border: 1px solid #393b4e;
+    border-left: 4px solid var(--game-blue);
+    border-radius: 3px;
+
+    color: var(--game-white);
+
     font-size: 12px;
-    transition: opacity .35s;
+    font-weight: 750;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, .35);
+
+    animation:
+        wj-notification .25s ease-out;
+
+    transition: opacity .35s ease;
 }
 
 .fs-toast.fs-warn {
-    border-left-color: var(--wj-yellow);
+    border-left-color: var(--game-yellow);
 }
 
 .fs-toast.fs-bad {
-    border-left-color: var(--wj-red);
+    border-left-color: var(--game-red);
 }
 
 .fs-toast.fs-good {
-    border-left-color: var(--wj-green);
+    border-left-color: var(--game-green);
 }
 
 .fs-toast.fs-fade {
@@ -574,7 +949,7 @@
 }
 
 /* =========================================================
-   GAME MENUS
+   12. CINEMATIC GAME MENUS
    ========================================================= */
 
 .fs-menu,
@@ -582,13 +957,36 @@
 .wj-overlay {
     position: absolute;
     inset: 0;
-    z-index: 200;
+
     display: grid;
     place-items: center;
-    padding: 16px;
-    background: rgba(5,7,10,.84);
-    pointer-events: auto;
+
+    padding: 20px;
+
     overflow: auto;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(255, 67, 143, .20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(135, 85, 255, .20),
+            transparent 45%
+        ),
+        linear-gradient(
+            110deg,
+            rgba(8, 9, 16, .97),
+            rgba(8, 9, 16, .76)
+        );
+
+    backdrop-filter: blur(5px);
+
+    pointer-events: auto;
+
+    z-index: 200;
 }
 
 .fs-help {
@@ -601,53 +999,95 @@
 
 .fs-card {
     position: relative;
-    width: min(680px, 100%);
+
+    width: min(760px, 100%);
     max-height: 100%;
-    padding: clamp(18px, 4vw, 32px);
+
+    padding: clamp(20px, 4vw, 36px);
+
     overflow: auto;
     overscroll-behavior: contain;
-    background: var(--wj-panel);
-    border: 1px solid var(--wj-border);
-    border-top: 3px solid var(--wj-yellow);
-    border-radius: 18px;
-    box-shadow: 0 24px 80px rgba(0,0,0,.5);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(26, 27, 42, .99),
+            rgba(10, 11, 19, .99)
+        );
+
+    border: 1px solid #414357;
+    border-top: 4px solid var(--game-yellow);
+    border-radius: 6px;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, .65),
+        0 0 50px rgba(135, 85, 255, .08);
+
     scrollbar-width: thin;
+
+    animation:
+        wj-menu-enter .3s ease-out;
 }
 
 .fs-card.fs-wide {
-    width: min(1000px, 100%);
+    width: min(1100px, 100%);
 }
 
 .fs-card h1 {
-    margin: 0 0 10px;
-    color: var(--wj-text);
-    font-size: clamp(24px, 5vw, 42px);
-    font-weight: 950;
-    line-height: 1.05;
-    letter-spacing: -.045em;
+    margin: 0 0 12px;
+
+    color: var(--game-white);
+
+    font-family: var(--game-display);
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 900;
+    font-style: italic;
+
+    line-height: 1.02;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+
+    text-shadow:
+        3px 4px 0 rgba(0, 0, 0, .5);
 }
 
 .fs-card h2 {
-    font-size: 21px;
     margin: 0 0 12px;
+
+    font-family: var(--game-display);
+    font-size: clamp(24px, 4vw, 36px);
+
+    letter-spacing: .025em;
+    text-transform: uppercase;
 }
 
 .fs-card h3 {
-    margin: 18px 0 8px;
-    color: var(--wj-yellow);
+    margin: 20px 0 10px;
+
+    color: var(--game-yellow);
+
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .fs-sub {
-    color: #bac5d3;
     margin: 0 0 20px;
-    line-height: 1.6;
+
+    color: #c0c2d1;
+
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .fs-fine {
     margin: 16px 0 0;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 11px;
     line-height: 1.6;
 }
@@ -656,6 +1096,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+
     gap: 10px;
     margin: 14px 0;
 }
@@ -663,135 +1104,559 @@
 .fs-opt {
     display: inline-flex;
     align-items: center;
+
     gap: 8px;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
     font-size: 12px;
 }
 
 .fs-opt input {
-    accent-color: var(--wj-yellow);
-}
-
-.fs-root select,
-.wj-input {
-    min-height: 44px;
-    padding: 10px 12px;
-    background: #1a212b;
-    color: #fff;
-    border: 1px solid var(--wj-border);
-    border-radius: 9px;
-    font-size: 16px;
+    accent-color: var(--game-yellow);
 }
 
 .fs-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
+
     gap: 24px;
 }
 
 .fs-card table {
     width: 100%;
+
     border-collapse: collapse;
+
     font-size: 12px;
 }
 
 .fs-card td,
 .fs-card th {
-    padding: 10px 7px;
-    border-bottom: 1px solid var(--wj-border);
+    padding: 11px 8px;
+
+    border-bottom: 1px solid #36384b;
+
     text-align: left;
     vertical-align: middle;
 }
 
 .fs-card th {
-    color: var(--wj-muted);
+    color: var(--game-muted);
+
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
 .fs-close {
     position: absolute;
+
     top: 12px;
     right: 12px;
+
     min-width: 44px;
+    min-height: 44px;
+
     padding: 8px;
+
+    z-index: 5;
 }
 
 .fs-report td:nth-child(3) {
-    color: var(--wj-red);
+    color: var(--game-red);
 }
 
 /* =========================================================
-   WAREHOUSE JOBZ BRAND
+   13. WAREHOUSE JOBZ BRANDING
    ========================================================= */
 
 .wj-brand {
-    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    color: #fff;
+
     font-size: 13px;
     font-weight: 950;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
-
-.wj-brand span {
-    color: var(--wj-yellow);
-}
-
-.wj-eyebrow {
-    margin: 0 0 8px;
-    color: var(--wj-yellow);
-    font-size: 10px;
-    font-weight: 900;
     letter-spacing: .15em;
     text-transform: uppercase;
 }
 
+.wj-brand::before {
+    content: "";
+
+    width: 22px;
+    height: 4px;
+
+    background: var(--game-yellow);
+
+    transform: skewX(-20deg);
+}
+
+.wj-brand span {
+    color: var(--game-yellow);
+}
+
+.wj-eyebrow {
+    margin: 0 0 10px;
+
+    color: var(--game-pink);
+
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
 .wj-hero-title {
-    max-width: 520px;
-    font-size: clamp(30px, 7vw, 62px) !important;
+    max-width: 800px;
+
+    font-family: var(--game-display);
+    font-size: clamp(44px, 9vw, 100px) !important;
+    font-style: italic;
+
+    line-height: .95;
+    letter-spacing: -.025em;
     text-transform: uppercase;
 }
 
 .wj-hero-title span {
-    color: var(--wj-yellow);
+    color: var(--game-yellow);
 }
+
+/* =========================================================
+   14. CAREER STATS
+   ========================================================= */
 
 .wj-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 10px;
-    margin: 16px 0;
+    margin: 18px 0;
 }
 
 .wj-stat {
-    padding: 16px 10px;
-    background: #1a212b;
-    border: 1px solid var(--wj-border);
-    border-radius: 12px;
+    position: relative;
+
+    padding: 20px 10px;
+
+    overflow: hidden;
+
+    background: var(--game-panel-gradient);
+
+    border: 1px solid #3d3f54;
+    border-bottom: 3px solid var(--game-purple);
+    border-radius: 4px;
+
     text-align: center;
 }
 
 .wj-stat strong {
     display: block;
-    color: var(--wj-yellow);
-    font-size: clamp(20px, 4vw, 32px);
-    font-weight: 950;
+
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.1;
 }
 
 .wj-stat small {
-    color: var(--wj-muted);
+    color: #bfc2d3;
+
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 850;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
 /* =========================================================
-   LEADERBOARD
+   15. CAREER SELECTION SCREEN
+
+   Optional classes for the department selector
+   and homepage.
+   ========================================================= */
+
+.wj-career-screen {
+    position: relative;
+
+    min-height: 100%;
+
+    padding: clamp(20px, 5vw, 64px);
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(255, 67, 143, .14),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(135, 85, 255, .14),
+            transparent 45%
+        ),
+        var(--game-black);
+
+    color: var(--game-white);
+}
+
+.wj-career-heading {
+    margin: 0 0 10px;
+
+    font-family: var(--game-display);
+    font-size: clamp(36px, 7vw, 76px);
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.wj-career-heading span {
+    color: var(--game-yellow);
+}
+
+.wj-career-grid,
+.wj-department-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+/* =========================================================
+   16. DEPARTMENT GAME CARDS
+   ========================================================= */
+
+.wj-career-card,
+.wj-department-card {
+    --department-color: var(--game-yellow);
+    --department-art: none;
+
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-width: 0;
+    min-height: 245px;
+
+    padding: 22px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            160deg,
+            #292b3c,
+            #11121b
+        );
+
+    border: 1px solid #414357;
+    border-bottom: 4px solid var(--department-color);
+    border-radius: 5px;
+
+    color: #fff;
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, .25);
+
+    transition:
+        transform .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+}
+
+.wj-career-card::before,
+.wj-department-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: var(--department-art);
+    background-size: cover;
+    background-position: center;
+
+    opacity: .7;
+
+    z-index: -2;
+
+    transition:
+        transform .35s ease;
+}
+
+.wj-career-card::after,
+.wj-department-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8, 9, 16, .02),
+            rgba(8, 9, 16, .95)
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.wj-career-card h2,
+.wj-career-card h3,
+.wj-department-card h2,
+.wj-department-card h3 {
+    margin: 8px 0;
+
+    color: #fff;
+
+    font-family: var(--game-display);
+    font-size: clamp(24px, 3vw, 36px);
+    font-style: italic;
+
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.wj-career-card p,
+.wj-department-card p {
+    margin: 5px 0 14px;
+
+    color: #d0d2df;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wj-career-card:disabled,
+.wj-department-card:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.wj-career-card[aria-disabled="true"],
+.wj-department-card[aria-disabled="true"] {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+@media (hover: hover) {
+
+    .wj-career-card:hover:not(:disabled):not([aria-disabled="true"]),
+    .wj-department-card:hover:not(:disabled):not([aria-disabled="true"]) {
+        transform: translateY(-5px);
+
+        border-color: var(--department-color);
+
+        box-shadow:
+            0 15px 35px rgba(0, 0, 0, .4);
+    }
+
+    .wj-career-card:hover::before,
+    .wj-department-card:hover::before {
+        transform: scale(1.05);
+    }
+}
+
+/* Department identities */
+
+[data-department="forklift"] {
+    --department-color: #ffd32a;
+}
+
+[data-department="picking"] {
+    --department-color: #38d9ff;
+}
+
+[data-department="inbound"] {
+    --department-color: #49ef98;
+}
+
+[data-department="packing"] {
+    --department-color: #ff914d;
+}
+
+[data-department="inventory"] {
+    --department-color: #b18aff;
+}
+
+[data-department="outbound"] {
+    --department-color: #638cff;
+}
+
+[data-department="quality"] {
+    --department-color: #2de2c5;
+}
+
+[data-department="dock"] {
+    --department-color: #ff65ac;
+}
+
+[data-department="management"] {
+    --department-color: #ff6868;
+}
+
+.wj-career-icon,
+.wj-department-icon {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 12px;
+
+    font-size: 42px;
+
+    filter:
+        drop-shadow(0 5px 10px rgba(0, 0, 0, .4));
+}
+
+.wj-career-number {
+    position: absolute;
+
+    top: 15px;
+    right: 18px;
+
+    color: rgba(255, 255, 255, .18);
+
+    font-family: var(--game-display);
+    font-size: 56px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.wj-mission-count {
+    color: var(--department-color, var(--game-yellow));
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   17. MISSION SELECTION
+   ========================================================= */
+
+.wj-mission-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.wj-mission-card {
+    position: relative;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #242637,
+            #12131d
+        );
+
+    border: 1px solid #3e4055;
+    border-left: 4px solid var(--game-yellow);
+    border-radius: 4px;
+
+    color: #fff;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease;
+}
+
+.wj-mission-card h3 {
+    margin: 0 0 10px;
+
+    color: #fff;
+
+    font-family: var(--game-display);
+    font-size: 26px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.wj-mission-card p {
+    color: var(--game-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wj-mission-card:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (hover: hover) {
+
+    .wj-mission-card:hover:not(:disabled) {
+        transform: translateY(-3px);
+        border-color: var(--game-yellow);
+    }
+}
+
+/* =========================================================
+   18. DIFFICULTY INDICATORS
+   ========================================================= */
+
+.wj-difficulty {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.wj-difficulty[data-level="beginner"] {
+    color: var(--game-green);
+}
+
+.wj-difficulty[data-level="intermediate"] {
+    color: var(--game-blue);
+}
+
+.wj-difficulty[data-level="advanced"] {
+    color: var(--game-orange);
+}
+
+.wj-difficulty[data-level="expert"] {
+    color: var(--game-pink);
+}
+
+/* =========================================================
+   19. GLOBAL LEADERBOARD
    ========================================================= */
 
 .wj-leaderboard {
-    width: min(850px, 100%);
+    width: min(950px, 100%);
 }
 
 .wj-leaderboard h1 {
@@ -801,54 +1666,87 @@
 .wj-tabs {
     display: flex;
     flex-wrap: wrap;
+
     gap: 6px;
+
     margin: 18px 0;
 }
 
 .wj-tab {
     flex: 1;
+
     min-width: 80px;
-    padding: 11px;
-    border: 1px solid var(--wj-border);
-    border-radius: 8px;
-    background: #1a212b;
-    color: var(--wj-muted);
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
     min-height: 44px;
+
+    padding: 11px;
+
+    background: #202131;
+
+    border: 1px solid #414357;
+    border-radius: 3px;
+
+    color: var(--game-muted);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+
+    cursor: pointer;
 }
 
 .wj-tab[aria-pressed="true"] {
-    background: var(--wj-yellow);
-    border-color: var(--wj-yellow);
+    background: var(--game-yellow);
+    border-color: var(--game-yellow);
+
     color: #111;
 }
 
 .wj-ranking-list {
     display: grid;
-    gap: 7px;
+    gap: 8px;
 }
 
 .wj-ranking-row {
     display: grid;
-    grid-template-columns: 40px minmax(0,1fr) 70px 65px;
-    gap: 10px;
+
+    grid-template-columns:
+        45px minmax(0, 1fr) 80px 70px;
+
     align-items: center;
-    padding: 12px;
-    background: #1a212b;
-    border: 1px solid var(--wj-border);
-    border-radius: 10px;
+    gap: 10px;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #232536,
+            #13141f
+        );
+
+    border: 1px solid #37394d;
+    border-radius: 4px;
 }
 
 .wj-ranking-row.wj-first {
-    border-color: rgba(250,204,21,.55);
+    background:
+        linear-gradient(
+            100deg,
+            rgba(255, 211, 42, .18),
+            #151620
+        );
+
+    border-color: var(--game-yellow);
 }
 
 .wj-rank {
-    font-size: 18px;
-    font-weight: 950;
-    color: var(--wj-yellow);
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 28px;
+    font-weight: 900;
+    font-style: italic;
 }
 
 .wj-player {
@@ -857,59 +1755,220 @@
 
 .wj-player-name {
     display: block;
+
     color: #fff;
+
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 900;
+
     overflow-wrap: anywhere;
     text-decoration: none;
 }
 
 .wj-player-name:hover {
-    color: var(--wj-yellow);
+    color: var(--game-yellow);
 }
 
 .wj-player-location {
     display: block;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 11px;
 }
 
 .wj-ranking-score {
-    color: var(--wj-yellow);
-    font-size: 23px;
-    font-weight: 950;
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+
     text-align: right;
 }
 
 .wj-ranking-shifts {
+    font-weight: 800;
     text-align: right;
-    font-weight: 750;
 }
 
 .wj-ranking-shifts small {
     display: block;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 10px;
 }
 
 .wj-available {
     display: inline-block;
+
     margin-top: 5px;
-    color: var(--wj-green);
+
+    color: var(--game-green);
+
     font-size: 10px;
-    font-weight: 750;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .wj-empty {
     padding: 30px 12px;
+
+    border: 1px dashed #44465b;
+    border-radius: 4px;
+
+    color: var(--game-muted);
+
     text-align: center;
-    color: var(--wj-muted);
-    border: 1px dashed var(--wj-border);
-    border-radius: 12px;
 }
 
 /* =========================================================
-   PLAYER PROFILE / REGISTRATION
+   20. PLAYER PROFILE & CAREER PASSPORT
+   ========================================================= */
+
+.wj-profile-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin: 20px 0;
+}
+
+.wj-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 76px;
+    height: 76px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #3b3658,
+            #151622
+        );
+
+    border: 3px solid var(--game-yellow);
+    border-radius: 8px;
+
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic;
+
+    box-shadow:
+        0 0 20px rgba(255, 211, 42, .1);
+}
+
+.wj-career-passport {
+    padding: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(135, 85, 255, .12),
+            #11121c
+        );
+
+    border: 1px solid #494360;
+    border-top: 3px solid var(--game-purple);
+    border-radius: 5px;
+}
+
+.wj-career-passport h2 {
+    color: var(--game-white);
+
+    font-family: var(--game-display);
+    font-size: 34px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.wj-career-level {
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 44px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.wj-career-xp {
+    color: var(--game-purple);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   21. ACHIEVEMENTS & MEDALS
+   ========================================================= */
+
+.wj-achievements {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(110px, 1fr));
+
+    gap: 10px;
+}
+
+.wj-achievement {
+    padding: 16px 10px;
+
+    background: var(--game-panel-gradient);
+
+    border: 1px solid #414357;
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.wj-achievement-icon {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 36px;
+}
+
+.wj-achievement-name {
+    color: var(--game-white);
+
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.wj-achievement.is-locked {
+    opacity: .4;
+    filter: grayscale(1);
+}
+
+.wj-medal-gold {
+    color: #ffd32a;
+}
+
+.wj-medal-silver {
+    color: #c9d4e7;
+}
+
+.wj-medal-bronze {
+    color: #d9955b;
+}
+
+/* =========================================================
+   22. ACCOUNT & REGISTRATION FORMS
    ========================================================= */
 
 .wj-form {
@@ -919,93 +1978,509 @@
 
 .wj-field {
     display: grid;
-    gap: 6px;
+    gap: 7px;
 }
 
 .wj-field label {
-    color: var(--wj-muted);
+    color: #c4c6d4;
+
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 850;
+}
+
+.fs-root select,
+.wj-input {
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    background: #151622;
+
+    border: 1px solid #414357;
+    border-radius: 4px;
+
+    color: #fff;
+
+    font-size: 16px;
 }
 
 .wj-input {
     width: 100%;
 }
 
+.wj-input:focus,
+.fs-root select:focus {
+    border-color: var(--game-yellow);
+}
+
+.wj-input::placeholder {
+    color: #85899e;
+}
+
+.fs-root select option {
+    background: #151622;
+    color: #fff;
+}
+
+textarea.wj-input {
+    min-height: 110px;
+    resize: vertical;
+}
+
 .wj-checkbox {
     display: flex;
     align-items: flex-start;
+
     gap: 10px;
-    color: #cbd5e1;
+
+    color: #d1d4df;
+
     font-size: 13px;
+    line-height: 1.5;
 }
 
 .wj-checkbox input {
+    flex-shrink: 0;
+
     width: 20px;
     height: 20px;
-    accent-color: var(--wj-yellow);
-    flex-shrink: 0;
-}
 
-.wj-profile-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 20px 0;
-}
-
-.wj-avatar {
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #27313d;
-    color: var(--wj-yellow);
-    font-size: 26px;
-    font-weight: 950;
-    border: 2px solid var(--wj-yellow);
+    accent-color: var(--game-yellow);
 }
 
 .wj-status {
     min-height: 20px;
-    color: var(--wj-muted);
+
+    color: var(--game-muted);
+
     font-size: 12px;
 }
 
 .wj-status[data-error="true"] {
-    color: var(--wj-red);
+    color: var(--game-red);
 }
 
 /* =========================================================
-   SHIFT RESULTS
+   23. RECRUITMENT & CAREER OFFERS
    ========================================================= */
 
-.wj-shift-results {
+.wj-recruitment-card,
+.wj-opportunity-card {
+    position: relative;
+
     padding: 20px;
-    margin-top: 20px;
-    border: 1px solid rgba(250,204,21,.4);
-    border-radius: 14px;
-    background: #0d1117;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(73, 239, 152, .06),
+            #151622
+        );
+
+    border: 1px solid #365344;
+    border-left: 4px solid var(--game-green);
+    border-radius: 5px;
+}
+
+.wj-recruitment-card h3,
+.wj-opportunity-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--game-white);
+
+    font-family: var(--game-display);
+    font-size: 28px;
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.wj-recruitment-card p,
+.wj-opportunity-card p {
+    color: #c2c5d4;
+    line-height: 1.6;
+}
+
+.wj-recruitment-button,
+.wj-connect-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    background: var(--game-green);
+
+    border: 1px solid var(--game-green);
+    border-radius: 4px;
+
+    color: #08140e;
+
+    font-size: 11px;
+    font-weight: 950;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 0 #19814a;
+
+    transition:
+        transform .18s ease,
+        background .18s ease;
+}
+
+.wj-recruitment-button:active,
+.wj-connect-button:active {
+    transform: translateY(2px);
+}
+
+.wj-recruitment-button:disabled,
+.wj-connect-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.wj-locked-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    background: #11121c;
+
+    border: 1px solid #37394d;
+    border-radius: 4px;
+
+    color: var(--game-muted);
+
+    font-size: 12px;
+}
+
+.wj-price-card {
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(255, 211, 42, .12),
+            transparent 70%
+        ),
+        #11121c;
+
+    border: 1px solid var(--game-yellow);
+    border-radius: 5px;
+
     text-align: center;
 }
 
-.wj-result-score {
-    color: var(--wj-yellow);
-    font-size: 64px;
-    font-weight: 950;
-    line-height: 1;
-}
+.wj-price-card strong {
+    display: block;
 
-.wj-result-rank {
-    margin: 10px 0;
-    color: var(--wj-green);
-    font-weight: 850;
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: 48px;
+    font-style: italic;
+    line-height: 1.1;
 }
 
 /* =========================================================
-   MOBILE / TOUCH DEVICES
+   24. MISSION COMPLETE
+   ========================================================= */
+
+.wj-shift-results {
+    position: relative;
+
+    margin-top: 20px;
+    padding: 32px 20px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(255, 211, 42, .17),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #242638,
+            #0c0d15
+        );
+
+    border: 1px solid var(--game-yellow);
+    border-radius: 5px;
+
+    text-align: center;
+
+    animation:
+        wj-menu-enter .4s ease-out;
+}
+
+.wj-result-score {
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: clamp(64px, 12vw, 110px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+
+    text-shadow:
+        4px 5px 0 #725900,
+        0 0 30px rgba(255, 211, 42, .15);
+}
+
+.wj-result-rank {
+    margin: 12px 0;
+
+    color: var(--game-green);
+
+    font-size: 20px;
+    font-weight: 950;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.wj-mission-complete {
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: clamp(40px, 8vw, 80px);
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+
+    text-shadow:
+        4px 5px 0 rgba(0, 0, 0, .5);
+}
+
+.wj-earned-xp {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 16px;
+
+    background: rgba(135, 85, 255, .12);
+
+    border: 1px solid var(--game-purple);
+    border-radius: 4px;
+
+    color: #c1a8ff;
+
+    font-size: 18px;
+    font-weight: 950;
+}
+
+/* =========================================================
+   25. GAME NAVIGATION
+   ========================================================= */
+
+.wj-game-nav {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+
+    gap: 6px;
+
+    padding: 10px;
+
+    background: rgba(10, 11, 19, .97);
+
+    border-top: 1px solid #37394d;
+}
+
+.wj-game-nav button,
+.wj-game-nav a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 48px;
+
+    padding: 8px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+
+    color: var(--game-muted);
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.wj-game-nav .is-active,
+.wj-game-nav [aria-current="page"] {
+    color: var(--game-yellow);
+
+    background: rgba(255, 211, 42, .07);
+}
+
+/* =========================================================
+   26. GAME LOADING SCREEN
+   ========================================================= */
+
+.wj-loading-screen {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-content: center;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(255, 67, 143, .16),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 20% 80%,
+            rgba(135, 85, 255, .2),
+            transparent 45%
+        ),
+        var(--game-black);
+
+    color: #fff;
+
+    text-align: center;
+
+    z-index: 500;
+}
+
+.wj-loading-title {
+    color: var(--game-yellow);
+
+    font-family: var(--game-display);
+    font-size: clamp(40px, 10vw, 100px);
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.wj-loading-text {
+    margin-top: 20px;
+
+    color: var(--game-muted);
+
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.wj-loading-bar {
+    width: min(320px, 80vw);
+    height: 6px;
+
+    margin: 24px auto 0;
+
+    overflow: hidden;
+
+    background: #292a3b;
+    border-radius: 2px;
+}
+
+.wj-loading-bar span {
+    display: block;
+
+    width: 35%;
+    height: 100%;
+
+    background: var(--game-sunset);
+
+    animation:
+        wj-loading 1.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   27. ANIMATIONS
+   ========================================================= */
+
+@keyframes wj-menu-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wj-notification {
+
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes wj-loading {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+}
+
+@keyframes wj-xp-pop {
+
+    0% {
+        opacity: 0;
+        transform: scale(.85);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.wj-earned-xp {
+    animation:
+        wj-xp-pop .4s ease-out;
+}
+
+/* =========================================================
+   28. TABLET & TOUCH DEVICES
    ========================================================= */
 
 @media (pointer: coarse), (max-width: 900px) {
@@ -1015,43 +2490,52 @@
     }
 
     .fs-top {
-        gap: 5px;
         top: calc(6px + var(--wj-safe-top));
         right: calc(6px + var(--wj-safe-right));
+
+        gap: 5px;
     }
 
     .fs-top .fs-btn {
         min-height: 44px;
+
         padding: 6px 10px;
+
         font-size: 11px;
     }
 
     .fs-score {
         min-height: 44px;
+
         padding: 5px 8px;
+
         font-size: 9px;
     }
 
     .fs-score b {
-        font-size: 19px;
+        font-size: 22px;
     }
 
     .fs-tasks {
         top: calc(6px + var(--wj-safe-top));
         left: calc(6px + var(--wj-safe-left));
+
         width: min(250px, 38%);
         max-height: 30%;
+
         padding: 8px;
     }
 
-    .fs-tasks h4 {
-        font-size: 9px;
+    .fs-tasks h4,
+    .fs-checklist h4 {
         margin-bottom: 5px;
+
+        font-size: 10px;
     }
 
     .fs-task {
-        font-size: 10px;
         padding: 4px;
+        font-size: 10px;
     }
 
     .fs-task.fs-cur {
@@ -1065,9 +2549,12 @@
     .fs-checklist {
         top: calc(58px + var(--wj-safe-top));
         left: 6px;
+
         width: min(240px, 38%);
         max-height: 30%;
+
         padding: 8px;
+
         font-size: 10px;
     }
 
@@ -1078,11 +2565,16 @@
 
     .fs-dash {
         bottom: calc(8px + var(--wj-safe-bottom));
-        grid-template-columns: auto auto minmax(60px,1fr);
+
+        grid-template-columns:
+            auto auto minmax(60px, 1fr);
+
         gap: 7px;
-        padding: 8px 10px;
+
         width: min(340px, 46%);
-        border-radius: 12px;
+
+        padding: 8px 10px;
+        border-radius: 4px;
     }
 
     .fs-speed {
@@ -1090,7 +2582,7 @@
     }
 
     .fs-speed b {
-        font-size: 24px;
+        font-size: 28px;
     }
 
     .fs-speed small {
@@ -1104,14 +2596,17 @@
     .fs-dir span {
         width: 20px;
         height: 25px;
+
         font-size: 11px;
     }
 
     .fs-bars label {
         grid-template-columns: 23px 1fr;
-        font-size: 8px;
+
         gap: 3px;
         margin: 3px 0;
+
+        font-size: 8px;
     }
 
     .fs-bar {
@@ -1127,8 +2622,9 @@
     }
 
     .fs-lamps span {
-        font-size: 8px;
         padding: 2px 4px;
+
+        font-size: 8px;
     }
 
     .fs-prompt {
@@ -1137,18 +2633,21 @@
     }
 
     .fs-act {
-        font-size: 10px;
         padding: 5px 7px;
+
+        font-size: 10px;
     }
 
     .fs-toasts {
         top: calc(56px + var(--wj-safe-top));
         right: 6px;
+
         width: min(250px, 38%);
     }
 
     .fs-toast {
         padding: 7px;
+
         font-size: 10px;
     }
 
@@ -1160,56 +2659,181 @@
             calc(10px + var(--wj-safe-right))
             calc(10px + var(--wj-safe-bottom))
             calc(10px + var(--wj-safe-left));
+
+        backdrop-filter: none;
     }
 
     .fs-card {
-        padding: 18px;
+        padding: 20px;
+        border-radius: 4px;
+    }
+
+    .fs-card h1 {
+        font-size: clamp(30px, 7vw, 48px);
+    }
+
+    .fs-btn {
+        min-height: 44px;
+
+        padding: 10px 14px;
+
+        font-size: 11px;
+    }
+
+    .fs-primary {
+        min-height: 50px;
+
+        font-size: 14px;
+    }
+
+    .wj-career-grid,
+    .wj-department-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .wj-career-card,
+    .wj-department-card {
+        min-height: 210px;
+
+        padding: 16px;
+    }
+
+    .wj-ranking-row {
+        padding: 10px;
+    }
+
+    .wj-ranking-score {
+        font-size: 22px;
+    }
+
+    .wj-rank {
+        font-size: 22px;
     }
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
+/* =========================================================
+   29. MOBILE PORTRAIT
+   ========================================================= */
+
+@media (max-width: 600px)
+and (orientation: portrait) {
 
     .fs-top {
         left: 8px;
         right: 8px;
+
         justify-content: flex-end;
     }
 
     .fs-tasks {
         top: calc(58px + var(--wj-safe-top));
+
         width: calc(100% - 16px);
         max-height: 20%;
     }
 
     .fs-checklist {
         top: 28%;
+
         width: 44%;
         max-height: 20%;
     }
 
     .fs-dash {
-        bottom: calc(170px + var(--wj-safe-bottom));
+        bottom:
+            calc(170px + var(--wj-safe-bottom));
+
         width: calc(100% - 24px);
     }
 
     .fs-prompt {
         bottom: 265px;
+
         max-width: 80%;
     }
 
     .fs-toasts {
         top: 29%;
+
         width: 45%;
     }
 
     .fs-cols {
         grid-template-columns: 1fr;
+
         gap: 12px;
     }
 
+    .fs-card {
+        padding: 18px;
+    }
+
+    .wj-hero-title {
+        font-size:
+            clamp(40px, 12vw, 64px) !important;
+    }
+
+    .wj-career-screen {
+        padding: 18px;
+    }
+
+    .wj-career-heading {
+        font-size: 38px;
+    }
+
+    .wj-career-grid,
+    .wj-department-grid {
+        gap: 8px;
+    }
+
+    .wj-career-card,
+    .wj-department-card {
+        min-height: 190px;
+
+        padding: 12px;
+    }
+
+    .wj-career-card h2,
+    .wj-career-card h3,
+    .wj-department-card h2,
+    .wj-department-card h3 {
+        font-size: 23px;
+    }
+
+    .wj-career-card p,
+    .wj-department-card p {
+        font-size: 11px;
+    }
+
+    .wj-career-icon,
+    .wj-department-icon {
+        font-size: 30px;
+    }
+
+    .wj-career-number {
+        top: 8px;
+        right: 10px;
+
+        font-size: 36px;
+    }
+
+    .wj-mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wj-mission-card {
+        padding: 16px;
+    }
+
     .wj-ranking-row {
-        grid-template-columns: 25px minmax(0,1fr) 45px 42px;
+        grid-template-columns:
+            25px minmax(0, 1fr) 45px 42px;
+
         gap: 7px;
+
         padding: 9px;
     }
 
@@ -1226,28 +2850,64 @@
     }
 
     .wj-stat {
-        padding: 12px 5px;
+        padding: 14px 5px;
+    }
+
+    .wj-stat strong {
+        font-size: 28px;
     }
 
     .wj-stat small {
         font-size: 9px;
     }
+
+    .wj-avatar {
+        width: 58px;
+        height: 58px;
+
+        font-size: 26px;
+    }
+
+    .wj-result-score {
+        font-size: 72px;
+    }
+
+    .wj-result-rank {
+        font-size: 16px;
+    }
+
+    .wj-recruitment-card,
+    .wj-opportunity-card {
+        padding: 15px;
+    }
+
+    .wj-game-nav {
+        padding-bottom:
+            calc(10px + var(--wj-safe-bottom));
+    }
 }
 
-@media (max-height: 500px) and (orientation: landscape) {
+/* =========================================================
+   30. MOBILE LANDSCAPE
+   ========================================================= */
+
+@media (max-height: 500px)
+and (orientation: landscape) {
 
     .fs-card {
         max-height: 100%;
-        padding: 16px 22px;
+
+        padding: 14px 22px;
     }
 
     .fs-card h1 {
-        font-size: 28px;
+        font-size: 30px;
     }
 
     .fs-sub {
-        font-size: 12px;
         margin-bottom: 10px;
+
+        font-size: 12px;
     }
 
     .fs-row {
@@ -1257,16 +2917,79 @@
     .fs-tasks {
         max-height: 34%;
     }
+
+    .wj-hero-title {
+        font-size: 38px !important;
+    }
+
+    .fs-btn {
+        min-height: 44px;
+    }
+
+    .wj-career-card,
+    .wj-department-card {
+        min-height: 170px;
+    }
 }
+
+/* =========================================================
+   31. SMALL MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .wj-career-grid,
+    .wj-department-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wj-career-card,
+    .wj-department-card {
+        min-height: 160px;
+    }
+
+    .fs-card {
+        padding: 14px;
+    }
+
+    .fs-card h1 {
+        font-size: 28px;
+    }
+
+    .wj-stat strong {
+        font-size: 22px;
+    }
+}
+
+/* =========================================================
+   32. REDUCED MOTION & ACCESSIBILITY
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
     .fs-root *,
     .fs-root *::before,
-    .fs-root *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+    .fs-root *::after,
+    .wj-career-screen *,
+    .wj-career-screen *::before,
+    .wj-career-screen *::after,
+    .wj-loading-screen * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .wj-career-card:hover,
+    .wj-department-card:hover,
+    .wj-mission-card:hover,
+    .fs-btn:hover {
+        transform: none;
     }
 }
 
-/* END — WAREHOUSE JOBZ FORKLIFT */
+/* =========================================================
+   END — WAREHOUSE JOBZ SIMULATOR
+
+   PLAY. TRAIN. RANK. GET DISCOVERED.
+   WAREHOUSEJOBZ.COM
+   ========================================================= */
