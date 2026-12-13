@@ -6,6 +6,13 @@ import { asphalt, concrete, corrugated, hazard, signTexture } from './textures.j
 
 const M = {}; // shared materials, created lazily
 
+/** Scale a plane's UVs to world metres so tiled textures keep their real size. */
+function worldUV(g, w, h, tile = 1.6) {
+	const uv = g.attributes.uv;
+	for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * w) / tile, (uv.getY(i) * h) / tile);
+	return g;
+}
+
 function mats() {
 	if (M.ready) return M;
 	const conc = concrete();
@@ -197,7 +204,7 @@ export class WarehouseView {
 			const len = a1 - a0;
 			const mid = (a0 + a1) / 2;
 			const gi = (yA, yB, list, inset) => {
-				const g = new THREE.PlaneGeometry(len, yB - yA);
+				const g = worldUV(new THREE.PlaneGeometry(len, yB - yA), len, yB - yA);
 				if (axis === 'x') {
 					if (outward > 0) g.rotateY(Math.PI);
 					g.translate(mid, (yA + yB) / 2, at - outward * inset);
@@ -210,7 +217,7 @@ export class WarehouseView {
 			gi(Math.max(y0, lowerH), y1, inner, w / 2 + 0.002);
 			if (y0 < lowerH) gi(y0, Math.min(lowerH, y1), lower, w / 2 + 0.004);
 			// Exterior face.
-			const ge = new THREE.PlaneGeometry(len, y1 - y0);
+			const ge = worldUV(new THREE.PlaneGeometry(len, y1 - y0), len, y1 - y0, 2.4);
 			if (axis === 'x') {
 				if (outward < 0) ge.rotateY(Math.PI);
 				ge.translate(mid, (y0 + y1) / 2, at + outward * (w / 2 + 0.002));

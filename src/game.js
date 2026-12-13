@@ -498,9 +498,10 @@ export class Game {
 		const k = 1 - Math.exp(-dt * 6);
 		const eye = op.eye;
 		if (this.mode === 'preview' && this.paused) {
-			const a = this.time * 0.05;
-			cam.position.set(30 + Math.cos(a) * 14, 7, 12 + Math.sin(a) * 14);
-			cam.lookAt(28, 1, 10);
+			// Slow orbit inside the building around the parked truck and the racking.
+			const a = 2.3 + this.time * 0.04;
+			cam.position.set(29 + Math.cos(a) * 7.5, 3.6, 15.5 + Math.sin(a) * 6.5);
+			cam.lookAt(31, 1.1, 17.5);
 			return;
 		}
 		if (op.state === 'mounting' || op.state === 'dismounting') {

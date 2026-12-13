@@ -1,0 +1,14 @@
+# Smithery config for the forklift-simulator MCP server
+# https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      verifierSeed:
+        type: string
+        description: Optional hex 32-byte seed for the server's ML-DSA-65 verifier key.
+    required: []
+  commandFunction: |
+    (config) => ({ command: "npx", args: ["-y", "@nirholas/forklift-simulator"], env: config.verifierSeed ? { FORKLIFT_VERIFIER_SEED: config.verifierSeed } : {} })
+  exampleConfig: {}

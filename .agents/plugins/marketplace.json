@@ -1,0 +1,12 @@
+{
+  "name": "forklift-simulator",
+  "interface": { "displayName": "Forklift Simulator" },
+  "plugins": [
+    {
+      "name": "forklift-simulator",
+      "source": { "source": "local", "path": "./plugins/forklift-simulator" },
+      "policy": { "installation": "AVAILABLE" },
+      "category": "Developer Tools"
+    }
+  ]
+}

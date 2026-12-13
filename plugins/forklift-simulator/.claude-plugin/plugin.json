@@ -1,0 +1,16 @@
+{
+  "name": "forklift-simulator",
+  "displayName": "Forklift Simulator",
+  "version": "0.1.0",
+  "description": "Drive a realistic physics forklift from an AI agent: walk the warehouse, change LPG cylinders, pick and place pallets, load trailers, run an autonomous fleet, and sign or verify runs with post-quantum ML-DSA-65.",
+  "author": { "name": "nirholas", "url": "https://github.com/nirholas" },
+  "homepage": "https://forklift-simulator.pages.dev/",
+  "repository": "https://github.com/nirholas/forklift-simulator",
+  "keywords": ["mcp","model-context-protocol","forklift","forklift-simulator","warehouse","simulation","robotics","multi-agent","swarm","post-quantum","ml-dsa","osha","ai-agents","nirholas"],
+  "mcpServers": {
+    "forklift-simulator": {
+      "command": "npx",
+      "args": ["-y", "@nirholas/forklift-simulator"]
+    }
+  }
+}

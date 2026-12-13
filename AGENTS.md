@@ -1,0 +1,59 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository.
+
+## What this is
+
+Forklift Simulator: a realistic 3D forklift game for the browser (Three.js + Rapier physics)
+with a headless simulation core that also powers an MCP server, an autonomous fleet ("swarm")
+and post-quantum signed run records. Standalone at https://forklift-simulator.pages.dev/
+and embedded on three.ws at /play/forklift.
+
+## Layout
+
+```
+src/sim/          headless, deterministic simulation (no three.js, no DOM). Node and browser.
+  specs.js        truck specs from published spec sheets; data-plate derate
+  layout.js       the warehouse as data; static collision boxes
+  world.js        Sim: Rapier world, docks, trailers, pallets, events, commands, interactions
+  forklift.js     truck physics: ray-cast vehicle, rear steer, drivetrain, mast as colliders
+  operator.js     person on foot (character controller), mount/dismount
+  lpg.js          LPG cylinders, bracket, cage, cylinder-change procedure
+  safety.js       OSHA 1910.178 style rules and scoring
+  tasks.js        shift objectives, pre-shift inspection
+  stability.js    stability triangle with dynamic CG projection
+  autopilot.js    drives a truck with pedals/levers: pure pursuit, pick/place
+  fleet.js        auction, cooperative A* with reservations, zone locks
+  replay.js       input recorder and deterministic replay
+src/pq/record.js  ML-DSA-65 signing and verification of run records
+src/render/       three.js views built from the same layout (warehouse, forklift, props)
+src/game.js       browser game loop, cameras, input, HUD, audio
+src/agent/        WebMCP tools, window API, postMessage bridge for hosts (three.ws)
+src/embed.js      mountForkliftSimulator(el, opts): the package entry
+mcp/server.mjs    MCP server (stdio) over the headless sim; mcp/protocol.mjs is a zero-dependency MCP core
+test/             node:test suites; mcp.e2e.mjs drives the server with the official SDK client
+plugins/          agent plugin (Claude, Cursor, Codex) with the operate-forklift-simulator skill
+```
+
+## Rules
+
+- The sim must stay deterministic: no `Math.random`, no wall-clock time, iterate Maps in
+  insertion order. Anything that changes state goes through `sim.command`, `sim.setControls`,
+  `sim.setWalk` or `sim.setLook` so the recorder captures it (replays must match).
+- Never import three.js or touch the DOM from `src/sim/`.
+- Truck numbers come from published spec sheets (see `docs/research/operations.md`). Mark
+  estimates as estimates.
+- Run `npm test` (fast), `npm run test:fleet` and `npm run test:e2e` before pushing. `npm run build`
+  must pass.
+- Assets: only CC0 / CC-BY / MIT. Record every third-party asset and its licence in `ASSETS.md`.
+  Strip manufacturer logos and trade dress.
+
+## Commands
+
+```
+npm install
+npm run dev        # game at http://localhost:5173
+npm test           # sim tests
+npm run test:e2e   # MCP server end to end
+npm run mcp        # MCP server on stdio
+```

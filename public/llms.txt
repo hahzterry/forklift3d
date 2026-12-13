@@ -1,0 +1,21 @@
+# Forklift Simulator
+
+> Free, realistic 3D forklift simulator in the browser, built on Three.js and Rapier physics. Walk a full warehouse, inspect and fuel an LPG counterbalance forklift, handle pallets and racking, and load semi trailers at the dock, scored against OSHA 29 CFR 1910.178. The same deterministic physics runs headless behind an MCP server for AI agents, with an autonomous fleet and ML-DSA-65 (post-quantum) signed run records.
+
+## Play
+
+- [Forklift Simulator (web)](https://forklift-simulator.pages.dev/): play in any WebGL browser; keyboard, mouse, gamepad or touch
+- [Free drive](https://forklift-simulator.pages.dev/?mode=free): skip the paperwork and drive
+- [With an autonomous fleet](https://forklift-simulator.pages.dev/?mode=free&fleet=3)
+
+## For agents
+
+- MCP server: `npx -y @nirholas/forklift-simulator` (stdio). Tools: world_create, world_state, world_advance, truck_controls, truck_command, truck_start, truck_goto, truck_pick_pallet, truck_place_pallet, operator_walk, operator_interact, fleet_spawn, fleet_dispatch, fleet_status, shift_report, run_sign, run_verify
+- In the browser: WebMCP tools (forklift_state, forklift_controls, forklift_command, forklift_walk), `window.forkliftSimulator`, and a postMessage RPC for embedding hosts
+- [Skill: operating the simulator](https://github.com/nirholas/forklift-simulator/blob/main/plugins/forklift-simulator/skills/operate-forklift-simulator/SKILL.md)
+- [AGENTS.md](https://github.com/nirholas/forklift-simulator/blob/main/AGENTS.md)
+
+## Source
+
+- [GitHub repository](https://github.com/nirholas/forklift-simulator)
+- [Operations research and sources](https://github.com/nirholas/forklift-simulator/blob/main/docs/research/operations.md)

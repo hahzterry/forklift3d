@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirholas/forklift-simulator",
+  "title": "Forklift Simulator",
+  "description": "Operate a realistic physics forklift and warehouse: drive, lift, LPG, docks, fleet, PQ-signed runs.",
+  "websiteUrl": "https://forklift-simulator.pages.dev/",
+  "repository": {
+    "url": "https://github.com/nirholas/forklift-simulator",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@nirholas/forklift-simulator",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "FORKLIFT_VERIFIER_SEED",
+          "description": "Hex-encoded 32-byte seed for the server's ML-DSA-65 verifier key. Unset: a key is generated once and kept in ~/.config/forklift-simulator/verifier.json.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

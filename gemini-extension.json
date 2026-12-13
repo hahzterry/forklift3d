@@ -1,0 +1,12 @@
+{
+  "name": "forklift-simulator",
+  "version": "0.1.0",
+  "description": "Drive a realistic physics forklift from an AI agent: walk the warehouse, change LPG cylinders, pick and place pallets, load trailers, run an autonomous fleet, and sign or verify runs with post-quantum ML-DSA-65.",
+  "contextFileName": "plugins/forklift-simulator/skills/operate-forklift-simulator/SKILL.md",
+  "mcpServers": {
+    "forklift-simulator": {
+      "command": "node",
+      "args": ["${extensionPath}${/}mcp${/}server.mjs"]
+    }
+  }
+}

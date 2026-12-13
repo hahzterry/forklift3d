@@ -250,6 +250,9 @@ export function signTexture(lines, { w = 512, h = 256, bg = '#f4f4f0', fg = '#11
 		const text = typeof ln === 'object' ? ln.text : ln;
 		ctx.fillStyle = typeof ln === 'object' && ln.color ? ln.color : fg;
 		ctx.font = `bold ${size}px "Helvetica Neue", Arial, sans-serif`;
+		// Shrink to fit the sign width.
+		const wText = ctx.measureText(text).width;
+		if (wText > w * 0.9) ctx.font = `bold ${Math.floor((size * w * 0.9) / wText)}px "Helvetica Neue", Arial, sans-serif`;
 		ctx.fillText(text, w / 2, (h * (i + 0.5 + (accent && i === 0 ? -0.15 : 0))) / n + (n === 1 ? 0 : 0));
 	});
 	const t = toTexture(c);

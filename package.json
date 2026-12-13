@@ -48,7 +48,7 @@
     "type": "git",
     "url": "git+https://github.com/nirholas/forklift-simulator.git"
   },
-  "homepage": "https://nirholas.github.io/forklift-simulator/",
+  "homepage": "https://forklift-simulator.pages.dev/",
   "engines": {
     "node": ">=20"
   },
