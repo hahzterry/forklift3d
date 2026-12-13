@@ -7,6 +7,15 @@
 
 import * as THREE from 'three';
 
+import { Leaderboard } from './ui/leaderboard.js';
+
+import {
+    submitScore,
+    shareMyScore,
+    getMyProfile,
+    supabaseEnabled,
+} from './services/supabase.js';
+
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
