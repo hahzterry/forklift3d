@@ -1,0 +1,12 @@
+{
+	"name": "Forklift Simulator",
+	"short_name": "Forklift Sim",
+	"description": "Realistic 3D forklift simulator: warehouse, propane tank change, pallets and trailer loading.",
+	"start_url": "./",
+	"display": "fullscreen",
+	"orientation": "landscape",
+	"background_color": "#0d1014",
+	"theme_color": "#f2b705",
+	"icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+	"categories": ["games", "education", "simulation"]
+}

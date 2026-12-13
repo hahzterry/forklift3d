@@ -322,7 +322,8 @@ export class Sim {
 			const e = t.entryPointWorld();
 			if (near(e.x, e.z, 1.5)) add(`mount:${t.id}`, `Climb onto ${t.id}`, e, () => op.mount(t), 'truck');
 			if (t.id === this.playerTruckId) {
-				for (const ip of INSPECTION_POINTS) {
+				const inspecting = !this.tasks.done.has('inspect');
+				for (const ip of inspecting ? INSPECTION_POINTS : []) {
 					const w = t.toWorld(ip.at);
 					if (near(w.x, w.z, 1.25) && !this.tasks.inspected.has(ip.id)) {
 						add(`inspect:${ip.id}`, `Inspect: ${ip.label}`, w, () => {

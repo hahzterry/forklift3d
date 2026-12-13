@@ -183,6 +183,9 @@ function buildShift(sim) {
 				const t = s.playerTruck;
 				const p = t.body.translation();
 				const inBay = L.parking.some((b) => Math.hypot(p.x - b.position[0], p.z - b.position[2]) < 1.8);
+				// Only counts once the shift's work is done and the truck has actually worked.
+				const others = s.tasks.objectives.filter((o) => o.id !== 'park');
+				if (t.odometer < 30 || !others.every((o) => s.tasks.done.has(o.id))) return false;
 				return inBay && t.forkHeight < t.minForkHeight + 0.03 && t.direction === 'N' && t.parkingBrake && t.key === 'off' && s.operator.state === 'foot';
 			},
 		},

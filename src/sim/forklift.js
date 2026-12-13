@@ -10,6 +10,7 @@
 // drive wheels and a rear steer axle, the way forklifts are built.
 
 import { deratedCapacityKg } from './specs.js';
+import { stability } from './stability.js';
 import { add, approach, clamp, DEG, lerp, quatFromAxisAngle, quatFromYaw, quatMul, rotate, v3, yawOf } from './math.js';
 
 export const GROUP = Object.freeze({ STATIC: 0x1, TRAILER: 0x2, PALLET: 0x4, TRUCK: 0x8, PLAYER: 0x10 });
@@ -604,7 +605,7 @@ export class Forklift {
 	}
 
 	seatWorld() {
-		return this.toWorld({ x: -0.72, y: this.spec.eyeHeightSeated, z: 0 });
+		return this.toWorld({ x: -0.86, y: this.spec.eyeHeightSeated, z: 0 });
 	}
 
 	entryPointWorld() {
@@ -666,6 +667,7 @@ export class Forklift {
 			hydraulicFlow: this.hydraulicFlow,
 			sputter: this.sputter,
 			tipped: this.tipped,
+			stability: stability(this),
 			wheels: this.wheelStates(),
 			mast: {
 				q: this.mastPose.q,

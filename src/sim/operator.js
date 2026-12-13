@@ -59,7 +59,7 @@ export class Operator {
 		else if (this.state === 'mounting' || this.state === 'dismounting') this._transition(dt);
 		else if (this.state === 'seated') {
 			const t = this.truck;
-			const seat = t.toWorld({ x: -0.72, y: 0.55, z: 0 });
+			const seat = t.toWorld({ x: -0.9, y: 1.12, z: 0 });
 			this.position = { x: seat.x, y: seat.y, z: seat.z };
 			this.body.setNextKinematicTranslation({ x: seat.x, y: seat.y + 3, z: seat.z });
 		}
