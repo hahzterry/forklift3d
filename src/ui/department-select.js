@@ -1,3 +1,4 @@
+import OperationsDepartment from '../departments/operations.js';
 
 /* =========================================================
    WAREHOUSE JOBZ SIMULATOR
@@ -64,7 +65,7 @@ export class DepartmentSelect {
             this.handleKeydown.bind(this);
     }
 
-    open() {
+    open(departmentId = null) {
 
         if (this.isOpen) return;
 
@@ -98,7 +99,7 @@ export class DepartmentSelect {
 
         this.isOpen = true;
 
-        this.selectedDepartment = null;
+        this.selectedDepartment = getDepartment(departmentId)?.available ? departmentId : null;
 
         this.render();
 
@@ -151,7 +152,7 @@ export class DepartmentSelect {
 
         this.root = null;
 
-        this.previousFocus?.focus?.();
+        if (notify) this.previousFocus?.focus?.({ preventScroll: true });
 
         if (notify) {
             this.options.onClose?.();
@@ -174,7 +175,14 @@ export class DepartmentSelect {
 
         button.addEventListener(
             'click',
-            callback
+            event => {
+                event.preventDefault();
+                event.stopPropagation();
+                try { Promise.resolve(callback()).catch(error => {
+                    console.error('Department action failed', error);
+                    this.showError(error.message || 'Unable to complete action.');
+                }); } catch (error) { console.error(error); this.showError(error.message || 'Unable to complete action.'); }
+            }
         );
 
         return button;
@@ -238,6 +246,7 @@ export class DepartmentSelect {
         }
 
         this.root.append(shell);
+        this.root.scrollTop = 0;
     }
 
     renderDepartments(shell) {
@@ -538,13 +547,13 @@ export class DepartmentSelect {
                 )
             );
 
-            if (mission.orders) {
+            if (mission.orders || mission.tasks) {
 
                 card.append(
                     createElement(
                         'p',
 
-                        `${mission.orders} pick lines • ${
+                        `${mission.orders || mission.tasks} ${mission.orders ? "pick lines" : "tasks"} • ${
                             Math.ceil(
                                 mission.targetSeconds / 60
                             )
@@ -698,6 +707,20 @@ export class DepartmentSelect {
                     'Unable to start picking mission.'
                 );
             }
+        } else {
+            try {
+                this.activeDepartment?.dispose();
+                this.activeDepartment = new OperationsDepartment({departmentId, missionId,
+                    onComplete: result => this.options.onComplete?.(result),
+                    onExit: () => { this.activeDepartment = null; this.open(departmentId); }
+                });
+                this.close({notify:false});
+                this.activeDepartment.mount(document.body);
+            } catch(error) {
+                this.activeDepartment?.dispose(); this.activeDepartment=null;
+                this.open(departmentId); this.showError(error.message || "Unable to start mission.");
+                console.error("Operations launch failed", error);
+            }
         }
     }
 
@@ -717,6 +740,8 @@ export class DepartmentSelect {
         );
 
         this.root.prepend(error);
+        this.root.scrollTop = 0;
+        error.scrollIntoView({block: "nearest"});
     }
 
     dispose() {
@@ -760,6 +785,8 @@ export class DepartmentSelect {
                 font-family: system-ui, sans-serif;
                 box-sizing: border-box;
                 overscroll-behavior: contain;
+                pointer-events: auto;
+                touch-action: pan-y;
             }
 
             .wj-department-overlay::backdrop {
@@ -980,6 +1007,8 @@ export class DepartmentSelect {
                 color: #aab4c4;
                 line-height: 1.5;
             }
+
+            .wj-dept-button:not(:disabled) { pointer-events: auto; cursor: pointer; touch-action: manipulation; }
 
             .wj-dept-mission button {
                 margin-top: auto;
