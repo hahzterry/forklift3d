@@ -650,24 +650,10 @@ export class DepartmentSelect {
 
                 this.activeDepartment?.dispose();
 
-                // Fixed seed per mission for comparable
-                // practice scenarios. Production ranked
-                // seeds should be issued by the server.
-                const seeds = {
-                    'picking-training': 2026,
-                    'perfect-pick': 2027,
-                    'peak-season': 2028,
-                    'picking-championship': 2029
-                };
-
                 this.activeDepartment =
                     new PickingDepartment({
 
                         missionId,
-
-                        seed:
-                            seeds[missionId] ||
-                            2026,
 
                         onComplete: result => {
 

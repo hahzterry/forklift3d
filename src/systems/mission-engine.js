@@ -12,8 +12,11 @@ import {
 
 import {
     OPERATIONS,
-    SCENARIO_VERSION
+    SCENARIO_VERSION,
+    QUESTION_BANK_VERSION
 } from '../departments/scenarios.js';
+
+import { buildQuestionDeck, freshRunSeed, readPracticeHistory, rememberPracticeTask } from '../departments/question-deck.js';
 
 export const ENGINE_VERSION = SCENARIO_VERSION;
 
@@ -42,21 +45,6 @@ function element(tag, text, className) {
     }
 
     return node;
-}
-
-function shuffle(items, rng) {
-    const result = [...items];
-
-    for (let i = result.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-
-        [result[i], result[j]] = [
-            result[j],
-            result[i]
-        ];
-    }
-
-    return result;
 }
 
 function rank(score) {
@@ -100,7 +88,7 @@ export default class MissionEngine {
         }
 
         this.seed = Number(
-            options.seed ?? Date.now()
+            options.seed ?? freshRunSeed()
         ) >>> 0;
 
         this.rng = randomGenerator(this.seed);
@@ -114,6 +102,7 @@ export default class MissionEngine {
         this.targetSeconds =
             this.mission.targetSeconds || 300;
 
+        this.history = options.seed === undefined ? readPracticeHistory(this.departmentId) : [...(options.history || [])];
         this.questions = this.createQuestions();
 
         this.index = 0;
@@ -132,43 +121,12 @@ export default class MissionEngine {
 
     createQuestions() {
 
-        const templates = this.operation.scenarios;
-
-        const questions = [];
-
-        for (let i = 0; i < this.totalTasks; i++) {
-
-            const template = templates[
-                Math.floor(
-                    this.rng() * templates.length
-                )
-            ];
-
-            const generated = template.generate
-                ? template.generate(this.rng)
-                : template;
-
-            const options = shuffle(
-                generated.options.map(
-                    (label, index) => ({
-                        label,
-                        correct:
-                            index === generated.correct
-                    })
-                ),
-                this.rng
-            );
-
-            questions.push({
-                title: template.title,
-                instruction: template.instruction,
-                facts: generated.facts,
-                options,
-                explanation: generated.explanation
-            });
-        }
-
-        return questions;
+        this.selectionHistory = [...this.history];
+        return buildQuestionDeck(this.departmentId, this.totalTasks, this.rng, this.selectionHistory)
+            .map(task => ({
+                ...task,
+                options: task.options.map((label, index) => ({ label, correct: index === task.correct }))
+            }));
     }
 
     mount(parent = document.body) {
@@ -339,6 +297,11 @@ export default class MissionEngine {
         shell.append(progress);
 
         const question = this.questions[this.index];
+        if (question && !this.answered) {
+            this.history = this.history.filter(id => id !== question.id);
+            this.history.push(question.id);
+            if (this.options.seed === undefined) rememberPracticeTask(this.departmentId, question.id);
+        }
 
         if (!question) {
             this.finish();
@@ -593,6 +556,7 @@ export default class MissionEngine {
             missionId: this.mission.id,
 
             scoringVersion: ENGINE_VERSION,
+            questionBankVersion: QUESTION_BANK_VERSION,
 
             scenarioSeed: this.seed,
 
@@ -650,6 +614,9 @@ export default class MissionEngine {
 
             replay: {
                 version: ENGINE_VERSION,
+                questionBankVersion: QUESTION_BANK_VERSION,
+                questionIds: this.questions.map(question => question.id),
+                selectionHistory: [...this.selectionHistory],
                 department: this.departmentId,
                 seed: this.seed,
                 missionId: this.mission.id,

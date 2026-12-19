@@ -578,7 +578,7 @@ export class Game {
                     this.departmentSelect?.isOpen || this.departmentSelect?.activeDepartment) return;
                 event.preventDefault();
                 this.container.scrollIntoView({ behavior: 'auto', block: 'start' });
-                this.openDepartments();
+                this.openDepartments(button.dataset.department || null);
             });
         }
 
@@ -3015,7 +3015,7 @@ export class Game {
 	// WAREHOUSE JOBZ BRANDING
 	// ========================================================
 
-	openDepartments() {
+	openDepartments(departmentId = null) {
         if (
             this._disposed ||
             this._starting
@@ -3085,7 +3085,7 @@ export class Game {
             });
         }
 
-        this.departmentSelect.open();
+        this.departmentSelect.open(departmentId);
     }
 
     _brandMenu() {

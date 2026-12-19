@@ -6,6 +6,7 @@
    ========================================================= */
 
 import Scanner from '../systems/scanner.js';
+import { freshRunSeed, selectDeck, readPracticeHistory, rememberPracticeTask } from './question-deck.js';
 
 import {
     getMission,
@@ -13,11 +14,12 @@ import {
 } from './registry.js';
 
 export const PICKING_VERSION = 'wj-picking-v1';
+export const PICKING_CATALOG_VERSION = 'wj-picking-catalog-v2';
 
 const clamp = (value, min, max) =>
     Math.max(min, Math.min(max, value));
 
-const PRODUCTS = [
+export const PRODUCTS = [
     'Wireless Headphones',
     'USB-C Charging Cable',
     'Bluetooth Speaker',
@@ -37,10 +39,30 @@ const PRODUCTS = [
     'Tablet Case',
     'Power Adapter',
     'Fitness Tracker',
-    'Computer Monitor'
+    'Computer Monitor',
+    'Desk Organizer', 'Notebook', 'Ballpoint Pen Set', 'Sticky Note Pad',
+    'Document Folder', 'Binder Clips', 'Shipping Label Roll', 'Packing Tape',
+    'Bubble Mailer', 'Cardboard Box', 'Stretch Wrap', 'Safety Glasses',
+    'Work Gloves', 'Reflective Vest', 'Ear Protection', 'Flashlight',
+    'Tape Measure', 'Socket Set', 'Adjustable Wrench', 'Hex Key Set',
+    'Screwdriver Kit', 'Utility Scissors', 'Level Tool', 'Rubber Mallet',
+    'Paint Roller', 'Garden Hose', 'Plant Pot', 'Pruning Shears',
+    'Storage Bin', 'Laundry Basket', 'Hanger Set', 'Cleaning Cloth',
+    'Floor Mop', 'Dustpan', 'Dish Brush', 'Kitchen Tongs',
+    'Measuring Cups', 'Cutting Board', 'Food Storage Container', 'Insulated Mug',
+    'Dinner Plate', 'Mixing Bowl', 'Silicone Spatula', 'Can Opener',
+    'Reusable Shopping Bag', 'Lunch Bag', 'Beach Towel', 'Bath Mat',
+    'Pillow Cover', 'Fitted Sheet', 'Throw Blanket', 'Shower Curtain',
+    'Yoga Mat', 'Resistance Band', 'Jump Rope', 'Tennis Ball Pack',
+    'Basketball', 'Soccer Ball', 'Bike Pump', 'Bike Helmet',
+    'Puzzle Box', 'Playing Card Deck', 'Building Brick Set', 'Paint Marker Set',
+    'Drawing Paper', 'Watercolor Kit', 'Photo Frame', 'Wall Clock',
+    'Cable Organizer', 'Surge Protector', 'Memory Card', 'Webcam',
+    'Ethernet Cable', 'Screen Protector', 'USB Hub', 'External Hard Drive',
+    'Rechargeable Battery Pack', 'Battery Charger', 'Digital Thermometer', 'Portable Fan'
 ];
 
-function seededRandom(seed) {
+export function seededRandom(seed) {
 
     let state = Number(seed) >>> 0;
 
@@ -87,6 +109,29 @@ function shuffle(items, random) {
     return result;
 }
 
+export function createPickingInventory(random) {
+    return PRODUCTS.map((name, index) => ({
+        id: `INV-${index + 1}`,
+        sku: `SKU-${1001 + index}`,
+        name,
+        location: `${String.fromCharCode(65 + Math.floor(index / 5))}-${String(index % 5 + 1).padStart(2, '0')}-${String(1 + Math.floor(random() * 3)).padStart(2, '0')}`,
+        quantity: 100
+    }));
+}
+
+export function createPickingOrders(inventory, count, random, history = []) {
+    const targets = selectDeck(inventory.filter(item => item.quantity > 0), count, random, history, item => item.sku);
+    return targets.map((item, index) => {
+        const quantity = Math.min(item.quantity, 1 + Math.floor(random() * 5));
+        const distractors = shuffle(inventory.filter(candidate => candidate.sku !== item.sku), random).slice(0, 5);
+        return {
+            id: `ORD-${10001 + index}`,
+            sku: item.sku, name: item.name, location: item.location, quantity,
+            choices: shuffle([item, ...distractors], random)
+        };
+    });
+}
+
 function formatTime(seconds) {
 
     const total = Math.max(
@@ -123,7 +168,8 @@ export class PickingDepartment {
 
         this.options = {
             missionId: 'picking-training',
-            seed: 2026,
+            seed: freshRunSeed(),
+            usePracticeHistory: options.seed === undefined,
             sound: true,
             haptics: true,
             onComplete: null,
@@ -217,113 +263,14 @@ export class PickingDepartment {
     /* INVENTORY GENERATION */
 
     createInventory() {
-
-        this.inventory = PRODUCTS.map(
-            (name, index) => {
-
-                const aisle =
-                    String.fromCharCode(
-                        65 + Math.floor(index / 5)
-                    );
-
-                const bay = String(
-                    index % 5 + 1
-                ).padStart(2, '0');
-
-                const level = String(
-                    1 + Math.floor(
-                        this.random() * 3
-                    )
-                ).padStart(2, '0');
-
-                return {
-                    id: `INV-${index + 1}`,
-
-                    sku: `SKU-${1001 + index}`,
-
-                    name,
-
-                    location:
-                        `${aisle}-${bay}-${level}`,
-
-                    quantity: 100
-                };
-            }
-        );
+        this.inventory = createPickingInventory(this.random);
     }
 
     createOrders() {
-
-        const remaining = new Map(
-            this.inventory.map(item => [
-                item.sku,
-                item.quantity
-            ])
-        );
-
-        this.orders = [];
-
-        for (
-            let i = 0;
-            i < this.mission.orders;
-            i++
-        ) {
-
-            const available =
-                this.inventory.filter(
-                    item =>
-                        remaining.get(item.sku) > 0
-                );
-
-            if (!available.length) {
-                throw new Error(
-                    'Insufficient mission inventory.'
-                );
-            }
-
-            const item = available[
-                Math.floor(
-                    this.random() *
-                    available.length
-                )
-            ];
-
-            const quantity = Math.min(
-                remaining.get(item.sku),
-
-                1 + Math.floor(
-                    this.random() * 5
-                )
-            );
-
-            remaining.set(
-                item.sku,
-                remaining.get(item.sku) -
-                    quantity
-            );
-
-            const distractors = shuffle(
-                this.inventory.filter(
-                    candidate =>
-                        candidate.sku !== item.sku
-                ),
-                this.random
-            ).slice(0, 5);
-
-            this.orders.push({
-                id: `ORD-${10001 + i}`,
-
-                sku: item.sku,
-                name: item.name,
-                location: item.location,
-                quantity,
-
-                choices: shuffle(
-                    [item, ...distractors],
-                    this.random
-                )
-            });
-        }
+        this.orderHistory = this.options.usePracticeHistory
+            ? readPracticeHistory('picking', PICKING_CATALOG_VERSION)
+            : [...(this.options.history || [])];
+        this.orders = createPickingOrders(this.inventory, this.mission.orders, this.random, this.orderHistory);
     }
 
     /* GAME LIFECYCLE */
@@ -383,6 +330,7 @@ export class PickingDepartment {
             return;
         }
 
+        if (this.options.usePracticeHistory) rememberPracticeTask('picking', order.sku, PICKING_CATALOG_VERSION);
         this.scanner.beginPick({
             location: order.location,
             sku: order.sku,
@@ -701,6 +649,7 @@ export class PickingDepartment {
             missionId: this.mission.id,
 
             scoringVersion: PICKING_VERSION,
+            catalogVersion: PICKING_CATALOG_VERSION,
 
             scenarioSeed: this.options.seed,
 
@@ -749,6 +698,9 @@ export class PickingDepartment {
 
             replay: {
                 version: PICKING_VERSION,
+                catalogVersion: PICKING_CATALOG_VERSION,
+                orderSkus: this.orders.map(order => order.sku),
+                selectionHistory: [...this.orderHistory],
 
                 seed: this.options.seed,
 

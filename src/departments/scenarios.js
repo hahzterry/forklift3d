@@ -1,457 +1,468 @@
-/* =========================================================
-   WAREHOUSE JOBZ SIMULATOR
-   Department Scenario Library
-   src/departments/scenarios.js
-   ========================================================= */
+/* Warehouse Jobz — original department practice scenario bank.
+ * Each row is a distinct decision/task, not a repeated question with swapped numbers.
+ * The facts are fictional exercise assumptions, not universal site procedures.
+ */
+export const SCENARIO_VERSION = 'wj-operations-v1'; // scoring formula unchanged
+export const QUESTION_BANK_VERSION = 'wj-operations-bank-v2';
 
-export const SCENARIO_VERSION = 'wj-operations-v1';
+const make = (department, rows) => rows.map(([key, title, instruction, situation, answer, distractorA, distractorB, explanation]) => ({
+    id: department + ':' + key,
+    title,
+    instruction,
+    facts: { Situation: situation },
+    options: [answer, distractorA, distractorB],
+    correct: 0,
+    explanation
+}));
+
+const inbound = make('inbound', [
+['po-count','Purchase order variance','What discrepancy should the receiver record?','Purchase order: 72 units; verified physical count: 69.','3 units short','3 units over','No variance','69 − 72 = −3. Record the shortage using the receiving exception process.'],
+['damage','Concealed freight damage','How should the damaged cartons be handled before stock is made available?','A pallet looks intact outside; two inner cartons are crushed when inspected.','Separate affected cartons and document the damage','Release the entire pallet and flag it later','Count the pallet as undelivered','Isolate the affected stock and follow the damage exception workflow.'],
+['lpn','Pallet identity mismatch','Which record should be resolved before posting this pallet?','Expected LPN 4821; physically scanned LPN 4281.','The mismatched pallet identification','The trailer appointment time','The pallet weight','An LPN mismatch must be investigated before the receipt is posted.'],
+['wrong-sku','Unexpected item on ASN','Which item belongs in the exception lane?','ASN lists SKU A17 and B22; shipment contains A17 and C30.','SKU C30','SKU A17','Both items as confirmed','C30 is not on the expected shipment list. Verify authorization before receiving it.'],
+['partial','Partial receipt','What quantity belongs in a partial-receipt entry?','PO for 100; 60 arrived today; the remaining 40 are scheduled tomorrow.','60 units received, 40 outstanding','100 received, zero outstanding','40 received, 60 outstanding','Post only verified arrivals; preserve the open balance.'],
+['duplicate','Already received notice','What should happen when the receiver sees a duplicate receipt warning?','The same shipment reference already has a posted receipt of 24 units.','Verify the previous receipt before posting anything','Post a second receipt then merge later','Create a new supplier reference','Duplicate posting would inflate on-hand inventory. Check the existing transaction.'],
+['unknown-po','Unrecognized purchase order','What is the correct next step for the unexpected delivery?','Carrier arrives with paperwork but the PO is missing from the approved receiving queue.','Hold for purchasing/receiving confirmation','Use a similar open PO','Assign the goods to unrestricted stock','An unrecognized order requires authorization and resolution before posting.'],
+['unit','Case-to-each conversion','How many individual units were delivered?','8 sealed cases; the item master says 12 units per case.','96 units','20 units','80 units','8 × 12 = 96. Verify the unit of measure on the order.'],
+['seal','Broken seal discrepancy','What should be recorded when the seal differs from the paperwork?','Documented seal 781; observed seal 718; site requires discrepancies be investigated.','Record the observed seal and notify the designated supervisor','Change the paperwork to match the observed seal','Accept only the seal number from the paperwork','Preserve accurate observations and follow the site exception procedure.'],
+['temperature','Temperature-controlled receipt','Which action matches the stated acceptance specification?','This shipment must arrive at 2–8°C; recorded product temperature is 11°C.','Hold for authorized quality disposition','Release as long as the cartons are dry','Average the reading with a prior shipment','11°C is outside the stated range. Quality must determine disposition.'],
+['lot','Lot capture','Which field is essential for lot-controlled receiving?','Two cases share SKU 620 but carry different lot numbers. The item is lot tracked.','Each case’s actual lot number','Only the SKU description','The dock door number only','Capture both lot identities so inventory remains traceable.'],
+['expiry','Expiry at receipt','Does this lot qualify for immediate available stock?','Customer acceptance requires at least 90 days remaining; lot has 74 days remaining.','No; hold for authorized disposition','Yes; receipt is before expiry','Yes; record the planned ship date as expiry','74 days does not satisfy the 90-day receiving requirement.'],
+['serial','Serial-controlled count','What is missing from the receipt evidence?','Three serialized devices arrived; only two unique serials were captured.','The third device’s verified unique serial','A fourth unit quantity','A new SKU for each device','Serial-controlled units need complete unique identifier capture.'],
+['mixed-pallet','Mixed-SKU pallet','How should a mixed pallet be recorded?','One pallet contains 10 cases of SKU X and 6 cases of SKU Y. There is no mixed-LPN permission.','Separate or create approved distinct records by SKU','Post all 16 cases under SKU X','Post one generic 16-case line','SKU-level identity and quantity have to be preserved.'],
+['over-receipt','Receipt tolerance','What should the receiver do with the excess?','PO is 200 units; approved tolerance is 2%; verified arrival is 207.','Escalate the over-receipt outside tolerance','Receive all 207 as within tolerance','Post 200 and hide the remaining 7','Tolerance is 4 units; the 7-unit excess is outside it.'],
+["shortage-tolerance", "Receiving overage ownership", "Which team owns the unauthorized excess stock decision?", "Receiving has verified the excess and is required to obtain a purchase-order change from Purchasing.", "Purchasing", "The outbound route planner", "The pack station", "The stated policy assigns PO changes and excess approval to Purchasing."],
+['asn-data','Advance shipment notice','What is the first useful comparison for an ASN mismatch?','ASN says 5 pallets; the carrier paperwork says 6 pallets.','Compare both references with verified physical pallet count','Assume the higher number is correct','Delete the ASN and rely on memory','Reconcile documents against verified physical freight.'],
+['unlabeled','Missing pallet label','What should happen to an unidentified pallet?','The wrap is intact but its required traceability label is missing.','Move to approved exception handling until identity is established','Generate a random LPN and mark complete','Use the adjacent pallet’s identity','Identity must be established and recorded; do not borrow identifiers.'],
+['putaway','Receiving-to-putaway transfer','Which action changes stock from receiving to storage?','Receipt posted; pallet is still physically in receiving; storage location has not been confirmed.','Confirm the approved putaway movement at its actual destination','Mark it as stored without movement','Post a second receipt in storage','A location transfer must reflect the actual confirmed movement.'],
+['crossdock','Cross-dock allocation','Where should the designated freight be staged?','A verified receipt is already allocated to cross-dock order CD-14 by the WMS.','The approved cross-dock staging area','A random reserve location','The rejected goods area','Use the assigned cross-dock flow instead of unnecessary storage.'],
+['quarantine','Quality hold','Which inventory status is appropriate?','The supplier lot has a pending quality hold and no release approval.','Restricted/quality-hold status','Available for order allocation','Shipped status','A quality hold keeps the affected stock unavailable until authorization.'],
+['dock-count','Dock tally reconciliation','What should be reconciled before closing the unloading tally?','Unload tally: 12 pallets; staging scan log: 11 unique pallets.','Locate the missing pallet scan or correct the verified tally','Close using the higher count','Add a duplicate staging scan','Reconcile physical and recorded movements rather than creating a duplicate.'],
+['overlap','Two open receipts','Which reference should receive the scanned carton?','Two POs have the same SKU; carton reference matches PO 934 specifically.','PO 934','The oldest PO regardless of reference','Both POs','Assign each verified carton to the correct authorized receipt.'],
+['weight','Weight-based acceptance','Does the verified tote meet the stated weight tolerance?','Expected 20 kg; allowed variance ±0.5 kg; measured 19.2 kg.','No; flag the 0.8 kg shortage','Yes; it is within 0.5 kg','Yes; record 20 kg','The difference is 0.8 kg, outside the stated tolerance.'],
+['sample','Required sampling','What remains before the lot can be released?','Site protocol requires a 5-case inspection; 4 cases checked, all passed.','Inspect the fifth required case','Release because the first four passed','Change the sample size to four','Complete the required sample before the release decision.'],
+['paperwork','Missing mandatory paperwork','Which step is blocked by missing shipment documentation?','Site requires an approved documents check before final receipt closure; check is incomplete.','Closing the receipt','Counting cartons in approved staging','Reporting the missing document','Closure must wait for the required documentation. Other authorized steps may continue.'],
+['returns','Returned inventory','Which workflow applies to a customer return?','A returned item has an RMA but no condition assessment.','Return inspection and disposition workflow','Ordinary new-product receipt to available stock','Outbound shipment confirmation','Returns require their own identity and condition checks before availability.'],
+['relabel','Approved relabel request','What must remain linked after an authorized replacement label?','A readable receiving record exists but its damaged physical label is being replaced.','The original verified item/lot identity','A new unrelated item record','Only the date of relabeling','Keep the verified identity and traceability link intact.'],
+['freight-claim','Freight claim evidence','Which evidence best supports a damage report?','There is a verified puncture in a carton at receipt.','Actual condition, shipment reference and approved photos/notes','Estimated damage from a different delivery','Only a generic supplier name','Record relevant observed evidence through the approved claims process.'],
+['appointment','Late arrival','What should be coordinated before unloading the late truck?','Arrival is two hours late and the original door is reassigned.','A new authorized receiving appointment/door','The original door without clearance','A blocked aisle for staging','Coordinate an available approved resource; do not improvise a receiving door.'],
+['supplier-pack','Supplier packaging difference','What is the issue with this substitution?','PO requires 24 individual retail packs; supplier sends six 4-packs with different sellable packaging.','Verify item identity and packaging authorization','Assume identical because the number of pieces is 24','Post six packs as 24 cases','Unit quantity alone does not establish packaging or item equivalence.'],
+['pallet-cap','Staging capacity','How many additional pallets fit in the specified staging zone?','Approved capacity 18 pallet positions; 14 positions occupied.','4 pallets','14 pallets','32 pallets','18 − 14 = 4 positions. Use only approved positions.'],
+['receipt-close','Open exception at closure','Can the current receipt be fully closed?','All quantities entered, but the required discrepancy approval remains pending.','Not until the mandatory exception is resolved','Yes; quantity entry alone is enough','Yes; remove the exception record','Posting and closing are separate; complete the required approval.'],
+["multiple-deliveries", "Supplier delivery split reference", "Which reference must link both delivery records?", "PO 765 is being fulfilled by two independent inbound shipments.", "Original PO 765", "Only the first carrier name", "A new unrelated PO", "Link each shipment to the original purchase order to preserve fulfillment history."],
+['priority','Receiving priority queue','Which arrival should be handled first under this queue rule?','Rule: prioritize confirmed temperature-controlled arrivals before ordinary freight. Two ordinary loads and one confirmed cold load await doors.','The confirmed cold load','The ordinary load with most cartons','Whichever driver arrived last','Follow the stated queue priority and confirm door readiness.'],
+['location-hold','Unavailable staging lane','Where should new freight go when the designated lane is reserved?','Assigned lane is temporarily closed; supervisor has provided an approved alternate lane.','The approved alternate, with WMS location update','The closed lane because the ASN says so','An unrecorded open aisle','Honor the closure and record the approved alternate location.'],
+['damage-quantity','Split disposition','How many undamaged units can enter available stock after release?','Verified arrival 48; 5 damaged isolated; quality authorizes release of all unaffected units.','43 units','48 units','5 units','48 − 5 = 43 unaffected units. Keep damaged units restricted.'],
+['receipt-time','Receiving timestamps','Which timestamp belongs in the actual-receipt field?','Appointment 08:00; unloading finished and receipt was confirmed at 08:43. Field definition: receipt confirmation time.','08:43','08:00','The next scheduled appointment','Use the defined actual event time, not a planned time.'],
+['recount','Count verification','What should happen when two independent counts disagree?','Receiver counted 38 cases; second checker counted 41; no posted receipt yet.','Perform a reconciliation count before posting','Post the average of 39.5 cases','Choose whichever number matches the PO','Resolve the actual physical count rather than averaging or guessing.'],
+['handoff','Receiving shift handoff','What information must the incoming receiver get?','An unresolved receipt has 10 held cartons and a pending purchasing decision.','Receipt reference, held quantity/location and next authorized action','Only the supplier name','A verbal instruction to release all cartons','A complete exception handoff preserves ownership and traceability.'],
+["asn-pack", "Nested handling units", "Which unit should the receiver scan for the pallet-level arrival?", "ASN links pallet P90 to 12 cartons, and the arrival workflow asks for its parent unit.", "P90", "Any one carton ID", "All 12 carton IDs as pallets", "Use the parent handling-unit identifier for the pallet arrival."],
+["carrier-copy", "Carrier acknowledgement", "What should the receiver preserve when acknowledging a delivery?", "The carrier receipt allows an exception remark and one tote is visibly broken.", "The accurate exception remark on the acknowledgement", "An unchecked clean receipt", "A substituted delivery number", "Record exceptions accurately under the site acknowledgement process."],
+["dock-to-stock", "Dock-to-stock time", "What is the elapsed time from receipt to available storage?", "Arrival 07:20; available storage confirmed 09:05.", "105 minutes", "85 minutes", "125 minutes", "One hour and 45 minutes equals 105 minutes."],
+["country-field", "Origin information", "Which value is appropriate in the origin field?", "Approved supplier documentation identifies origin as Mexico and dispatch location as Texas.", "Mexico", "Texas", "Georgia", "Origin and dispatch location are different fields."],
+["new-item", "New item master setup", "Which record must exist before first receipt posting?", "The approved PO references a new SKU that has not been created in the WMS.", "An authorized item master record with the correct SKU/UOM", "A local nickname entered as a new SKU", "An unrelated item record", "Use the approved master-data workflow before receiving a new item."],
+["blind-label", "Unreadable inbound barcode", "Which alternative identifier can be used for an approved identity check?", "The scan fails but the printed human-readable SKU and lot are intact.", "The legible identifier checked against approved records", "The label color alone", "The adjacent carton barcode", "Use a verified alternate identifier under the site procedure."],
+["appointment-ref", "Appointment reference mapping", "Which number links the inbound arrival to the dock schedule?", "PO 275, appointment A-19 and carrier shipment C-550 appear on the paperwork.", "A-19", "PO 275", "C-550", "The appointment ID is the scheduling reference."],
+["consigned", "Consigned inventory", "How should these goods be classified?", "The written agreement identifies 30 units as supplier-owned consignment stock.", "Consigned stock per the approved ownership record", "Company-owned stock immediately", "Untracked personal property", "Maintain the defined ownership classification."],
+["pallet-type", "Pallet exchange record", "What should the exchange log show?", "Driver delivers 14 exchange pallets; the approved return count is 11.", "14 received and 11 returned", "25 returned", "3 received and 14 returned", "Keep incoming and outgoing asset counts distinct."],
+["freight-classes", "Handling classification", "Which route matches the receiving instructions?", "Floor-loaded cartons require the stated manual receiving lane; palletized freight uses lane B.", "Designated manual receiving lane", "Lane B by default", "Customer pickup area", "Use the approved handling classification for this freight."],
+["receipt-cost", "Inbound handling cost", "What is the allocated handling cost per carton?", "This receipt incurs $180 of handling for 60 cartons.", "$3.00", "$0.33", "$12.00", "180 ÷ 60 = 3."],
+["duplicate-serial", "Duplicate serial entry", "What prevents the second device from posting under this serial?", "Two different devices show serial S12, which must be unique in the system.", "Hold for serial identity reconciliation", "Assign S12 to both devices", "Replace both serials with the PO", "A serialized-unit identity must remain unique."],
+["vendor-return", "Rejected supplier delivery", "What identifier should accompany an authorized supplier return?", "Purchasing supplies return authorization RA-904 for rejected freight.", "RA-904", "Any available invoice number", "An invented receipt ID", "Use the assigned return authorization to link the transaction."],
+["labor-allocation", "Receiving labor allocation", "Which eligible delivery fits the remaining shift capacity?", "Authorized capacity is 30 cartons; eligible loads are 25, 35 and 48 cartons.", "25-carton load", "35-carton load", "48-carton load", "Only 25 cartons fits the stated remaining capacity."],
+["case-condition", "Wet shipping carton", "Which observation is appropriate for the receiving record?", "Outer carton is wet; contents have not been examined.", "Wet outer carton; contents not yet evaluated", "All contents destroyed", "No damage observed", "Record verified observations rather than speculating about hidden contents."],
+["booking-date", "Receipt date versus invoice date", "Which date belongs to the actual receipt event?", "Supplier invoice says May 3; physical delivery is verified May 5.", "May 5", "May 3", "The next payment date", "Actual receipt date records physical receipt."],
+["packaging-assets", "Reusable inbound containers", "How many reusable bins remain to be returned?", "40 supplier-owned bins received; 16 authorized returns recorded.", "24 bins", "16 bins", "56 bins", "40 − 16 = 24."],
+["capture-units", "Different purchase and stocking units", "How many stocking cartons enter inventory?", "PO uses 4 master packs, each containing 6 sealed stocking cartons.", "24 cartons", "10 cartons", "4 cartons", "4 × 6 = 24 stocking cartons."],
+["carrier-metric", "Appointment punctuality", "What fraction of the received carriers arrived within their booked windows?", "12 arrivals recorded; 9 were on time.", "75%", "25%", "90%", "9 ÷ 12 = 75%."],
+["receipt-audit", "Audit trail retrieval", "Which record establishes who posted a receipt adjustment?", "The system keeps original receipt, adjustment audit entry and pallet photo.", "The authorized adjustment audit entry", "The pallet photo alone", "The delivery address", "The audit entry identifies the recorded actor and change."]
+]);
+
+const packing = make('packing', [
+['carton-fit','Carton sizing','Choose the smallest approved carton that fits the stated protected item.','Protected item needs 14 inches of internal length; cartons: 10, 18, 26 inches; other dimensions fit.','18-inch carton','10-inch carton','26-inch carton','18 inches is the smallest listed option that meets the requirement.'],
+['fragile','Fragile handling','Which packing method fits the stated fragile-item requirement?','Glassware needs approved cushioning and separated pieces.','Use fitted protection and separators','Use a larger carton without cushioning','Use only external handling labels','Protection and separation address the actual fragile-product requirement.'],
+['label-match','Label verification','Which label may be applied to this parcel?','Order ORD-5041; available labels ORD-5014, ORD-5041 and ORD-5140.','ORD-5041','ORD-5014','ORD-5140','The shipping label must match the verified order.'],
+['quantity','Pick-to-pack count','How many units should be added before completing the carton?','Pack slip requests 8; verified contents include 6.','2 units','6 units','8 additional units','8 − 6 = 2 units remaining; verify the added items.'],
+['wrong-item','Wrong picked SKU','What is the appropriate resolution of this item mismatch?','Order requests blue SKU B11; picked item is red SKU R11.','Separate the incorrect item and obtain the requested SKU','Ship red because the size matches','Relabel red as blue','Match the SKU and resolve exceptions before completing the order.'],
+['weight-limit','Carrier weight limit','Which shipment decision matches the stated limit?','Carrier package limit 20 kg; packed parcel weighs 23 kg.','Use an approved split/repack or appropriate service','Print the label with 20 kg as weight','Send it unchanged on the selected service','The parcel exceeds this stipulated service limit.'],
+['void-fill','Internal movement','Why must the packer correct this carton before sealing?','Non-fragile parts have substantial free movement; procedure requires immobilization.','Add approved void fill or use a better-fitting carton','Add a second label','Increase declared quantity','The protective pack must prevent excessive internal movement.'],
+['carton-condition','Damaged carton','Which carton is appropriate for a new shipment?','One carton has a torn corner; an identical undamaged approved carton is available.','The undamaged carton','The torn carton with no repair approval','Use either without checking','Select structurally suitable approved packaging.'],
+['barcode','Unreadable product barcode','What must be resolved before order verification?','The required item barcode is unreadable; no authorized manual exception yet.','Use the approved identification exception process','Scan a neighboring item','Mark the scan as successful manually','Do not substitute another item’s identity. Verify with an approved method.'],
+['multi-box','Multi-carton order','Which identification must each carton carry under the stated rule?','A three-box order requires individual package labels linked to the same order.','Its own approved package identifier and order link','One duplicated tracking label for all three','Only the SKU of the first item','Package-level labels preserve tracking for every carton.'],
+['split-count','Split packing','What should be packed in carton 2?','Order of 18 units; carton 1 contains 11 verified units.','7 units','11 units','18 units','18 − 11 = 7. Reconcile the total before closing.'],
+['insert','Required document insert','What should be included before the carton is closed?','Customer instructions explicitly require a packing slip inside the parcel.','The correct order packing slip','A slip from any order','No slip since a label is present','Follow the order-specific document requirement.'],
+['address','Changed shipping address','Which label should be used after the authorized address update?','Old label was printed before an approved WMS address change.','Void the old label and use the approved updated label','Use the old label and inform the carrier later','Put both destination labels on the parcel','Use the current authorized shipping label; avoid conflicting destinations.'],
+['reusable','Reusable container return','What extra requirement applies to this reusable tote?','Customer has a returnable-tote agreement and needs the tote ID linked to the shipment.','Record the tote ID and linked shipment','Treat it as an untracked disposable carton','Use a different tote ID for convenience','Returnable assets require their own traceable identity.'],
+['seal','Tamper-evident seal','Which condition satisfies the provided seal requirement?','Procedure requires intact approved tamper-evident closure before shipping. The applied seal is torn.','Replace the torn seal using the approved process','Accept the torn seal if the parcel weighs correctly','Cover the seal with an unrelated sticker','The stated closure requirement has not been met.'],
+['gift','Order-specific customization','Which insert belongs with this selected order?','Order instruction specifies a gift message; another order has a promotional card.','The gift message assigned to this order','The promotion from the adjacent order','Both inserts from both orders','Use assigned order instructions to prevent mispacking.'],
+['batch-separation','Batch packing separation','How should the pack station handle two simultaneous orders?','Both orders contain similar products; each has a dedicated marked bin.','Maintain separate bins and verify each order before sealing','Pool products and identify parcels after printing labels','Use one box and divide later without tracking','Keep order identity and product allocation intact.'],
+['hazmat-flag','Restricted material flag','What should happen to this flagged parcel?','Item master flags restricted transport handling; the standard workflow has no approved instruction for it.','Hold and contact the designated trained shipping specialist','Remove the flag and use standard packaging','Use any available carrier service','Restricted shipments require an approved, applicable procedure.'],
+['kit','Kit component completeness','What is missing from the kit?','Kit requires stand, cable and adapter; verified contents: stand and cable.','The adapter','A second stand','A second cable','All listed components must be present.'],
+['serial','Serial-linked pack','How should the packer resolve this serialized item?','Order assignment: serial 9082; scanned device: serial 9083.','Hold and verify the serial assignment','Ship either serial because SKU is the same','Copy serial 9082 onto the other device','Serial assignment preserves individual-unit traceability.'],
+['date','Date-coded order','Which lot satisfies the stated customer requirement?','Shipment must use at least 60 days shelf life; lots have 45, 65 and 35 days.','The 65-day lot','The 45-day lot','The 35-day lot','Only 65 days meets the stated minimum.'],
+['temperature','Insulated pack requirement','What should be selected for this order?','Order requires an approved insulated packaging configuration. Standard carton is not approved.','Use the approved insulated configuration','Use the standard carton with a warning sticker','Use a generic carton without approval','Packaging must meet the order-specific handling configuration.'],
+['label-count','Extra printed labels','What should happen to an unused duplicate label?','Two copies were printed for one parcel; one correct label has already been applied.','Void or securely dispose of the extra per procedure','Apply the spare to the next parcel','Leave unused label mixed with active orders','Avoid another parcel receiving the same tracking identity.'],
+['dim-weight','Dimensional weight exercise','What billable weight does this simulated carrier rule produce?','Actual weight 5 kg; dimensional weight 8 kg; use the larger value.','8 kg','5 kg','13 kg','The stated rule bills the greater of actual and dimensional weight.'],
+['materials','Packaging replenishment','How many cartons need replenishing to meet the stated station target?','Target inventory 60 cartons; 23 are available.','37 cartons','23 cartons','83 cartons','60 − 23 = 37 cartons.'],
+["two-fit", "Packing sequence for a multilayer order", "Which item should go in the designated bottom layer?", "Approved layer diagram assigns item B to the bottom, with dividers and item A above.", "Item B", "Item A", "Either item without checking the diagram", "Follow the approved layer layout."],
+['customer-rule','No branded packaging','Which package matches the customer’s instruction?','Order explicitly requires an unbranded outer carton; approved plain and branded cartons are available.','The approved plain carton','The branded carton','Either because the inner item is unchanged','Follow the customer’s specified external packaging requirement.'],
+['po-reference','Packing-slip reference','Which field is needed on the slip for this business order?','Customer requires their PO reference 5517 to appear on the shipment packing slip.','PO 5517','The packer station number instead','A different open PO','The customer’s required reference must be accurate.'],
+['overpacked','Overpacked order','What should be removed before completion?','Order requires 12 units; physical verification finds 13.','One excess unit through the approved return process','Two units','Nothing; extra is harmless','Remove the single excess unit and reconcile stock.'],
+['under-pack','Shortage at station','What should happen if remaining quantity cannot be located?','Order is one unit short; packer has confirmed no approved replacement is available.','Report the shortage and follow order exception workflow','Close as complete','Substitute a similar item without authorization','Do not claim the full order is packed when shortage remains.'],
+['clearance','Pack station clearance','What should occur before beginning the next order?','Previous order is closed; its unused item and label remain at the station.','Clear and reconcile previous-order items and labels','Start next order while both sets are mixed','Place both items in the next carton','Station clearance prevents cross-order contamination.'],
+['oversize','Oversize routing','Which route fits this special item?','Item exceeds the approved station dimensions and a dedicated oversize station exists.','Route to the approved oversize station','Force it into a standard carton','Remove dimensions from the record','Use the appropriate approved capability for the item.'],
+['count-bundles','Bundle count','What is the correct number of bundles for the order?','Order contains 36 individual units; each approved bundle has 6 units.','6 bundles','30 bundles','216 bundles','36 ÷ 6 = 6 bundles.'],
+['damaged-inner','Inner packaging defect','How should a product with damaged retail packaging be handled?','Outer shipping carton is new, but the sealed retail carton has a visible tear; customer requires intact retail packaging.','Hold the affected item for authorized disposition','Hide the tear inside outer packaging','Ship and mark retail package intact','A new outer carton does not resolve the retail packaging defect.'],
+['order-hold','Cancellation after picking','What should be done with picked goods for this order?','WMS marks order cancelled before pack completion; goods remain in the assigned bin.','Stop packing and follow the approved cancellation returns process','Ship anyway because picking is complete','Assign goods to a random open order','Do not continue a cancelled shipment. Reconcile the goods.'],
+['station-metric','Packing defect rate','What is the defect rate for this exercise?','200 parcels packed; 4 had confirmed packing defects.','2%','4%','8%','4 ÷ 200 × 100 = 2%.'],
+['tape','Closure method','Which closure should be applied under this carton specification?','Approved method requires specified tape closure; carton has a loose flap.','Apply the approved closure and recheck','Leave flap loose because a label holds it','Use a random substitute without approval','Follow the approved closure method and verify it.'],
+['photo-evidence','Packaging evidence','What should the pack record capture when the customer requires condition evidence?','A special order requires approved photos before sealing.','Verified contents and condition for that order, before closure','An unrelated product photo','A generic sealed-carton photo only','Capture the specified evidence tied to the actual order.'],
+['order-label','Package handoff','What must be reconciled when moving parcels to dispatch?','Five packages prepared: four package IDs appear in the station handoff log.','Find or verify the missing fifth handoff record','Create a duplicate of any existing ID','Send all five as undocumented stock','The handoff should account for each actual package identity.'],
+['rework','Approved rework verification','What is the final step after fixing an incorrect label?','Wrong label removed; new approved label printed but not yet verified.','Verify the new label against the order before release','Release based only on removing the old label','Keep the old tracking record active on both packages','Recheck the repaired condition before marking the order complete.'],
+["gift-wrap", "Gift wrap eligibility", "Which order needs the special packaging?", "Only order 733 has the approved gift-wrap option.", "Order 733", "All three orders", "The largest order regardless of option", "Apply the order-specific option."],
+["multi-uom", "Retail pack conversion", "How many retail packs should be included?", "Customer ordered 18 individual items; each sealed retail pack contains 3.", "6 packs", "18 packs", "9 packs", "18 ÷ 3 = 6."],
+["fragile-orientation", "Directional marking", "Which carton marking matches the supplied handling instruction?", "The approved specification requires upright orientation markings on two sides.", "Upright orientation markings as specified", "A generic SKU on both sides only", "Cover the markings with tape", "Follow the stated packaging and marking spec."],
+["qr-order", "Order tracking code", "What should the test scan resolve to?", "The order-specific customer tracking code belongs to order 470.", "Order 470", "The pack station device ID", "An unrelated completed order", "Check that the tracking code links to the intended order."],
+["pack-time", "Packing time study", "How long did the three-carton order take?", "Packing started 10:15 and ended 10:27.", "12 minutes", "15 minutes", "27 minutes", "27 − 15 = 12 minutes."],
+["pallet-pack", "Cartons per pallet layer", "How many cartons fit on the approved layer layout?", "Approved layout uses 4 rows of 5 cartons.", "20 cartons", "9 cartons", "25 cartons", "4 × 5 = 20."],
+["protective-film", "Surface protection", "Which action satisfies the product spec?", "A scratch-sensitive panel requires an approved protective film before wrapping.", "Apply the specified protective film", "Remove existing protection and ship bare", "Use the shipping label as film", "Apply the specified protection before packaging."],
+["kit-docs", "Instruction version", "Which manual must be included?", "Order specifies current approved instruction revision 4; revisions 2 and 3 are also stocked.", "Revision 4", "Revision 2", "Revision 3", "Use the specified current revision."],
+["station-audit", "Scale verification log", "Which evidence is required before weighing production cartons?", "Station rule requires a passing daily scale verification record.", "Today's passing verification log", "Yesterday's carton count", "The carrier schedule alone", "Use the required station verification evidence."],
+["pack-material", "Packaging material selection", "Which configuration matches the customer’s sustainability requirement?", "Order specifies an approved recyclable paper insert; both foam and paper are available.", "Approved paper insert", "Unapproved foam insert", "No insert", "Select the approved option that meets the order requirement."],
+["pack-bill", "Carrier packaging surcharge", "Which packaging choice avoids the surcharge under the stated rule?", "Carrier adds a surcharge for non-standard shape. The item fits the approved standard rectangular carton.", "Approved standard rectangular carton", "Unapproved irregular wrapping", "A non-standard cylindrical container", "Choose the approved standard carton that meets the product requirements."],
+["packing-labor", "Packing labor estimate", "How long will the eligible batch take at the stated rate?", "45 orders; demonstrated rate 15 orders per hour.", "3 hours", "45 hours", "0.33 hours", "45 ÷ 15 = 3."],
+["document-pouch", "Document pouch placement", "Which package gets the designated external pouch?", "The approved shipping instruction assigns the pouch to carton 1 of 3.", "Carton 1", "Every carton", "Carton 3", "Use the designated carton reference."],
+["hazard-label", "Special handling label request", "What should happen before an unfamiliar regulated label is printed?", "A restricted-material flag requires review by the authorized specialist.", "Route the request for specialist verification", "Guess the label from a similar product", "Print any generic label", "Regulated labeling requires authorized review."],
+["pack-workflow", "Pack verification sequence", "Which recorded step follows the stated contents check?", "Local exercise workflow: contents check → weight record → approved closure.", "Weight record", "Dispatch departure", "Reopen a completed receipt", "The given sequence calls for weight capture next."],
+["returns-insert", "Return instructions", "Which insert fits this B2C order?", "Customer order requires approved return instructions for region US.", "US return instruction insert", "Warehouse pick ticket", "A different region’s return instructions", "Use the order-specific return instructions."],
+["pack-cost", "Material cost total", "What is the packing-material cost of the order?", "Carton $1.40, paper $0.35, tape allocation $0.15.", "$1.90", "$1.75", "$2.90", "1.40 + 0.35 + 0.15 = 1.90."],
+["reused-box", "Previous shipping marks", "What should the approved reusable carton show when ready for this order?", "The verified carton carries an obsolete tracking label.", "Only the current approved shipping marks after authorized removal of obsolete marks", "Both old and new tracking labels", "Only the old tracking label", "Avoid conflicting shipping identifiers."],
+["carton-quantity", "Case fill calculation", "How many more cartons are needed for the remainder?", "8 approved cartons hold 6 units each; total 60 units to pack.", "2 cartons", "12 cartons", "10 more cartons", "60 − 48 = 12; 12 ÷ 6 = 2."],
+["station-output", "Station completion metric", "What percent of this station’s assigned orders are complete?", "Station has finished 21 of 28 eligible orders.", "75%", "25%", "70%", "21 ÷ 28 = 75%."]
+]);
+
+const inventory = make('inventory', [
+['variance','Cycle count variance','Calculate physical quantity minus the system quantity.','System 86; verified physical count 79.','−7 units','+7 units','−5 units','79 − 86 = −7.'],
+['open-tx','Open transaction review','What should be checked before authorizing an adjustment?','Count differs from the system; a movement transaction is still open.','Review the open movement and recount','Post an immediate deletion','Close the movement without checking','Resolve timing and movement evidence before adjusting stock.'],
+['location','Unexpected SKU in bin','Which stock identity requires investigation?','Bin assignment SKU 1040; observed SKU 1041.','SKU 1041 at the unexpected location','SKU 1040 as fully confirmed','Both SKUs under one identity','Investigate an unexpected SKU instead of overwriting its identifier.'],
+['blind-count','Blind count protocol','Which input belongs in a blind physical count?','The count task deliberately hides expected system quantity.','The independently observed quantity','An estimate copied from a previous report','The quantity from the adjacent location','A blind count uses actual observation without anchoring to an expected count.'],
+['uom','Inventory unit conversion','How many individual pieces are on hand?','11 unopened cases; each case contains 24 pieces.','264 pieces','35 pieces','240 pieces','11 × 24 = 264.'],
+['mixed','Mixed inventory location','What should the location audit record?','Bin has 14 units of red SKU and 9 units of blue SKU; both permitted.','Two SKU-specific quantities: 14 and 9','23 units under red SKU','One combined unidentified count','Preserve quantity by distinct SKU.'],
+['serial','Serialized inventory','What discrepancy needs resolution?','Four serialized devices physically present, but two share the same serial in the system record.','Resolve the duplicate serial record/identity','Increase the count to five','Use only device descriptions','Unique device identification is required for serialized stock.'],
+['lot','Lot-level count','How should the counted quantity be recorded?','SKU 600: lot A has 12; lot B has 18; SKU is lot-controlled.','Lot A 12 and lot B 18','30 under lot A','30 with no lot detail','Count and preserve each traceable lot.'],
+['expiry','Available versus expired','How should the expired lot be treated?','Procedure restricts expired inventory; lot date is past and the status is available.','Flag and restrict the affected lot for disposition','Keep it available because it is physically present','Change its expiration date','Physical presence does not override eligibility restrictions.'],
+['fefo','Expiry sequence','Which eligible lot should be allocated under first-expired-first-out?','Eligible lots expire in 18, 45 and 30 days.','18-day lot','45-day lot','30-day lot','Under the stated FEFO rule, use the earliest eligible expiry.'],
+['fifo','Receipt-date sequence','Which eligible lot is first under first-in-first-out?','Identical eligible stock received Dec 1, Dec 4 and Dec 9.','Dec 1 receipt','Dec 9 receipt','Dec 4 receipt','FIFO uses the earliest receipt among eligible stock.'],
+['reserved','Free available stock','How many units are unreserved after the allocation?','On hand 180; 65 reserved; no other restrictions.','115 units','65 units','245 units','180 − 65 = 115 unreserved units.'],
+['quarantine','Restricted status reconciliation','Which inventory must not enter the available count?','52 available units and 8 units in quality hold.','8 held units','52 available units','All 60 units','Restricted stock is separate from available stock.'],
+['negative','Negative inventory alert','What should be investigated first?','System balance −4; physical bin has 9 units.','Review transactions and inventory identity before adjustment','Add 13 without authorization immediately','Set physical count to zero','A negative system balance requires reconciliation and approved correction.'],
+['recount','Threshold-triggered recount','Does the count trigger a required recount?','Site threshold: absolute variance greater than 5 units; verified variance −7.','Yes','No, because it is negative','No, only overages count','The absolute magnitude is 7, greater than 5.'],
+['accuracy','Location accuracy','What percentage of audited locations matched?','100 locations audited; 95 matched expected SKU and count.','95%','5%','100%','95 ÷ 100 × 100 = 95%.'],
+['count-rate','Cycle count rate','What is the average count rate?','36 locations completed over 3 hours.','12 per hour','108 per hour','33 per hour','36 ÷ 3 = 12 locations/hour.'],
+['transfer','In-transit location','Where should a moved but not yet received replenishment be represented?','Authorized transfer is dispatched; destination scan not posted. System has an in-transit status.','In transit until destination confirms','At destination immediately','Simultaneously available in source and destination','Track the actual movement state without double counting.'],
+['empty-bin','Bin expected empty','What should be done when an expected-empty bin has stock?','WMS says empty; unlabeled product sits in the bin.','Investigate and identify the product through an exception','Set count to zero despite observation','Assign it the previous bin SKU','Unexpected physical stock requires verified identity.'],
+['damaged','Damage during counting','What should be recorded for the damaged quantity?','Count finds 19 usable units and 2 visibly damaged units.','Separate recorded condition and quantities using approved procedure','Record 21 available units','Discard two and leave no record','Preserve both quantity and condition for disposition.'],
+['duplicate-lpn','Duplicate pallet ID','Which record needs correction before moves continue?','Two physical pallets carry the same LPN, which site policy requires unique.','The duplicate LPN exception','The total physical cases only','The nearest dock door assignment','Resolve the duplicate identity to preserve traceability.'],
+['replenishment','Replenishment shortage','How many units are needed to restore the pick face to target?','Pick face target 45; 12 remain; no open replenishment.','33 units','12 units','57 units','45 − 12 = 33 units to reach target.'],
+['safety-stock','Reorder trigger','Should a replenishment alert fire under this rule?','Trigger below 25 available units; available is 21.','Yes','No, until zero stock','No, because 21 is above 25','21 is below the specified threshold.'],
+['aging','Aged stock alert','Which inventory meets the aging-review criterion?','Review stock older than 180 days; lots aged 145, 208 and 179 days.','208-day lot','145-day lot','179-day lot','208 exceeds the stated review threshold.'],
+['adjustment','Approval threshold','Who must approve the count adjustment under the stated policy?','Adjustment value is $620; policy requires manager approval above $500.','Authorized manager','Any counter without review','Carrier dispatcher','The adjustment exceeds the specified approval limit.'],
+['lot-move','Lot-specific movement','Which record must accompany a transfer of a lot-controlled item?','1 case of lot B moved; same SKU also has lot A.','Lot B and its source/destination movements','Lot A, because it is older','SKU only, no lot identity','Retain the actual lot identity in the movement.'],
+['unit-master','Unit-of-measure change','What must be verified before comparing quantities?','System lists 7 cases; physical count reports 84 each; conversion is 12 each/case.','Normalize to the same unit of measure','Compare 7 directly to 84','Create an unsupported 77-unit adjustment','7 × 12 = 84; these represent the same quantity.'],
+['location-cap','Reserve capacity','How many available pallet positions remain?','Approved capacity 30; 22 positions occupied, 3 reserved for inbound.','5 unreserved positions','8 unreserved positions','11 unreserved positions','30 − 22 − 3 = 5 unreserved positions.'],
+['return-disposition','Return status','What status should the returned unit have until inspection?','A return is received; condition and resale eligibility not confirmed.','Pending inspection/hold','Available for sale','Disposed without record','Returned stock needs authorized condition disposition.'],
+['shrink','Inventory loss incident','What is the first defensible record for suspected loss?','Verified recount finds 4 units absent; no transaction explains the difference.','Document the discrepancy and escalate via approved process','Assign blame to a specific worker without evidence','Increase physical count to match system','Record evidence and investigate without inventing blame or quantities.'],
+['pick-face','Allocation conflict','What should be reviewed when allocation exceeds availability?','Demand is 75 units; eligible unreserved availability is 61.','The 14-unit shortage and approved fulfillment plan','Promise all 75 as immediately available','Delete 14 units from demand','75 − 61 = 14, requiring an authorized resolution.'],
+['transfer-close','Transfer completion','How many units still lack destination confirmation?','Transfer sent 50; destination verified 47.','3 units','47 units','50 units','50 − 47 = 3 units outstanding.'],
+['a-b-c','Count-priority classes','Which SKU gets priority under the stated count rule?','Class A counted weekly, B monthly, C quarterly; all are due. For this shift, the written policy prioritizes the shortest count interval.','Class A under the weekly-first rule','Class C because least often counted','Class B regardless of deadline','Use the given prioritization rule.'],
+['quality-release','Released quantity','How many units may become available under this quality decision?','20 held units; authorized quality release covers 15; 5 remain held.','15 units','20 units','5 units','Release only the explicitly authorized quantity.'],
+['barcode-location','Location label error','Which identifier must be corrected through the approved label process?','Physical bay B-04 bears B-40 label; location master and map confirm B-04.','The incorrect B-40 physical label','All SKU labels in B-04','The item unit of measure','Correct the location label while preserving verified inventory identity.'],
+['stocktake-freeze','Movement freeze exception','What is required for an urgent move during a defined count freeze?','Count freeze prohibits routine movement; urgent order request needs exception approval.','Obtain authorized exception and record the movement','Move stock without recording it','Mark the count complete without checking','Follow the controlled exception process to maintain count integrity.'],
+['overage','Unexpected overage','How many extra units were found and need reconciliation?','System 115; verified physical quantity 122.','7 extra units','7 missing units','237 extra units','122 − 115 = +7. Investigate before adjustment.'],
+['count-schedule','Count schedule capacity','How many shift days are needed for the specified locations?','120 locations due; team capacity 40 per shift day.','3 shift days','4 shift days','2 shift days','120 ÷ 40 = 3.'],
+['reconciliation','Reconciliation after correction','What indicates the count exception is ready for closure?','Authorized correction posted; second verification still pending per procedure.','Complete the second verification and confirm reconciliation','Close immediately on posting alone','Delete all count history','Meet the stated verification and documentation requirements.'],
+['handover','Inventory handoff','What must the next shift know about an open count case?','Location C-02 is restricted pending recount; case ID INV-38 assigned.','Location, case ID, restricted status and pending action','Only total daily count','A direction to release without confirmation','Share the unresolved case and its next authorized action.'],
+["storage-zone", "Storage zone eligibility", "Which location fits the item’s approved zone?", "Item is assigned to locked reserve zone R; open pick faces belong to zone P.", "Authorized reserve location R", "Any open pick face P", "An outbound trailer", "Use the item’s approved storage-zone classification."],
+["count-timestamp", "As-of count snapshot", "Which movements must be reconciled to compare the same inventory point in time?", "Count at 09:00; system snapshot at 10:00 includes later transactions.", "Verified movements from 09:00 to 10:00", "Yesterday’s unrelated dispatch records", "Only the scheduled count date", "Reconcile transactions between count and snapshot."],
+["allocation-rate", "Inventory allocation rate", "What portion of available quantity is allocated?", "120 available units; 30 reserved for eligible orders.", "25%", "30%", "75%", "30 ÷ 120 = 25%."],
+["min-max", "Replenishment to maximum", "How many units replenish the pick face to its defined maximum?", "Pick face has 18; approved max is 75.", "57 units", "75 units", "93 units", "75 − 18 = 57."],
+["velocity", "Stock movement velocity", "Which SKU has the highest observed movement?", "SKU A 80 picks/week, B 120 picks/week, C 40 picks/week.", "SKU B", "SKU A", "SKU C", "120 picks is highest."],
+["location-audit", "Physical location structure", "Which part identifies the bay in this stated format?", "Location A-07-02 means aisle-bay-level.", "07", "A", "02", "The middle field is bay."],
+["status-total", "Inventory status totals", "What is total physically present stock across these statuses?", "80 available, 10 held, 5 damaged separately recorded.", "95 units", "80 units", "90 units", "80 + 10 + 5 = 95."],
+["asset-register", "Equipment asset register", "Which record should hold a warehouse-owned scanner’s asset identifier?", "Scanner RF-19 is operational equipment, not merchandise.", "Equipment asset register", "Customer sale inventory", "Outbound shipment manifest", "Operational fixed assets belong in the designated asset system."],
+["days-supply", "Days of supply", "How many days will current stock last at the stated average demand?", "Available 240 units; average demand 30 units/day.", "8 days", "30 days", "12 days", "240 ÷ 30 = 8."],
+["abc-share", "Inventory value concentration", "What percentage of total value belongs to class A?", "Class A value $12,000; total inventory value $20,000.", "60%", "40%", "12%", "12,000 ÷ 20,000 = 60%."],
+["inventory-value", "Extended stock value", "What is the stated inventory value?", "44 units with recorded unit cost $5.25.", "$231", "$49.25", "$8.38", "44 × 5.25 = 231."],
+["turns", "Inventory turnover exercise", "What is the simplified turnover ratio?", "Annual cost of goods $90,000; average inventory value $30,000.", "3 turns", "0.33 turns", "30 turns", "90,000 ÷ 30,000 = 3."],
+["master-location", "Location master creation", "What should happen before using a newly installed rack location in the WMS?", "Physical rack is approved; its location record has not been created.", "Have the authorized location master configured and verified", "Use a neighboring location code", "Store stock without a record", "Use the correct authorized location master."],
+["count-coverage", "Cycle count coverage", "How much of the assigned location list has been counted?", "150 of 200 locations verified.", "75%", "50%", "80%", "150 ÷ 200 = 75%."],
+["variance-value", "Shortage value estimate", "What is the recorded cost of a verified 6-unit shortage?", "Unit cost $9.50.", "$57", "$15.50", "$63", "6 × 9.50 = 57."],
+["quarantine-cap", "Hold area capacity", "Which approved transfer fits the hold-area space?", "Remaining authorized capacity is 4 pallets; transfers available are 3, 5 and 6.", "3 pallets", "5 pallets", "6 pallets", "Only 3 fits available capacity."],
+["units-per-bin", "Pick-face distribution", "How many units go into each bin in this equal split?", "120 identical units allocated to 6 approved empty bins equally.", "20 units", "6 units", "24 units", "120 ÷ 6 = 20."],
+["reconcile-serial", "Serial availability", "Which serial is eligible for an approved pick?", "Serial A reserved, B available, C under quality hold.", "Serial B", "Serial A", "Serial C", "Only B is available under the stated statuses."],
+["cross-site", "Cross-site transfer", "Which facility should acknowledge the destination receipt?", "Authorized transfer leaves site ATL-1 for site ATL-2.", "ATL-2", "ATL-1 as destination", "An unrelated site", "The receiving facility is the designated destination."],
+["consumption", "Supply consumption", "How many consumable label rolls were used?", "Opening 28, received 12 more, closing 17.", "23 rolls", "11 rolls", "40 rolls", "28 + 12 − 17 = 23."]
+]);
+
+const outbound = make('outbound', [
+['deadline','Eligible dispatch priority','Which ready shipment should leave first under earliest-cutoff rule?','A cutoff 15:00; B 13:00; C 14:00; all eligible.','Shipment B','Shipment A','Shipment C','B has the earliest eligible cutoff.'],
+['destination','Pallet destination mismatch','Which shipment action preserves the correct destination?','Shipment for Atlanta; scanned pallet is labeled Dallas.','Hold the mismatched pallet for reconciliation','Load it under Atlanta','Remove the destination label and proceed','Resolve destination identity before loading.'],
+['readiness','Trailer readiness clearance','What must occur before any loading?','Required restraint check is unconfirmed; loading authorization pending.','Wait for required clearance','Load lightweight freight first','Load only the first pallet','No loading until applicable checks and authorization are complete.'],
+['order-count','Dispatch count','How many cartons remain to be accounted for?','Manifest 38 cartons; 35 unique cartons staged and verified.','3 cartons','35 cartons','38 additional cartons','38 − 35 = 3 cartons.'],
+['hold','Order hold at loading','Can this shipment be loaded as planned?','One allocated pallet is under a customer hold with no release.','No; separate or hold under authorized exception procedure','Yes; customer hold is irrelevant to loading','Yes; remove the hold from the WMS','Do not override an active hold without authorization.'],
+['trailer-id','Assigned trailer identity','Which trailer should receive this authorized load?','Assignment T-408; at door T-480; T-408 is at another approved door.','Only the confirmed assigned trailer after coordination','T-480 because it is already at the door','Either carrier trailer','Verify trailer assignment and coordinate before loading.'],
+['tracking','Missing tracking reference','What is required before this parcel can be manifested?','Carrier parcel workflow requires a valid tracking reference; label failed to generate.','Obtain a valid approved tracking label','Use the previous parcel’s tracking number','Manifest without the required reference','Every parcel needs its own valid tracking identity under this rule.'],
+['route','Route-specific staging','Where does the pallet belong under the WMS route assignment?','Pallet assigned route East-02; open lanes East-02, West-05 and Returns.','East-02','West-05','Returns','Use the assigned route staging lane.'],
+['cutoff','Missed carrier cutoff','What should be updated after missing the planned pickup?','Carrier cutoff passed; parcel not collected; next dispatch needs coordination.','Notify planning and update the confirmed ship schedule','Mark it shipped at cutoff','Delete the parcel record','Record actual movement and coordinate the next eligible dispatch.'],
+['load-balance','Load plan exception','What should loading staff do when the approved load plan is not possible?','A planned position is unavailable; supervisor has not approved a revised plan.','Stop the affected loading step and request approved revision','Place freight wherever there is space','Mark the original position loaded','Adhere to the approved loading plan and obtain authorized changes.'],
+['carrier-match','Carrier service selection','Which carrier label can be used?','Order assigned approved expedited service; available label is economy service.','Obtain the assigned or authorized replacement service label','Use economy and mark expedited','Use any label with the correct city','Service assignment must match the approved shipment plan.'],
+['seal-number','Outbound seal verification','Which seal value should the shipping record contain?','Actual authorized seal 6108; planned placeholder in paperwork 6100.','Verified actual seal 6108','Placeholder 6100','An arbitrary new number','Record the actual verified seal and required reconciliation.'],
+['document','Manifest version','Which manifest is valid after an approved revision?','Revision 2 released; printed revision 1 lists a removed order.','Approved revision 2','Revision 1 because printed first','Both revisions as simultaneously active','Use the current approved manifest.'],
+['multi-stop','Multi-stop load identity','Which reference distinguishes these pallets?','Two stops in one route share a carrier; each pallet has a specific stop assignment.','The assigned stop identifier','Carrier name only','The pallet color alone','Stop-specific identity supports accurate multi-stop delivery.'],
+['recount','Manifest discrepancy','What should happen before closing a trailer?','Manifest shows 18 pallets; physical loading confirmation shows 17.','Reconcile the missing pallet before closure','Close as 18 because the manifest says so','Record 18 and investigate next week','Confirm actual loaded inventory before closure.'],
+['delivery-window','Delivery time constraint','Which shipment is eligible for the stated time window?','Customer receiving 09:00–12:00; options ETA 08:00, 10:30 and 14:00.','10:30 ETA','08:00 ETA','14:00 ETA','10:30 falls inside the stated window.'],
+['dispatch-complete','Actual dispatch time','Which timestamp belongs in the actual departure field?','Scheduled 16:00; authorized actual departure 16:24; field is actual time.','16:24','16:00','The next arrival ETA','Record the actual defined event.'],
+['special-inst','Customer delivery instruction','Which document should retain the verified special instruction?','Customer requires appointment reference DL-72 on delivery paperwork.','Current shipment paperwork with DL-72','A different customer’s reference','Omit it because the carrier has an address','Preserve the required customer-specific reference.'],
+['package-damage','Damage before departure','What should happen to the visibly damaged shipment carton?','Carton was dropped during staging; condition check now required by procedure.','Hold affected carton for inspection and exception handling','Load without inspection because manifest is complete','Replace its label and ignore damage','Resolve damage before releasing the item for transport.'],
+['unit-conversion','Dispatch units','How many individual units are in the verified shipment?','15 cases, 8 units in each.','120 units','23 units','105 units','15 × 8 = 120.'],
+['weight-total','Shipment weight calculation','What is the total declared measured weight in this exercise?','Three package weights: 18, 24 and 11 kg.','53 kg','42 kg','35 kg','18 + 24 + 11 = 53 kg.'],
+['clear-lane','Staging space','How many additional positions fit in the approved lane?','12 positions allowed; 9 occupied.','3 positions','9 positions','21 positions','12 − 9 = 3.'],
+['consolidation','Order consolidation','What must match before orders may be consolidated?','Two orders share destination; only one is authorized for consolidation by the WMS.','Obtain authorization for both orders and verify requirements','Consolidate solely based on city','Consolidate without preserving order identities','Consolidation requires approved grouping and traceability.'],
+['pick-short','Short shipment','How should a confirmed short shipment be handled?','One line remains unfilled and policy requires customer/planning approval for partial shipments.','Request approved partial-shipment disposition','Ship short while indicating full quantity','Cancel all lines automatically','Record the shortage and follow the authorized partial process.'],
+['restricted','Restricted transport flag','What should happen before the flagged item is loaded?','The item has a restricted transport flag; standard trailer assignment lacks approval for it.','Hold for trained specialist and approved shipment decision','Remove the restriction label','Load it with general freight because space exists','Applicable restrictions require an authorized procedure.'],
+['cold-chain','Temperature shipment eligibility','Which trailer reading meets this exercise specification?','Approved product range 2–8°C; readings 1°C, 5°C and 10°C.','5°C','1°C','10°C','5°C is inside the stated range.'],
+['carrier-delay','Delayed driver update','What status is accurate while the driver is delayed?','Carrier confirms delay; freight remains in dispatch staging.','Staged / carrier delayed','Delivered','Departed','Status must reflect actual shipment state.'],
+['handoff','Loading handoff ownership','What should the next shift receive?','Load plan is 70% complete with two documented exceptions outstanding.','Load reference, confirmed status, exceptions and next steps','Only the trailer number','A claim that loading is complete','The handoff must identify remaining work and exceptions.'],
+['oversize','Special equipment routing','Which option fits the stated oversize exception rule?','Pallet exceeds normal service dimensions; specialty service requires authorized planning.','Request an authorized specialty shipment plan','Declare it as standard size','Split identifiers without authorization','The service and declared dimensions must be accurate.'],
+['order-change','Order amended before loading','What should happen to superseded staged freight?','Authorized revision removes one line before loading.','Remove and reconcile that line against the revised plan','Load old and new plans together','Ignore revision because freight is staged','Apply the approved current order revision before release.'],
+['performance','On-time dispatch rate','What proportion of shipments met the cutoff?','50 scheduled shipments; 45 met their confirmed dispatch cutoff.','90%','45%','95%','45 ÷ 50 × 100 = 90%.'],
+['load-progress','Load progress','What percentage of planned pallets has been verified loaded?','24 of 30 planned pallets are confirmed.','80%','24%','125%','24 ÷ 30 × 100 = 80%.'],
+['reverse','Return-to-stock after cancellation','Which inventory action is required when shipment cancellation is approved?','Staged cartons are no longer assigned to the cancelled shipment.','Reconcile through approved return-to-stock movement','Leave in shipped status','Transfer to unrelated shipment without record','Cancel allocation and record the actual authorized movement.'],
+['photo','Required departure evidence','Which evidence is required when stated by the load procedure?','Procedure asks for verified load record and approved final condition evidence before departure.','Capture the specified evidence for this actual load','Reuse yesterday’s load photo','Document unrelated trailer only','Tie required evidence to the specific authorized load.'],
+['missing-scan','Failed pallet verification scan','What should happen if load scan does not identify the pallet?','Scanner flags unknown LPN; no manual override approved.','Resolve the pallet identity through approved exception handling','Scan a different pallet’s label','Mark the unknown pallet confirmed','Do not substitute or invent pallet identity.'],
+['duplicate-load','Duplicate loading scan','What issue should be investigated?','Manifest has one pallet LPN-99; load event log has it twice.','Potential duplicate event versus physical load','A second physical pallet assumed loaded','A new destination assignment','Verify actual physical loading and correct duplicate records through procedure.'],
+['drop-lot','Drop trailer status','What shipment status fits the stated event?','Loaded trailer remains parked in approved yard awaiting pickup; carrier has not departed.','Loaded, awaiting carrier pickup','Delivered to customer','Departed yesterday','Track the actual trailer and carrier state.'],
+['pallet-exchange','Returnable asset capture','What additional information should be recorded?','Shipment uses three tracked returnable pallets.','The three verified returnable asset identities linked to shipment','Three arbitrary stock SKUs','Only carton count','Track reusable assets according to the agreement.'],
+['issue-close','Dispatch exception closure','What makes a missing-carton exception ready to close?','The carton was located; required manifest update and verification are incomplete.','Complete verified manifest update and required approval','Close as soon as carton is seen','Delete the exception history','Resolve both physical and record discrepancies.'],
+['appointment-capacity','Pickup capacity decision','What is the unused capacity under this exercise constraint?','Approved pickup capacity 20 pallets; 14 eligible pallets assigned.','6 pallets','14 pallets','34 pallets','20 − 14 = 6 unused approved positions.'],
+["delivery-reference", "Proof of delivery reference", "Which code connects the verified delivery record to the shipment?", "POD document cites shipment SH-772; order and trailer numbers also exist.", "SH-772", "The warehouse employee ID", "An unrelated shipment code", "Use the shipment reference on verified delivery evidence."],
+["carrier-pickup", "Pickup readiness", "Which criterion remains unfinished before the stated pickup appointment?", "Shipment approved, carrier assigned, staging complete; pickup acknowledgement still pending.", "Carrier pickup acknowledgement", "New SKU setup", "A second customer order", "Complete the missing required pickup confirmation."],
+["freight-cost", "Outbound freight cost per order", "What is the allocated average outbound freight cost?", "Carrier invoice $840 for 70 orders.", "$12/order", "$0.08/order", "$770/order", "840 ÷ 70 = 12."],
+["total-distance", "Route distance", "What is the planned total route distance?", "Route legs 42, 18 and 25 miles.", "85 miles", "67 miles", "60 miles", "42 + 18 + 25 = 85."],
+["appointment-time", "Delivery appointment buffer", "What is the time buffer at projected arrival?", "Appointment 14:30; expected arrival 14:05.", "25 minutes", "35 minutes", "5 minutes", "14:30 − 14:05 = 25 minutes."],
+["credit-released", "Payment hold cleared", "Which order is eligible under the recorded credit status?", "Order A hold active, B cleared by authorized credit team, C pending review.", "Order B", "Order A", "Order C", "Only B has the required clearance."],
+["ship-doc-version", "Customer routing guide update", "Which guide governs today’s shipment?", "Customer has approved revision 6 effective today; revision 5 remains in archive.", "Revision 6", "Revision 5", "Any old printed guide", "Use the approved current routing instructions."],
+["route-capacity", "Carrier pickup volume", "How many of the 18 staged cartons will remain if the carrier can collect 12?", "Approved pickup maximum 12 cartons.", "6 cartons", "12 cartons", "30 cartons", "18 − 12 = 6."],
+["backorder-notice", "Backorder status notification", "What should the outbound update communicate?", "Order 4 has 3 shipped units and 2 on approved backorder.", "3 shipped; 2 pending", "5 shipped", "2 shipped; 3 canceled", "Record actual dispatch and outstanding quantities."],
+["pickup-window", "Carrier scheduling conflict", "Which pickup window accommodates the verified ready time?", "Freight approved ready at 15:15; windows 13:00, 14:00 and 16:00.", "16:00", "13:00", "14:00", "Only the 16:00 option follows the ready time."],
+["package-states", "Shipment package progress", "What is the completion percentage?", "32 of 40 required cartons are loaded and verified.", "80%", "20%", "40%", "32 ÷ 40 = 80%."],
+["load-limits", "Carton stack plan", "Which option matches the approved loading plan?", "Carton stack specification permits no more than 4 high.", "4 high", "5 high", "6 high", "Do not exceed the approved stack plan."],
+["canceled-tracking", "Obsolete tracking record", "Which tracking identifier is valid after the authorized rebooking?", "Original T-10 voided; approved replacement is T-20.", "T-20", "T-10", "Both IDs as active", "Retain the audit link but use current active tracking."],
+["delivery-access", "Recipient access instruction", "What detail must the dispatcher communicate to the carrier?", "Delivery approved only at the customer’s receiving dock during booked hours.", "Receiving dock and booked delivery hours", "Warehouse job title", "An unrelated PO", "Communicate the authorized recipient delivery requirement."],
+["service-metric", "Carrier performance review", "Which carrier had the higher on-time percentage?", "Carrier A 45/50 on time; B 38/40 on time.", "Carrier B", "Carrier A", "Equal", "A = 90%; B = 95%."],
+["consolidation-weight", "Consolidated freight weight", "What is the verified combined freight weight?", "Three approved pieces weigh 12, 16 and 21 kg.", "49 kg", "33 kg", "59 kg", "12 + 16 + 21 = 49."],
+["customer-doc", "Electronic dispatch advice", "Which order record must match the dispatch notification?", "Actual shipment SH-22 contains orders 33 and 34.", "Orders 33 and 34 linked to SH-22", "Order 33 only", "Every order in staging", "Advice should describe the actual shipment."],
+["supply-owner", "Carrier trailer asset", "Which field identifies the transport asset returned to the carrier?", "Trailer asset tag TR-940 is provided alongside carrier and shipment references.", "TR-940", "The customer’s product SKU", "The pallet location", "Record the correct asset identifier."],
+["deliver-exception", "Delivery exception categorization", "What status is supported by the carrier report?", "Carrier confirms recipient closed; delivery attempt occurred but nothing was delivered.", "Attempted, not delivered; follow exception workflow", "Delivered in full", "Canceled by customer without evidence", "Record the verified delivery event accurately."],
+["returns-label", "Authorized return label", "Which reference links an approved customer return to its previous outbound order?", "Return authorization RMA-55 references original order 902.", "RMA-55 linked to order 902", "A new unrelated order", "An invented tracking number", "Preserve the authorized return-to-order association."]
+]);
+
+const quality = make('quality', [
+['seal','Seal condition','Which disposition follows this inspection rule?','Seal must be intact; one product has a broken seal.','Hold affected product for quality review','Pass because label is correct','Replace the product expiry label','The observed seal fails the stated criterion.'],
+['shelf','Minimum shelf life','Does this lot pass the required shelf-life check?','Remaining shelf life 15 days; required minimum 30 days.','No; hold for quality disposition','Yes; it is not expired yet','Yes; change the required minimum','15 is below the specified 30-day minimum.'],
+['sku-label','Product label mismatch','Which record should be created?','Product SKU 2200; printed label SKU 2201.','A labeling nonconformance','A pass record under SKU 2201','An unrelated shipping exception','Document the specific label mismatch.'],
+['dimension','Length tolerance','Which sample is within the stated dimensional tolerance?','Target 100 mm ±2 mm; measured samples 97, 101 and 104 mm.','101 mm','97 mm','104 mm','The acceptable interval is 98–102 mm.'],
+['weight','Weight tolerance','Does this measured package satisfy the specification?','Target 500 g ±10 g; measured 488 g.','No; 488 g is outside tolerance','Yes; it is above 480 g','Yes; difference is only 2 g','The permitted range is 490–510 g.'],
+['count','Sampling completeness','What is needed before reporting a completed sample?','Inspection plan calls for 12 units; 10 have been checked.','Inspect the remaining two selected units','Treat ten as a completed 12-unit sample','Increase recorded inspections to 12 without checking','Complete the defined sample.'],
+['defect-rate','Defect rate calculation','What percentage of inspected units had defects?','80 inspected; 4 confirmed defective.','5%','4%','20%','4 ÷ 80 × 100 = 5%.'],
+['acceptance','Sample acceptance threshold','What does this exercise acceptance plan require?','Sample of 30; acceptance limit at most 1 defect; observed 2.','Fail the sample and follow hold/disposition procedure','Pass because fewer than 30 defective','Change acceptance limit to 2','Two exceeds the specified acceptance limit.'],
+['traceability','Traceability gap','What information is missing from the affected record?','Lot-controlled item has SKU and quantity but no lot identity.','Verified lot identifier','Warehouse manager name alone','Product marketing color','Traceability requires the lot identifier.'],
+['serial','Serial identity check','Which unit must be investigated?','Serial on unit 0432; inspection record says 0423.','The unit/record with serial mismatch','Both records as verified','The carton size','Resolve the unit identity discrepancy.'],
+['date-code','Date-code readability','What should happen to packages with required unreadable date codes?','Site requires readable date code before release; print is smudged.','Hold for approved identity/date verification','Assume the adjacent lot’s date','Release because quantity matches','The required date information must be verified.'],
+['product-condition','Surface inspection','Does the affected product pass the stated surface criterion?','Criterion: no visible cracks; observed hairline crack.','No, document defect and restrict affected unit','Yes, because crack is small','Yes, if carton is intact','The observed crack fails the stated no-crack requirement.'],
+['pack-material','Packaging spec compliance','Which missing requirement is the nonconformance?','Specification requires protective insert type B; carton contains type A.','Incorrect protective insert','Incorrect shipment destination only','Incorrect actual quantity by default','The observed insert does not match the approved packaging specification.'],
+['temperature','Temperature record','Does the measurement meet the exercise limit?','Acceptable range 15–25°C; observed 26°C.','No; outside range','Yes; within range','Yes; round it to 25°C','26°C is outside the given acceptance range.'],
+['calibration','Measurement tool status','What must occur before relying on the reading?','Inspection tool is marked calibration expired; procedure requires valid calibration.','Use an approved in-calibration tool or escalate','Accept the reading without review','Change the calibration sticker','Measurements must come from authorized suitable equipment.'],
+['sample-id','Sample identity','What must be attached to the sample result?','Two lots are inspected in the same area; sample came from lot X.','The verified lot X sample ID','Lot Y because it is nearby','No lot detail because the SKU matches','Link the result to the actual lot/sample.'],
+['critical','Critical defect procedure','What is the correct escalation under this exercise rule?','A defect is designated critical; procedure requires immediate hold and supervisor notification.','Hold affected stock and notify designated supervisor','Continue releasing all units until shift end','Treat it as a cosmetic issue','Follow the defined critical-defect response.'],
+['cosmetic','Cosmetic limit assessment','Does the measured scratch meet the stated limit?','Nonfunctional external surface permits scratches up to 3 mm; observed scratch 2 mm; other criteria pass.','Yes; record as within the stated limit','No; any scratch fails this stated rule','No; change the scratch limit to 1 mm','2 mm is within the given 3 mm limit.'],
+['label-qty','Pack quantity check','How many units are missing relative to the label?','Pack says 24 pieces; physical count 21.','3 pieces','21 pieces','45 pieces','24 − 21 = 3 missing pieces.'],
+['lot-hold','Lot restriction control','Which inventory should be restricted pending disposition?','Quality hold explicitly applies to lot A only; lot B passed independently.','Lot A only','Lot B only','All unrelated stock automatically','Apply the documented specific restriction scope.'],
+['rework','Reinspection after repair','What remains after an authorized repair is completed?','Procedure requires a new inspection before release; repair done, inspection pending.','Perform the required reinspection','Release because repair is complete','Erase the defect and approval history','Confirm the repaired condition with required reinspection.'],
+['supplier','Supplier defect trend','Which supplier lot has the highest observed defect rate?','A: 2/100; B: 5/100; C: 8/400.','Lot B','Lot A','Lot C','Rates are 2%, 5%, and 2%. B is highest.'],
+['evidence','Condition evidence','What evidence should a nonconformance record preserve?','A specified carton defect is visible; an approved evidence capture process exists.','Actual observed defect, lot/item identity and permitted evidence','An unrelated sample photo','Only the inspector’s first name','Record relevant evidence and traceability for disposition.'],
+['document-rev','Specification revision','Which inspection criterion should be used?','Approved revision 4 is current; printed revision 3 is obsolete.','Revision 4','Revision 3','Combine both without approval','Use the current approved criteria.'],
+['checklist','Mandatory checklist field','Can the inspection be passed with the current record?','All readings entered; required identity confirmation is blank.','No; complete the identity check','Yes; arithmetic values are enough','Yes; fill field with a guess','Complete mandatory verification before approval.'],
+['test-sequence','Functional test result','What should be recorded for the actual failed check?','Unit powers on, but required button functionality test fails.','Failed button test and overall disposition per procedure','Pass based only on power-on','Skip the failed step in the record','Capture each required result accurately.'],
+['retention','Retained sample identification','What label information must a retained sample preserve?','Site requires retained sample linked to inspection lot and date.','Verified lot and sampling date','Random package tracking number','Only sample color','Preserve the required sample traceability.'],
+['cross-contam','Unexpected foreign material','What action follows the stated contamination exception?','Foreign material observed inside package; procedure requires hold and quality notification.','Hold affected product and notify quality','Wipe it away and pass without record','Treat as normal pack material','Use the documented contamination exception workflow.'],
+['barcode-readable','Barcode readability test','Which symbol is eligible under the exercise scan criterion?','Symbol A scans correct SKU; B fails to read; C reads different SKU.','Symbol A','Symbol B','Symbol C','A is the only readable symbol matching the product.'],
+['safety-report','Unsafe test station','What should the inspector do when test equipment is reported unsafe?','Inspection station is flagged unsafe; another approved station is available.','Stop affected work and coordinate approved alternate station','Complete remaining checks on the unsafe station','Clear the unsafe tag personally','Use authorized safe equipment and follow escalation.'],
+['reject-rate','Comparative rejection rate','Which shift had the lower rejection rate?','Shift A: 6 defects/200 inspected; B: 8/400.','Shift B','Shift A','Both are 3%','A = 3%; B = 2%.'],
+['lot-size','Inspection coverage','What portion of the lot was sampled?','20 units inspected from a 200-unit lot.','10%','20%','40%','20 ÷ 200 × 100 = 10%.'],
+['customer','Customer-specific tolerance','Which specification applies to the order?','Standard label color is white, but approved customer-specific order requires yellow.','Approved yellow label specification','Standard white regardless of order','Any label hue','Follow the approved customer-specific specification.'],
+['hold-release','Authorized release evidence','What does the warehouse need before removing a quality hold?','Investigation finished; authorized release decision not yet recorded.','Recorded authorized disposition/release','An informal assumption that it passed','A new inventory SKU','Hold status changes only after authorized disposition.'],
+['sort','100% sort exercise','How many affected units must be sorted under the given instruction?','Quality directs complete inspection of affected 64-unit lot; 18 already inspected.','46 remaining units','18 remaining units','64 additional units','64 − 18 = 46.'],
+['damage-class','Defect class assignment','Which classification follows the supplied defect rule?','Rule: missing required accessory is a major defect; one kit lacks accessory.','Major defect','Cosmetic defect','No defect','Use the specified classification rule.'],
+['duplicate','Duplicate inspection record','How should repeated entries for the same sample be reconciled?','Same sample ID appears twice without an authorized repeat test.','Investigate duplicate and preserve accurate audit history','Count both as separate inspected units','Delete both records and assume pass','Avoid inflating sample counts; maintain a traceable correction.'],
+['corrective','Corrective action follow-up','What shows an action’s effectiveness under the given plan?','Cause correction installed; follow-up inspection after three shifts is required.','Perform and document the specified follow-up check','Close immediately after installation','Skip follow-up because the problem was known','Verify that corrective action achieved the intended outcome.'],
+['record-close','Nonconformance closure','Which condition is still missing for case closure?','Defect recorded and disposition approved; required affected-stock reconciliation incomplete.','Complete stock reconciliation','Replace the defect description','Create an unrelated new inspection','Close only after the required record and stock checks.'],
+['handoff','Quality shift handoff','What must the next inspector know?','Held lot Q-12 awaits disposition; 7 units segregated; approval request open.','Lot ID, quantity/location, hold status and pending approval','Only the number of inspections completed','A direction to release any segregated stock','Communicate the unresolved exception accurately.'],
+["sample-size", "Sample percentage", "What fraction of the batch is examined in the stated plan?", "25 sampled from a 500-unit lot.", "5%", "25%", "20%", "25 ÷ 500 = 5%."],
+["cal-due", "Calibration validity", "Which instrument meets the stated calibration rule?", "Instrument A valid through next month; B overdue; C status unknown.", "Instrument A", "Instrument B", "Instrument C", "Only A has confirmed current calibration."],
+["photo-detail", "Inspection photo framing", "Which evidence best documents the reported surface scratch?", "The inspection record requires defect position and scale.", "A clear defect photo with location and approved scale reference", "A distant warehouse photo", "A screenshot of another product", "Capture evidence of the actual defect with context."],
+["attribute-v-variable", "Inspection data classification", "Which observation is a measured variable rather than pass/fail?", "Seal intact, label readable, width 32.4 mm.", "Width 32.4 mm", "Seal intact", "Label readable", "Width is numerical measured data."],
+["missing-control", "Control sample", "What must be located before concluding this comparison?", "The test specifies an approved reference sample, currently missing.", "The approved reference sample", "A random returned item", "A shipment invoice", "Compare against the required reference."],
+["rework-yield", "Rework yield", "What percentage passed the authorized reinspection?", "36 of 40 reworked items pass.", "90%", "40%", "10%", "36 ÷ 40 = 90%."],
+["sample-label", "Sample labeling", "Which identifier belongs on a retained sample container?", "Sample S-6 was collected from lot L-13; both fields are required.", "S-6 and L-13", "S-6 only", "An unrelated lot", "Preserve sample and source lot traceability."],
+["spec-units", "Specification unit conversion", "Which result equals 2.5 cm?", "The approved digital caliper display uses millimeters.", "25 mm", "2.5 mm", "250 mm", "1 cm = 10 mm."],
+["duplicate-lot", "Lot identity collision", "Which condition must be resolved before release decisions?", "Two unrelated supplier lots are recorded under one internal lot ID.", "The ambiguous lot association", "The inspector’s shift schedule", "The packing material cost", "Distinct lot identities must be reconciled."],
+["report-denominator", "Defect-count denominator", "Which denominator computes defective-unit rate?", "10 defects appear on 6 defective items, 100 units inspected.", "100 inspected units", "10 individual defects", "6 defective units", "Defective-unit rate uses inspected-unit denominator."],
+["first-pass", "First-pass yield", "What was the first-pass yield?", "180 accepted without rework out of 200 inspected.", "90%", "20%", "10%", "180 ÷ 200 = 90%."],
+["trend-category", "Defect Pareto review", "Which recorded defect category contributes the most cases?", "Label 15, dent 9, missing insert 6.", "Label", "Dent", "Missing insert", "15 is the highest observed count."],
+["validation-record", "Test record traceability", "Which record links the result to the approved test method?", "Report contains product ID, method ID M-4 and a shipment number.", "Method ID M-4", "Shipment number alone", "Product color", "Use the test-method reference."],
+["inspection-load", "Inspection staffing estimate", "How much inspection time is needed at the stated rate?", "90 units; 30 per hour.", "3 hours", "30 hours", "0.33 hours", "90 ÷ 30 = 3."],
+["release-quantity", "Disposition quantity reconciliation", "How many units are still awaiting disposition?", "100 inspected; 72 released, 18 rejected under approval.", "10 units", "28 units", "18 units", "100 − 72 − 18 = 10."],
+["spec-revision-date", "Specification effective date", "Which revision applies to this inspection under the stated policy?", "Revision 5 effective May 1; inspection May 3; revision 6 effective May 10.", "Revision 5", "Revision 6", "Any revision", "May 3 falls in revision 5’s effective period."],
+["trace-back", "Traceability investigation", "Which records should link the suspect finished units to source material?", "Product batch B-31 is being reviewed for a supplier material defect.", "Approved batch genealogy records", "The employee’s badge color", "Unrelated carrier schedule", "Lot genealogy connects source materials and finished batches."],
+["risk-review", "Disposition approval authority", "Who may approve an exception under the supplied policy?", "A deviation requires quality manager approval; inspector can only document it.", "Authorized quality manager", "Any packer", "The carrier driver", "Follow the stated approval authority."],
+["rejected-label", "Segregation visual control", "Which status label matches the verified decision?", "Lot disposition was rejected by authorized quality review.", "Rejected / restricted status", "Available for picking", "Pending inspection", "The label must reflect the recorded disposition."],
+["report-unit", "Report numeric precision", "What measurement should be recorded to the required 0.1 mm precision?", "Verified reading 12.34 mm; rule says round to nearest 0.1 mm.", "12.3 mm", "12 mm", "13.4 mm", "The hundredths digit is 4, so 12.34 rounds to 12.3."]
+]);
+
+const dock = make('dock', [
+['door','Compatible door assignment','Which door satisfies the confirmed trailer assignment?','Inbound trailer; door 01 occupied; door 02 available and approved inbound; door 03 outbound only.','Door 02','Door 01','Door 03','Only door 02 is available and compatible.'],
+['priority','Appointment queue','Which checked-in eligible trailer goes first under earliest-appointment rule?','A 09:00; B 11:00; C 13:00.','Trailer A','Trailer B','Trailer C','A is earliest under the stated scheduling rule.'],
+['blocked-lane','Blocked traffic lane','What should be coordinated for arriving freight?','Traffic lane blocked; authorized alternate staging available.','Arrange approved alternate staging','Direct through the blocked lane','Allow unassigned parking','Maintain designated safe traffic flows.'],
+['driver-check','Arrival check-in','What is missing before the trailer can be assigned?','Site requires confirmed appointment and check-in record; driver is awaiting check-in.','Complete authorized check-in verification','Assign any free door immediately','Use a prior driver’s record','Follow the stated arrival verification requirement.'],
+['trailer-match','Trailer ID reconciliation','Which trailer should be investigated?','Appointment T-389; observed T-398.','The mismatched physical trailer reference','Any unrelated empty trailer','Only the dock time','Resolve identity before assigning the trailer to the planned appointment.'],
+['door-status','Door status conflict','What should happen when the physical and system door statuses differ?','System says available; physical observation shows an occupied door.','Verify occupancy and correct through authorized process','Send another trailer to the occupied door','Treat system status as enough','Physical state and system state must be reconciled.'],
+['restraint','Pending restraint check','Can the loading/unloading activity begin?','Procedure requires restraint confirmation; status remains pending.','No; wait for required clearance','Yes, for lightweight cartons','Yes, for the first pallet only','Required safety checks must be completed before starting.'],
+['pedestrian','Pedestrian walkway closure','What route should be used during a walkway closure?','A pedestrian path is closed; an approved marked alternate exists.','The approved marked alternate','An unmarked vehicle lane','The closed path if no vehicle is visible','Follow site-authorized pedestrian routes.'],
+['capacity','Yard capacity','How many unassigned spaces remain?','Approved 30 trailer spaces; 21 occupied and 4 reserved.','5 spaces','9 spaces','13 spaces','30 − 21 − 4 = 5.'],
+['dwell','Trailer dwell time','How long has the trailer occupied the yard?','Checked in 08:15; current 10:45.','2 hours 30 minutes','1 hour 30 minutes','3 hours 15 minutes','10:45 minus 08:15 is 2 hours 30 minutes.'],
+['dwell-threshold','Dwell review trigger','Which trailer exceeds the stated dwell review limit?','Review over 6 hours; trailers at 4.5, 6.0 and 7.2 hours.','7.2-hour trailer','4.5-hour trailer','6.0-hour trailer under the greater-than rule','Only 7.2 exceeds 6 hours.'],
+['turnaround','Door turnaround','How much time elapsed between the specified door events?','Trailer assigned 09:10; completed departure from door 10:00.','50 minutes','90 minutes','40 minutes','10:00 − 09:10 = 50 minutes.'],
+['appointment-change','Authorized appointment change','Which arrival window applies after a recorded approved change?','Old appointment 08:00; approved revised appointment 10:00.','10:00 revised window','08:00 original window','An arbitrary free time','Use the current approved appointment.'],
+['late-trailer','Late arrival planning','What should occur if the original door is no longer available?','Trailer arrives after slot; originally assigned door now in use.','Coordinate approved new slot/door','Send it to original occupied door','Cancel without notifying planning','Replan the assignment against actual authorized availability.'],
+['early-trailer','Early arrival staging','Where should an early trailer wait under the stated rule?','Early arrivals wait in designated staging until appointment clearance.','Designated staging area','Any empty active dock','Pedestrian walkway','Use the stated designated waiting area.'],
+['empty-full','Empty versus loaded classification','Which status should be recorded?','Trailer physically verified empty; system incorrectly shows loaded.','Verified empty status via authorized update','Loaded because the prior record says so','Delivered by default','Record actual verified trailer state.'],
+['drop-hook','Drop-trailer identity','What must be linked when accepting the approved dropped trailer?','Carrier leaves trailer; site requires trailer identity and assigned yard position.','Verified trailer ID and assigned position','Driver first name alone','A random free door number','Maintain the required trailer-position association.'],
+['yard-move','Yard move authorization','Which movement may occur?','Move request exists, but designated yard coordinator has not authorized it.','Wait for authorized yard move','Move to any available spot without notice','Mark moved while remaining parked','Movement must follow authorized coordination and actual recording.'],
+['spot-confirm','Destination spot verification','What completes this recorded move?','Move request from Y-04 to Y-12; trailer is confirmed at Y-12.','Confirm actual Y-12 destination in system','Record Y-04 again','Mark destination Y-21','Verify and record actual approved destination.'],
+['equipment-fault','Reported dock equipment fault','What should be coordinated after a door equipment fault is reported?','The door is flagged unavailable; another approved door exists.','Restrict affected door and coordinate an approved alternate','Continue at flagged door because queue is long','Remove fault flag without authorization','Do not use a restricted resource until authorized release.'],
+['weather','Weather-related restriction','Which action follows the exercise restriction?','Site has paused yard moves during a weather alert; trailers await instructions.','Keep affected moves paused and await authorized clearance','Proceed with one move because it is short','Ignore alert to protect schedule','The stated operational restriction remains in effect.'],
+['seal','Inbound seal record','Which value belongs in the observed seal field?','Appointment lists seal 721; observed seal 712; discrepancy requires escalation.','712 observed, with discrepancy record','721 as the observation','A blank record to avoid mismatch','Record actual observation and follow discrepancy procedure.'],
+['vehicle-conflict','Simultaneous door requests','Which assignment is correct under the stated reservation?','Door 04 reserved for trailer X; trailer Y also requests it.','Keep door 04 for X and coordinate Y elsewhere','Assign both to door 04','Give door to Y without updating X','Honor confirmed reservations and prevent conflicting assignments.'],
+['release','Outbound yard release','Which requirement remains before release?','Load completed; gate release requires approved final documentation, still pending.','Complete required release documentation','Release because loading completed','Record departure before actual exit','Gate release depends on the required authorized confirmation.'],
+['gate-time','Actual gate departure','Which timestamp is the actual recorded exit?','Planned exit 12:00; verified gate exit 12:18.','12:18','12:00','Check-in timestamp','Record actual departure.'],
+['carrier-delay','Carrier ETA change','What should be updated after a carrier delay?','Trailer expected 14:00; confirmed new ETA 15:30.','Update appointment ETA and notify relevant planning','Keep it marked arrived at 14:00','Assign a door as occupied before arrival','Reflect confirmed schedule changes accurately.'],
+['staging-sort','Inbound/outbound zone separation','Where should this eligible outbound trailer stage under the plan?','Zone I assigned inbound; Zone O assigned outbound; trailer is outbound.','Zone O','Zone I','Any unassigned fire lane','Follow the designated flow zones.'],
+['restricted-zone','Restricted yard access','What should an unapproved visitor do under this policy?','Visitor requests access to a controlled yard area; authorization not confirmed.','Wait at designated visitor area for authorized escort/clearance','Enter with a nearby carrier','Use an employee’s badge','Only authorized access and approved visitor procedure apply.'],
+['count','Shift yard tally','How many trailers remain?','Start 18; 7 checked in; 5 recorded exits.','20 trailers','26 trailers','16 trailers','18 + 7 − 5 = 20.'],
+['dock-util','Door utilization','What percentage of approved doors are currently occupied?','8 of 10 usable doors occupied.','80%','20%','125%','8 ÷ 10 × 100 = 80%.'],
+['queue-gap','Queue wait','How long has the eligible trailer waited since check-in?','Checked in 11:20; assigned door at 12:05.','45 minutes','55 minutes','35 minutes','12:05 − 11:20 = 45 minutes.'],
+['trailer-condition','Reported trailer damage','What should be recorded before using the trailer?','Observed damage requires documented review under site procedure.','Trailer ID, observed damage and required review status','Only carrier name','An assumed undamaged status','Record actual condition and await applicable authorized decision.'],
+['door-close','Door closure and availability','When should the door become available for a new assignment?','Prior trailer remains in position; completion record not confirmed.','After required departure/clearance and status verification','Immediately after last pallet moved','At scheduled time regardless of occupancy','Availability follows actual clearance and confirmed status.'],
+['reassign','Reassigned dock notice','Who needs the approved door change information?','Door assignment changed after approval; driver and dock team still have old door.','Affected driver, dock team and updated system assignment','Only a random nearby associate','Nobody if change is in the system','Communicate the approved new assignment to affected parties.'],
+['load-type','Special trailer requirement','Which resource matches the provided handling requirement?','Shipment requires approved temperature-controlled trailer; standard trailer is unapproved for it.','The approved temperature-controlled trailer','Standard trailer with a sticker','Any trailer with available space','Use the approved resource for the stated handling need.'],
+['missing-record','Unrecorded trailer position','What must be resolved in a yard audit?','Trailer physically at Y-08; position record is blank.','Verify identity and record actual authorized position','Record first empty position','Remove it from the tally','Resolve actual trailer location with verified identity.'],
+['documents','Paperwork handoff','What accompanies a controlled outgoing trailer in this exercise?','Site requires verified manifest reference and gate release record.','The required verified documents','Only original appointment ID','An unrelated trailer manifest','Provide the prescribed records for the actual trailer.'],
+['congestion','Congestion capacity plan','What should be coordinated when designated queue reaches capacity?','The waiting zone is full and new arrivals are scheduled.','Coordinate approved overflow/staging and adjust arrival plan','Allow informal parking along traffic lanes','Stack arrivals in an occupied door','Use controlled capacity planning and authorized alternative staging.'],
+['exception-log','Open yard exception','What is required before closing the position exception?','Physical position found; required WMS correction and confirmation still pending.','Complete verified correction and required confirmation','Close without changing the stale record','Delete both trailer references','Physical and recorded states must agree.'],
+['handoff','Dock shift handoff','What should the next coordinator receive?','Two late trailers await reassignment and one door remains restricted.','Trailer IDs, current status, restricted door and pending actions','Only a count of completed trailers','A statement that every door is ready','Clear status and exceptions allow a safe, orderly handoff.'],
+["booking-overlap", "Appointment schedule conflict", "Which slot is available under the approved timetable?", "Door 2 reserved 09:00–10:00; new 30-minute booking choices start 09:15, 09:30 or 10:00.", "10:00 slot", "09:15 slot", "09:30 slot", "The first two overlap the existing reservation."],
+["equipment-match", "Dock equipment requirement", "Which door matches the specified supported equipment configuration?", "Trailer requires the approved equipment type X; doors 1 and 3 lack it, door 2 has it.", "Door 2", "Door 1", "Door 3", "Use the confirmed compatible door configuration."],
+["driver-checkin", "Driver record privacy", "Which information belongs in the approved appointment update?", "Carrier confirms verified booking ID and ETA; unnecessary personal information was also sent.", "Booking ID and ETA", "Unnecessary personal details", "Unrelated driver records", "Record the operationally required information only."],
+["appointment-rate", "Booking adherence rate", "What percentage of bookings arrived within their window?", "20 of 25 booked trailers arrived on time.", "80%", "25%", "20%", "20 ÷ 25 = 80%."],
+["yard-occupancy", "Yard occupancy calculation", "What percentage of approved spaces is occupied?", "30 of 50 approved spaces occupied.", "60%", "30%", "40%", "30 ÷ 50 = 60%."],
+["dock-hours", "Door operating time", "What is total authorized door-hours in this plan?", "4 open doors for 6 hours each.", "24 door-hours", "10 door-hours", "4 door-hours", "4 × 6 = 24."],
+["checkin-type", "Visit purpose classification", "Which visit type matches this scheduled driver?", "Carrier arrives to collect empty returnable assets only.", "Asset collection", "Inbound product delivery", "Employee onboarding", "Record the actual appointment purpose."],
+["trailer-owner", "Trailer ownership field", "Which value identifies the owner in the yard record?", "Trailer TR-23 belongs to carrier B; warehouse currently holds it.", "Carrier B", "Warehouse as owner", "The customer PO", "Distinguish owner from current custodian."],
+["yard-asset-count", "Empty asset balance", "What is the ending empty-trailer count?", "Opening 10 empties; 4 arrive; 7 depart.", "7 empty trailers", "3 empty trailers", "21 empty trailers", "10 + 4 − 7 = 7."],
+["staged-appointment", "Staging-to-appointment link", "What must the assigned staging record reference?", "Inbound freight staged for appointment AP-408.", "AP-408", "An unrelated departure appointment", "An employee shift ID", "Link staging to its assigned appointment."],
+["driver-notice", "Arrival status communication", "Which message describes this verified status?", "Driver checked in only; no door assignment yet.", "Checked in; awaiting assignment", "At assigned door", "Departed yard", "Report actual verified status."],
+["handoff-times", "Trailer status transition", "Which event moves the appointment into the stated loading status?", "Exercise workflow requires confirmed loading start after door assignment and clearance.", "Confirmed loading start", "Booking creation", "Driver ETA update", "Use the defined transition event."],
+["accessible-route", "Visitor routing request", "Who should approve an alternate visitor route when the normal path is restricted?", "The site policy assigns route exceptions to the safety coordinator.", "Safety coordinator", "An unrelated carrier", "Any arriving visitor", "Escalate to the designated authority."],
+["door-queue-rate", "Door processing throughput", "What was observed door throughput?", "12 appointments completed using 3 door-hours.", "4 appointments per door-hour", "36 appointments per door-hour", "0.25 appointments per door-hour", "12 ÷ 3 = 4."],
+["outage-log", "Temporary yard system outage", "What identifier must the authorized fallback log retain?", "Approved outage process requires appointment ID and actual time for each event.", "Appointment ID and actual event time", "Only driver nickname", "Estimated future departure only", "Retain the required reconciliation fields."],
+["trailer-temperature", "Refrigerated trailer status", "Which trailer is eligible under stated preassigned condition?", "Approved requirement is confirmed temperature status within range; A confirmed, B unknown, C outside range.", "Trailer A", "Trailer B", "Trailer C", "Only A meets the stated verified condition."],
+["wide-load", "Special routing approval", "Which plan is appropriate for a flagged oversized shipment?", "The approved dock plan requires a designated oversized-load appointment.", "Obtain designated approved oversized appointment", "Assign any regular slot", "Use a pedestrian lane", "Follow the special-load booking process."],
+["maintenance-block", "Planned maintenance window", "Which time is eligible for a booking?", "Door 5 closed 12:00–14:00 for scheduled maintenance; choice 11:00, 12:30 or 13:30.", "11:00", "12:30", "13:30", "Only 11:00 is outside planned closure."],
+["trailer-location-code", "Yard zone code interpretation", "Which zone corresponds to the assigned location?", "Local plan defines Y-R as reserve and Y-O as outbound; assignment Y-O-04.", "Outbound zone", "Reserve zone", "Receiving door 4", "Y-O identifies the outbound yard zone."],
+["carrier-load-share", "Carrier booking mix", "What share of planned appointments belongs to carrier C?", "Carrier C has 6 of 24 appointments.", "25%", "6%", "75%", "6 ÷ 24 = 25%."]
+]);
+
+const management = make('management', [
+['staff-gap','Staffing gap','Which department has the largest headcount shortage?','Required 10 each; Picking 8, Packing 4, Shipping 9.','Packing','Picking','Shipping','Packing is short 6 associates; the other gaps are 2 and 1.'],
+['bottleneck','Process bottleneck','Which stage limits the sequential workflow capacity?','Picking 400 orders/hour; Packing 150; Shipping 350.','Packing','Picking','Shipping','The lowest stage capacity is 150 orders/hour.'],
+['unsafe','Unsafe equipment report','Which response meets the stated safety-first rule?','Equipment flagged unsafe; backlog growing; approved alternative available.','Remove affected equipment from service and coordinate alternative','Continue using flagged equipment until backlog clears','Ignore the report and raise targets','Stop use of flagged equipment and follow authorized safety procedure.'],
+['labor-hours','Labor-hours calculation','What total planned labor hours does this roster provide?','12 associates scheduled 8 hours each.','96 labor-hours','20 labor-hours','84 labor-hours','12 × 8 = 96.'],
+['output','Shift output rate','What average hourly output did the team achieve?','720 orders completed over 6 operating hours.','120 orders/hour','720 orders/hour','114 orders/hour','720 ÷ 6 = 120.'],
+['demand-gap','Capacity shortfall','How many orders exceed projected capacity?','Demand 1,200; projected eligible capacity 1,050.','150 orders','1,050 orders','2,250 orders','1,200 − 1,050 = 150.'],
+['overtime','Authorized overtime decision','What is the appropriate next step under the stated labor policy?','Backlog exceeds capacity; overtime needs manager approval and a safety/fatigue review.','Prepare the need and obtain required approval/review','Schedule overtime without authorization','Record extra hours as ordinary output','Follow the approved staffing process and review.'],
+['attendance','Attendance rate','What percentage of scheduled associates checked in?','20 scheduled; 18 checked in.','90%','18%','110%','18 ÷ 20 × 100 = 90%.'],
+['defect','Quality defect rate','What is the confirmed defect percentage?','1,000 units processed; 15 confirmed defects.','1.5%','15%','0.15%','15 ÷ 1,000 × 100 = 1.5%.'],
+['ontime','On-time performance','What is this shift’s on-time dispatch rate?','96 of 120 shipments departed by the confirmed cutoff.','80%','96%','24%','96 ÷ 120 × 100 = 80%.'],
+['resource','Qualified assignment','Which worker may be assigned to this specialized role under the stated policy?','Role requires current employer-approved authorization; A is current, B expired, C unverified.','Worker A','Worker B','Worker C','Only A meets the stated authorization requirement.'],
+['forecast','Forecast variance','How many more orders arrived than forecast?','Forecast 900 orders; actual 1,035.','135 orders','1,035 orders','65 orders','1,035 − 900 = 135.'],
+['service','Priority service commitment','Which order group receives priority under the supplied rule?','Rule prioritizes eligible same-day orders over eligible standard orders. Both await allocation.','Eligible same-day orders','Standard orders regardless of rule','Any held order first','Apply the stated priority only to eligible orders.'],
+['escalation','Unresolved customer hold','What should happen before releasing held customer orders?','Customer hold remains active; manager has no release authorization yet.','Obtain authorized release or preserve hold','Override all holds to improve throughput','Change customer identity to remove hold','Preserve the hold until proper authorization.'],
+['cycle','Cycle count resource planning','How many work hours does the planned audit require?','240 locations; approved counting rate 30 locations/hour.','8 hours','30 hours','210 hours','240 ÷ 30 = 8.'],
+['training','Training status gap','What training need should be scheduled?','Task policy requires completed site orientation; four new hires have pending orientation.','Arrange approved orientation before affected assignments','Assign all four unrestricted tasks immediately','Record completion without training','Complete required orientation before tasks that depend on it.'],
+['change','Process change communication','Which groups need notification before the approved change starts?','Approved workflow change affects receiving and inventory; both teams use old instructions.','Both affected teams with current approved instructions','Only a team outside the workflow','Nobody until after implementation','Communicate the approved change to affected teams.'],
+["startup", "Shift startup readiness", "Which team prerequisite remains open before the planned process starts?", "Staffing and equipment are confirmed; required updated work instructions have not been distributed.", "Distribute the authorized updated instructions", "Begin using undocumented changes", "Cancel the verified staffing roster", "Complete the remaining defined readiness requirement."],
+['variance','Cost variance','What is the difference between actual and budgeted cost?','Budget $4,800; actual $5,150.','$350 over budget','$350 under budget','$9,950 over budget','5,150 − 4,800 = $350 over budget.'],
+['allocation','Remaining workload','What portion of assigned work remains incomplete?','Total assigned 800 lines; 620 completed.','180 lines','620 lines','1,420 lines','800 − 620 = 180.'],
+['reassign','Cross-trained staffing','Which reassignment is appropriate under the stated constraints?','Shipping has excess capacity; Packing shortage; one shipping worker is approved for Packing.','Transfer the approved cross-trained worker with supervisor coordination','Transfer an untrained worker without oversight','Transfer everyone without checking shipping demand','Respect authorization and coordinate the capacity tradeoff.'],
+['blocked','Escalation ownership','Who should own the next decision in this case?','WMS outage; company plan designates IT incident lead for system restoration.','Designated IT incident lead','Any worker changing production settings','A carrier dispatcher','Follow the documented incident ownership.'],
+['backup','System outage continuity','Which plan may be used when the normal WMS is unavailable?','Approved documented fallback exists and supervisor activated it.','Use approved fallback with required reconciliation','Make up stock records independently','Mark all orders complete during outage','Approved fallback maintains accurate work and recovery records.'],
+['handoff','Shift metrics handoff','What information should the next manager receive?','Current backlog, critical holds and equipment issues are unresolved.','Verified backlog, restrictions, ownership and next actions','Only the prior shift’s target','A claim that every issue is resolved','A useful handoff communicates actual status and owners.'],
+['capacity','Storage capacity risk','What percentage of approved pallet positions is occupied?','850 of 1,000 approved positions occupied.','85%','15%','117.6%','850 ÷ 1,000 × 100 = 85%.'],
+['material','Material replenishment gap','How many packaging units are needed to reach the stated target?','Target 1,500; available 1,080.','420 units','1,080 units','2,580 units','1,500 − 1,080 = 420.'],
+['rate-compare','Team output comparison','Which team has the higher output per labor-hour?','A: 480 units / 12 labor-hours; B: 450 / 9 labor-hours.','Team B','Team A','Equal output/hour','A = 40, B = 50 per labor-hour.'],
+['coaching','Coaching based on evidence','Which metric most directly identifies the recurring training need?','Audit shows location scan errors exceed SKU and quantity errors.','Location verification accuracy','Unrelated attendance total','Employee age','Coach the evidenced process gap, not unrelated characteristics.'],
+['quality-hold','Quality hold impact','How many units remain eligible after the defined hold?','300 total; quality holds 45 unallocated units; no additional restrictions.','255 units','300 units','345 units','300 − 45 = 255 eligible units.'],
+['schedule','Appointment workload plan','Which hour has the highest planned count?','09:00: 4 arrivals; 10:00: 7; 11:00: 5.','10:00','09:00','11:00','Seven is the largest workload.'],
+['risk','Capacity contingency planning','What should management do when forecast exceeds approved staging capacity?','Forecast requires 42 positions; approved staging capacity is 35.','Coordinate authorized alternatives or adjust schedule','Use blocked lanes for seven pallets','Pretend the capacity is 42','Plan an approved solution rather than exceeding capacity.'],
+['inventory','Reconciliation ownership','Which decision should wait for verified evidence?','Inventory mismatch exists, cause unconfirmed; a worker has been alleged responsible.','Any blame or final corrective action until investigation','Immediate blame based on rumor','Suppress the discrepancy report','Investigate documented evidence before conclusions.'],
+['mix','Work mix planning','How many standard orders remain after assigning priority orders?','Total 260 eligible orders; 70 categorized as priority.','190 orders','70 orders','330 orders','260 − 70 = 190.'],
+['empower','Approval boundary','Which change fits the stated authority limits?','Supervisor may approve supply purchases up to $500; proposed purchase $750.','Escalate for higher authorized approval','Split into two unapproved purchases to avoid review','Approve all $750 personally','Use the required approval level for the total purchase.'],
+['loss','Unplanned downtime','How many minutes of operating time were lost?','Planned 480 min; verified operating time 425 min.','55 minutes','425 minutes','905 minutes','480 − 425 = 55 minutes.'],
+['recover','Recovery prioritization','Which backlog can resume after partial recovery?','IT confirms Picking restored; Packing remains offline and restricted.','Only approved restored Picking workflow','All workflows immediately','Packing offline workflow without authorization','Resume only confirmed restored activities.'],
+['kpi','Performance target comparison','By how many percentage points did the team miss its target?','Target 98% accuracy; actual 95%.','3 percentage points','3.16 percentage points','193 percentage points','98 − 95 = 3 percentage points.'],
+['resource-cost','Per-unit cost estimate','What is the observed average cost per processed unit?','Allocated cost $1,500; 600 processed units.','$2.50 per unit','$0.40 per unit','$900 per unit','1,500 ÷ 600 = $2.50.'],
+['corrective','Action verification','When is the approved process improvement ready for closure?','Change implemented; plan requires follow-up metric review next week.','After required follow-up and documented effectiveness decision','The moment the change is announced','After deleting the baseline metric','Complete the defined effectiveness check.'],
+['closeout','Shift closure reconciliation','What remains before reporting the shift as reconciled?','Output counts recorded; one unresolved transfer exception remains open.','Record and hand off or resolve the exception per procedure','Report all work reconciled without exception','Delete the transfer record','Accurate closure must preserve remaining exceptions and ownership.'],
+["service-level", "Order service level", "What share of eligible orders met their agreed target?", "270 of 300 orders met the verified service target.", "90%", "30%", "10%", "270 ÷ 300 = 90%."],
+["labor-util", "Labor utilization exercise", "What percentage of paid hours was recorded as productive?", "64 productive hours out of 80 paid hours.", "80%", "64%", "16%", "64 ÷ 80 = 80%."],
+["overtime-cost", "Overtime estimate", "What is the modeled overtime cost?", "Approved 6 overtime hours at $30/hour.", "$180", "$36", "$5", "6 × 30 = 180."],
+["capacity-transfer", "Balancing department capacity", "Which team has stated spare capacity to assist?", "Inbound capacity 50/50 assigned, Packing 32/40 assigned, Shipping 60/60 assigned.", "Packing", "Inbound", "Shipping", "Packing has 8 units of spare capacity under the data."],
+["headcount-forecast", "Required staffing calculation", "How many eligible workers does the task estimate require?", "Demand 360 units; assumed output 60 units per worker per shift.", "6 workers", "30 workers", "3 workers", "360 ÷ 60 = 6."],
+["scope-change", "Customer scope change", "Which action protects the approved service commitment?", "Customer requests a new special service not covered by existing agreement.", "Confirm authorization and revised scope before promising it", "Promise immediately without review", "Ignore the request permanently", "Confirm changes through the authorized scope process."],
+["labor-record", "Timekeeping reconciliation", "What should the supervisor verify before approving the reported hours?", "One time record conflicts with the verified shift attendance log.", "The recorded exception through the approved timekeeping workflow", "A guessed shift end", "A coworker’s unrelated timesheet", "Resolve conflicting time records accurately."],
+["shift-calendar", "Holiday coverage planning", "Which resource is required before confirming additional shifts?", "Facility calendar is restricted on a holiday; schedule exception requires approval.", "Authorized calendar exception and staffing coverage", "A verbal guess from a driver", "The normal schedule without review", "Confirm authorized operating hours and resources."],
+["rate-improvement", "Output improvement", "What is the percentage improvement?", "Output rose from 200 to 240 units/hour with equivalent operating conditions.", "20%", "40%", "16%", "(240 − 200) ÷ 200 = 20%."],
+["backlog-days", "Backlog duration estimate", "At the stated net clearance rate, how many days are required?", "Backlog 450; net clearance 150/day.", "3 days", "150 days", "30 days", "450 ÷ 150 = 3."],
+["budget-remaining", "Remaining budget", "How much of the assigned budget is unspent?", "Approved budget $9,000; verified spending $7,250.", "$1,750", "$7,250", "$16,250", "9,000 − 7,250 = 1,750."],
+["ticket-priority", "Support incident priority", "Which incident meets the highest stated severity level?", "Policy: entire site workflow outage highest; one mislabeled noncritical report lowest.", "Entire site workflow outage", "Noncritical report formatting", "Routine replenishment question", "Apply the stated severity criteria."],
+["audit-ownership", "Audit evidence ownership", "Which record establishes the source for a reported metric?", "Manager must support a KPI with its underlying verified data.", "Approved source report and calculation", "A copied chart with no source", "An informal estimate presented as fact", "Retain verifiable metric provenance."],
+["maintenance-plan", "Maintenance scheduling", "Which interval fits the recorded approved window?", "Equipment scheduled unavailable 11:00–12:00; available plan choices before 11 or during closure.", "Plan production before 11:00", "Plan it at 11:30", "Ignore the maintenance window", "Schedule within the authorized availability."],
+["safety-report", "Near-miss report routing", "What should the supervisor do with an employee-reported near miss?", "Site requires reporting via designated safety process, even without an injury.", "Record and escalate through the designated reporting process", "Discard because nobody was injured", "Change the details without verification", "Preserve and route the report under site policy."],
+["coverage-plan", "Break coverage planning", "Which schedule meets the stated coverage requirement?", "At least 2 authorized team members must remain assigned; 3 are present.", "Stagger breaks one at a time", "Send all 3 on break together", "Send 2 on break together", "Only one at a time preserves coverage of 2."],
+["cost-benefit", "Process improvement estimate", "What is the modeled monthly net saving?", "Approved estimate: $1,000 saved monthly, $250 ongoing cost.", "$750", "$1,250", "$250", "1,000 − 250 = 750."],
+["turnaround-sla", "Exception resolution target", "Which case is outside its stated four-hour target?", "Case A open 3 hours; B 5 hours; C 2 hours.", "Case B", "Case A", "Case C", "5 hours exceeds the four-hour target."],
+["spot-award", "Employee recognition decision", "What is a fair basis for recognition under the stated plan?", "Recognition criteria include verified quality and attendance data; rumor is not evidence.", "Apply the published criteria to verified records", "Choose based on rumor", "Choose solely by nickname", "Use the defined criteria consistently."],
+["plan-versions", "Shift plan version control", "Which plan should supervisors follow?", "Version 3 approved at 06:00; version 4 is still a draft.", "Approved version 3", "Draft version 4", "Any earlier discarded version", "Use the currently approved plan."]
+]);
 
 export const OPERATIONS = {
-
-    inbound: {
-        title: 'Receiving Rush',
-        unit: 'receipts',
-
-        scenarios: [
-            {
-                title: 'Purchase Order Verification',
-                instruction: 'Compare the expected quantity with the delivered quantity.',
-                generate: rng => {
-                    const expected = 10 + Math.floor(rng() * 90);
-                    const variance = [-3, 0, 0, 2][Math.floor(rng() * 4)];
-                    const received = expected + variance;
-
-                    return {
-                        facts: {
-                            'Purchase Order': `PO-${1000 + expected}`,
-                            'Expected Units': expected,
-                            'Received Units': received
-                        },
-                        options: [
-                            'Receive without discrepancy',
-                            'Document quantity discrepancy'
-                        ],
-                        correct: variance === 0 ? 0 : 1,
-                        explanation: variance === 0
-                            ? 'The delivered quantity matches the purchase order.'
-                            : 'Quantity discrepancies must be documented.'
-                    };
-                }
-            },
-            {
-                title: 'Freight Inspection',
-                instruction: 'Determine the appropriate receiving action.',
-                facts: {
-                    'Pallet': 'LPN-10452',
-                    'Condition': 'Crushed cartons',
-                    'Seal': 'Intact'
-                },
-                options: [
-                    'Receive as undamaged',
-                    'Document damage and follow exception procedure',
-                    'Send directly to picking'
-                ],
-                correct: 1,
-                explanation: 'Damaged freight requires documentation and exception handling.'
-            },
-            {
-                title: 'LPN Verification',
-                instruction: 'Verify the incoming pallet identification.',
-                facts: {
-                    'Expected LPN': 'LPN-4821',
-                    'Scanned LPN': 'LPN-4281'
-                },
-                options: [
-                    'Confirm receipt',
-                    'Investigate LPN mismatch',
-                    'Create duplicate inventory'
-                ],
-                correct: 1,
-                explanation: 'Mismatched identifiers must be investigated before receipt.'
-            }
-        ]
-    },
-
-    packing: {
-        title: 'Pack Attack',
-        unit: 'orders',
-
-        scenarios: [
-            {
-                title: 'Carton Selection',
-                instruction: 'Select the smallest suitable carton.',
-                generate: rng => {
-                    const size = [8, 14, 22][Math.floor(rng() * 3)];
-
-                    return {
-                        facts: {
-                            'Required Internal Space': `${size} inches`,
-                            'Small Carton': '10 inches',
-                            'Medium Carton': '18 inches',
-                            'Large Carton': '26 inches'
-                        },
-                        options: [
-                            'Small carton',
-                            'Medium carton',
-                            'Large carton'
-                        ],
-                        correct: size <= 10 ? 0 : size <= 18 ? 1 : 2,
-                        explanation: 'Choose a carton that accommodates the product and required protection.'
-                    };
-                }
-            },
-            {
-                title: 'Fragile Product',
-                instruction: 'Choose the appropriate packing procedure.',
-                facts: {
-                    'Product': 'Glassware',
-                    'Handling': 'Fragile',
-                    'Quantity': 4
-                },
-                options: [
-                    'Pack without protection',
-                    'Use approved protective packaging',
-                    'Place loose items in oversized carton'
-                ],
-                correct: 1,
-                explanation: 'Fragile items require appropriate protective packaging.'
-            },
-            {
-                title: 'Shipping Label Verification',
-                instruction: 'Verify the label before sealing the carton.',
-                facts: {
-                    'Order': 'ORD-5041',
-                    'Label Order': 'ORD-5014'
-                },
-                options: [
-                    'Apply label',
-                    'Stop and obtain correct label',
-                    'Ship without label'
-                ],
-                correct: 1,
-                explanation: 'Incorrect shipping labels can cause misdeliveries.'
-            }
-        ]
-    },
-
-    inventory: {
-        title: 'Count It',
-        unit: 'locations',
-
-        scenarios: [
-            {
-                title: 'Cycle Count',
-                instruction: 'Calculate the inventory variance: physical minus system.',
-                generate: rng => {
-                    const system = 20 + Math.floor(rng() * 100);
-                    const variance = Math.floor(rng() * 11) - 5;
-                    const physical = system + variance;
-
-                    return {
-                        facts: {
-                            'Location': 'A-04-02',
-                            'System Quantity': system,
-                            'Physical Quantity': physical
-                        },
-                        options: [
-                            String(variance - 1),
-                            String(variance),
-                            String(variance + 1)
-                        ],
-                        correct: 1,
-                        explanation: `The inventory variance is ${variance}.`
-                    };
-                }
-            },
-            {
-                title: 'Inventory Discrepancy',
-                instruction: 'Select the appropriate investigation procedure.',
-                facts: {
-                    'System Quantity': 50,
-                    'Physical Quantity': 46,
-                    'Open Transactions': 'Yes'
-                },
-                options: [
-                    'Immediately delete four units',
-                    'Review transactions and recount',
-                    'Ignore the discrepancy'
-                ],
-                correct: 1,
-                explanation: 'Investigate transactions and confirm the count before authorized adjustments.'
-            },
-            {
-                title: 'Location Audit',
-                instruction: 'Resolve the incorrect inventory location.',
-                facts: {
-                    'Expected SKU': 'SKU-1040',
-                    'Observed SKU': 'SKU-1041'
-                },
-                options: [
-                    'Confirm location',
-                    'Document mismatch and investigate',
-                    'Change SKU without authorization'
-                ],
-                correct: 1,
-                explanation: 'Unexpected inventory requires investigation.'
-            }
-        ]
-    },
-
-    outbound: {
-        title: 'Ship It',
-        unit: 'shipments',
-
-        scenarios: [
-            {
-                title: 'Dispatch Priority',
-                instruction: 'Choose the earliest eligible shipment.',
-                generate: rng => {
-                    const hour = 10 + Math.floor(rng() * 5);
-
-                    return {
-                        facts: {
-                            'Shipment A': `${hour + 2}:00`,
-                            'Shipment B': `${hour}:00`,
-                            'Shipment C': `${hour + 1}:00`,
-                            'Status': 'All ready for dispatch'
-                        },
-                        options: [
-                            'Shipment A',
-                            'Shipment B',
-                            'Shipment C'
-                        ],
-                        correct: 1,
-                        explanation: 'Prioritize the earliest eligible dispatch deadline.'
-                    };
-                }
-            },
-            {
-                title: 'Shipment Verification',
-                instruction: 'Verify the pallet destination.',
-                facts: {
-                    'Shipment Destination': 'Atlanta',
-                    'Pallet Destination': 'Dallas'
-                },
-                options: [
-                    'Load pallet',
-                    'Hold pallet and investigate',
-                    'Remove destination label'
-                ],
-                correct: 1,
-                explanation: 'Destination mismatches must be resolved before loading.'
-            },
-            {
-                title: 'Trailer Readiness',
-                instruction: 'Determine whether loading can begin.',
-                facts: {
-                    'Trailer Assignment': 'Confirmed',
-                    'Restraint Status': 'Not confirmed',
-                    'Loading Authorization': 'Pending'
-                },
-                options: [
-                    'Begin loading',
-                    'Wait for required safety authorization',
-                    'Load only lightweight freight'
-                ],
-                correct: 1,
-                explanation: 'Loading must wait until required safety checks are complete.'
-            }
-        ]
-    },
-
-    quality: {
-        title: 'Spot the Defect',
-        unit: 'inspections',
-
-        scenarios: [
-            {
-                title: 'Product Inspection',
-                instruction: 'Determine whether the product passes inspection.',
-                generate: rng => {
-                    const defective = rng() > 0.5;
-
-                    return {
-                        facts: {
-                            'Packaging': defective ? 'Broken seal' : 'Intact',
-                            'Product Label': 'Correct',
-                            'Inspection Standard': 'Seal must be intact'
-                        },
-                        options: [
-                            'Pass inspection',
-                            'Hold for quality review'
-                        ],
-                        correct: defective ? 1 : 0,
-                        explanation: defective
-                            ? 'The broken seal fails the inspection standard.'
-                            : 'The observed condition meets the stated standard.'
-                    };
-                }
-            },
-            {
-                title: 'Expiration Verification',
-                instruction: 'Evaluate product eligibility.',
-                facts: {
-                    'Remaining Shelf Life': '15 days',
-                    'Required Shelf Life': '30 days'
-                },
-                options: [
-                    'Approve shipment',
-                    'Hold for quality review',
-                    'Replace expiration label'
-                ],
-                correct: 1,
-                explanation: 'The product does not meet the stated shelf-life requirement.'
-            },
-            {
-                title: 'Label Compliance',
-                instruction: 'Inspect product identification.',
-                facts: {
-                    'Product': 'SKU-2200',
-                    'Label': 'SKU-2201'
-                },
-                options: [
-                    'Approve product',
-                    'Document labeling defect',
-                    'Ignore label mismatch'
-                ],
-                correct: 1,
-                explanation: 'Incorrect product identification requires exception handling.'
-            }
-        ]
-    },
-
-    dock: {
-        title: 'Dock Boss',
-        unit: 'trailers',
-
-        scenarios: [
-            {
-                title: 'Dock Assignment',
-                instruction: 'Assign an available compatible inbound door.',
-                generate: rng => {
-                    const available = Math.floor(rng() * 3);
-
-                    return {
-                        facts: {
-                            'Trailer Type': 'Inbound',
-                            'Door 01': available === 0 ? 'Available' : 'Occupied',
-                            'Door 02': available === 1 ? 'Available' : 'Occupied',
-                            'Door 03': available === 2 ? 'Available' : 'Occupied'
-                        },
-                        options: [
-                            'Door 01',
-                            'Door 02',
-                            'Door 03'
-                        ],
-                        correct: available,
-                        explanation: 'Assign an available door that meets the trailer requirements.'
-                    };
-                }
-            },
-            {
-                title: 'Appointment Priority',
-                instruction: 'Select the next eligible trailer.',
-                facts: {
-                    'Trailer A': 'Appointment 09:00',
-                    'Trailer B': 'Appointment 11:00',
-                    'Trailer C': 'Appointment 13:00',
-                    'Status': 'All checked in and eligible'
-                },
-                options: [
-                    'Trailer A',
-                    'Trailer B',
-                    'Trailer C'
-                ],
-                correct: 0,
-                explanation: 'Follow the stated appointment priority.'
-            },
-            {
-                title: 'Yard Congestion',
-                instruction: 'Respond to a blocked traffic lane.',
-                facts: {
-                    'Traffic Lane': 'Blocked',
-                    'Incoming Trailer': 'Waiting',
-                    'Alternate Staging': 'Available'
-                },
-                options: [
-                    'Direct trailer through blocked lane',
-                    'Coordinate approved alternate staging',
-                    'Allow uncontrolled parking'
-                ],
-                correct: 1,
-                explanation: 'Maintain safe traffic flow using approved staging procedures.'
-            }
-        ]
-    },
-
-    management: {
-        title: 'Warehouse Tycoon',
-        unit: 'decisions',
-
-        scenarios: [
-            {
-                title: 'Labor Planning',
-                instruction: 'Identify the department with the largest staffing shortage.',
-                generate: rng => {
-                    const shortage = Math.floor(rng() * 3);
-
-                    const staffing = [
-                        shortage === 0 ? 4 : 10,
-                        shortage === 1 ? 4 : 10,
-                        shortage === 2 ? 4 : 10
-                    ];
-
-                    return {
-                        facts: {
-                            'Required Per Department': 10,
-                            'Picking Associates': staffing[0],
-                            'Packing Associates': staffing[1],
-                            'Shipping Associates': staffing[2]
-                        },
-                        options: [
-                            'Picking',
-                            'Packing',
-                            'Shipping'
-                        ],
-                        correct: shortage,
-                        explanation: 'The selected department has the largest staffing shortage.'
-                    };
-                }
-            },
-            {
-                title: 'Productivity Bottleneck',
-                instruction: 'Identify the primary processing bottleneck.',
-                facts: {
-                    'Picking Capacity': '400 orders/hour',
-                    'Packing Capacity': '150 orders/hour',
-                    'Shipping Capacity': '350 orders/hour'
-                },
-                options: [
-                    'Picking',
-                    'Packing',
-                    'Shipping'
-                ],
-                correct: 1,
-                explanation: 'Packing has the lowest processing capacity.'
-            },
-            {
-                title: 'Equipment Downtime',
-                instruction: 'Choose the appropriate management response.',
-                facts: {
-                    'Equipment': 'Reported unsafe',
-                    'Backlog': 'Increasing',
-                    'Alternative Equipment': 'Available'
-                },
-                options: [
-                    'Continue using unsafe equipment',
-                    'Remove equipment from service and coordinate alternatives',
-                    'Ignore the report'
-                ],
-                correct: 1,
-                explanation: 'Safety requirements take priority over productivity.'
-            }
-        ]
-    }
+    inbound: { title: 'Receiving Rush', unit: 'receipts', scenarios: inbound },
+    packing: { title: 'Pack Attack', unit: 'orders', scenarios: packing },
+    inventory: { title: 'Count It', unit: 'locations', scenarios: inventory },
+    outbound: { title: 'Ship It', unit: 'shipments', scenarios: outbound },
+    quality: { title: 'Spot the Defect', unit: 'inspections', scenarios: quality },
+    dock: { title: 'Dock Boss', unit: 'trailers', scenarios: dock },
+    management: { title: 'Warehouse Tycoon', unit: 'decisions', scenarios: management }
 };
-
 export default OPERATIONS;

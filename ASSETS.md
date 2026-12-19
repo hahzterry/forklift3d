@@ -23,3 +23,8 @@ Every model and texture below is redistributable. CC BY / CC BY-SA works are cre
 | Wooden Crate 01 | James Ray Cock | CC0 1.0 | https://polyhaven.com/a/wooden_crate_01 |
 
 Procedural textures, the procedural forklift and all synthesised audio are original to this project.
+
+## Warehouse Jobz badge service illustrations
+The six product photos in `public/warehouse-badges/assets/` and cropped portrait details are original AI-generated fictional SAMPLE badges made for the Warehouse Jobz landing page, reused from the supplied badge page. They depict fictional people and no real access credentials. No external third-party brand marks are included.
+
+The original AI-generated warehouse department scene illustrations in `public/images/` fill previously missing image paths in the simulator homepage. They are fictional, not instructional safety illustrations.

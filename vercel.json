@@ -1,6 +1,14 @@
 {
     "rewrites": [
         {
+            "source": "/warehouse-badges",
+            "destination": "/warehouse-badges/index.html"
+        },
+        {
+            "source": "/warehouse-badges/",
+            "destination": "/warehouse-badges/index.html"
+        },
+        {
             "source": "/player/:username",
             "destination": "/index.html"
         },

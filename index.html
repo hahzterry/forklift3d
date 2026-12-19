@@ -9,7 +9,7 @@
 <title>Warehouse Jobz Simulator | Clock In. Level Up.</title>
 
 <meta name="description"
-      content="Play Warehouse Jobz Simulator free. Drive forklifts, complete warehouse missions, earn XP, compete on leaderboards and get discovered by recruiters.">
+      content="Play Warehouse Jobz Simulator free. Drive forklifts, complete warehouse missions, earn XP, compete on leaderboards and get discovered by recruiters. Explore custom warehouse ID badges and Atlanta express delivery.">
 
 <meta name="keywords"
       content="warehouse simulator, forklift game, forklift simulator, warehouse jobs, order picking game, warehouse recruitment, warehouse hiring">
@@ -1877,6 +1877,30 @@ body.embedded #game {
     }
 }
 
+
+/* Warehouse badges CTA: always visible, including above scrolling mobile navigation. */
+.arcade-header-inner > .arcade-badges-link {
+    order: 3; flex: 0 0 auto; min-height: 44px;
+    padding: 10px 15px; color: #111; border: 1px solid #ffe16f;
+    background: linear-gradient(115deg, #ffec8c, #ffd32a 60%, #ffb800);
+    box-shadow: 0 4px 0 #8c6900; white-space: nowrap;
+    font-size: 11px; font-weight: 900; letter-spacing: .035em;
+}
+.arcade-header-inner > .arcade-badges-link:hover { color: #111; }
+.arcade-header-inner > .arcade-nav { order: 2; }
+@media (max-width: 1180px) {
+  .arcade-header-inner { flex-wrap: wrap; gap: 12px; }
+  .arcade-header-inner > .arcade-badges-link { order: 2; margin-left: auto; }
+  .arcade-header-inner > .arcade-nav { order: 3; width: 100%; }
+}
+@media (max-width: 600px) {
+  .arcade-header-inner > .arcade-badges-link { min-height: 42px; padding: 8px 10px; font-size: 10px; }
+  .arcade-header-inner > .arcade-nav { padding-bottom: 5px; }
+}
+@media (max-width: 340px) {
+  .arcade-header-inner > .arcade-badges-link { padding: 7px 8px; font-size: 9px; gap: 4px; }
+}
+
 </style>
 </head>
 
@@ -1896,6 +1920,10 @@ body.embedded #game {
             <strong>JOBZ</strong>
             <small>THE SIMULATOR</small>
 
+        </a>
+
+        <a class="arcade-btn arcade-badges-link" href="/warehouse-badges/" aria-label="Explore Warehouse Jobz employee ID badge printing">
+            Warehouse Badges <span aria-hidden="true">›</span>
         </a>
 
         <nav class="arcade-nav" aria-label="Main navigation">
@@ -2125,7 +2153,7 @@ body.embedded #game {
 
             <div class="arcade-info-item">
                 <strong>9</strong>
-                <span>Planned Departments</span>
+                <span>Playable Departments</span>
             </div>
 
             <div class="arcade-info-item">
@@ -2300,7 +2328,7 @@ body.embedded #game {
             <!-- FORKLIFT -->
 
             <a href="#game"
-               class="arcade-department arcade-forklift">
+               data-department="forklift" class="arcade-department arcade-forklift">
 
                 <span class="arcade-department-number">01</span>
 
@@ -2325,7 +2353,7 @@ body.embedded #game {
             <!-- PICKING -->
 
             <a href="#game"
-               class="arcade-department arcade-picking">
+               data-department="picking" class="arcade-department arcade-picking">
 
                 <span class="arcade-department-number">02</span>
 
@@ -2348,9 +2376,7 @@ body.embedded #game {
 
             <!-- INBOUND -->
 
-            <article class="arcade-department
-                            arcade-inbound
-                            locked">
+            <a href="#game" data-department="inbound" class="arcade-department arcade-inbound">
 
                 <span class="arcade-department-number">03</span>
 
@@ -2365,17 +2391,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- PACKING -->
 
-            <article class="arcade-department
-                            arcade-packing
-                            locked">
+            <a href="#game" data-department="packing" class="arcade-department arcade-packing">
 
                 <span class="arcade-department-number">04</span>
 
@@ -2390,17 +2414,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- INVENTORY -->
 
-            <article class="arcade-department
-                            arcade-inventory
-                            locked">
+            <a href="#game" data-department="inventory" class="arcade-department arcade-inventory">
 
                 <span class="arcade-department-number">05</span>
 
@@ -2416,17 +2438,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- OUTBOUND -->
 
-            <article class="arcade-department
-                            arcade-outbound
-                            locked">
+            <a href="#game" data-department="outbound" class="arcade-department arcade-outbound">
 
                 <span class="arcade-department-number">06</span>
 
@@ -2441,17 +2461,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- QUALITY -->
 
-            <article class="arcade-department
-                            arcade-quality
-                            locked">
+            <a href="#game" data-department="quality" class="arcade-department arcade-quality">
 
                 <span class="arcade-department-number">07</span>
 
@@ -2466,17 +2484,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- DOCK -->
 
-            <article class="arcade-department
-                            arcade-dock
-                            locked">
+            <a href="#game" data-department="dock" class="arcade-department arcade-dock">
 
                 <span class="arcade-department-number">08</span>
 
@@ -2491,17 +2507,15 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
             <!-- MANAGEMENT -->
 
-            <article class="arcade-department
-                            arcade-management
-                            locked">
+            <a href="#game" data-department="management" class="arcade-department arcade-management">
 
                 <span class="arcade-department-number">09</span>
 
@@ -2516,11 +2530,11 @@ body.embedded #game {
 
                 </p>
 
-                <span class="arcade-department-status">
+                <span class="arcade-department-status live">
                     ▶ PLAY NOW
                 </span>
 
-            </article>
+            </a>
 
         </div>
 
@@ -3123,6 +3137,7 @@ body.embedded #game {
                     <a href="#applicants">Players</a>
                     <a href="#recruiters">Recruiters</a>
                     <a href="#employers">Employers</a>
+                    <a href="/warehouse-badges/">Warehouse ID Badges</a>
                     <a href="#pricing">Pricing</a>
 
                 </div>
