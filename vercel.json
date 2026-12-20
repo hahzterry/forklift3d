@@ -9,6 +9,10 @@
             "destination": "/warehouse-badges/index.html"
         },
         {
+            "source": "/job-fair/",
+            "destination": "/job-fair/index.html"
+        },
+        {
             "source": "/player/:username",
             "destination": "/index.html"
         },

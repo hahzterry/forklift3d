@@ -1346,6 +1346,7 @@ h3 {
             <a href="https://warehousejobz.com/#recruiters">Talent Scout</a>
             <a href="#top" class="active">Job Fairs</a>
             <a href="https://warehousejobz.com/warehouse-badges/">Warehouse Badges</a>
+            <a href="https://warehousejobz.com/job-fair/">Job Fair</a>
         </nav>
 
         <a href="https://warehousejobz.com/#game" class="btn">
