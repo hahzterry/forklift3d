@@ -1,0 +1,2626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Warehouse Job Fairs & Skills-Based Hiring | Warehouse Jobz</title>
+
+<meta name="description" content="Transform warehouse job fairs with free mobile gaming assessments, personalized employee trading cards, skills-based hiring and upgradeable employee badges.">
+
+<link rel="canonical" href="https://warehousejobz.com/job-fair/">
+
+<meta property="og:title" content="Warehouse Jobz | The Future of Warehouse Job Fairs">
+<meta property="og:description" content="Play before the fair. Prove your skills. Get discovered. Turn your game score into your employee badge.">
+<meta name="theme-color" content="#0b0b12">
+
+<style>
+:root {
+    --bg: #0b0b12;
+    --panel: #181824;
+    --panel-light: #222230;
+    --yellow: #ffda31;
+    --green: #38e68b;
+    --white: #f8f8fc;
+    --muted: #b8b8c5;
+    --border: #343444;
+    --gradient: linear-gradient(
+        100deg,
+        #ffae50,
+        #ff6168,
+        #e94a9a,
+        #9155f4
+    );
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+p {
+    color: var(--muted);
+}
+
+h1, h2 {
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(3.2rem, 6.2vw, 6.3rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+}
+
+h3 {
+    line-height: 1.25;
+}
+
+.container {
+    max-width: 1280px;
+    width: calc(100% - 64px);
+    margin: auto;
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+.green {
+    color: var(--green);
+}
+
+.gradient {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.eyebrow::before {
+    content: "●";
+    margin-right: 9px;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-alt {
+    background: #11111a;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    max-width: 900px;
+    margin-bottom: 35px;
+}
+
+.section-heading p {
+    max-width: 720px;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 52px;
+    padding: 14px 24px;
+    background: linear-gradient(120deg,#ffe879,#ffc309);
+    color: #101014;
+    border: 1px solid #ffe575;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 #947111;
+    transition: .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    color: white;
+    background: #242432;
+    border-color: #505064;
+    box-shadow: 0 4px 0 #080810;
+}
+
+.btn-green {
+    background: var(--green);
+    border-color: #79ffb4;
+    box-shadow: 0 4px 0 #16874c;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* ================= HEADER ================= */
+
+.wj-header {
+    position: sticky;
+    top: 0;
+    background: rgba(11,11,18,.96);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+.wj-header::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: var(--gradient);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90px;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.logo strong {
+    color: var(--yellow);
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.logo small {
+    font-size: 8px;
+    font-style: normal;
+    letter-spacing: 4px;
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--yellow);
+}
+
+.nav a.active {
+    border-bottom: 2px solid var(--yellow);
+    padding-bottom: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 4px;
+    font-size: 24px;
+    padding: 3px 12px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg,
+            rgba(11,11,18,.98),
+            rgba(11,11,18,.82),
+            rgba(11,11,18,.65)),
+        url('/assets/jobfair-hero.webp'),
+        linear-gradient(135deg,#171725,#292039);
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 45px;
+    align-items: center;
+    min-height: 690px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.hero h1 {
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 700px;
+    color: #dbdbe4;
+}
+
+.hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.hero-benefits span::before {
+    content: "✓";
+    color: var(--green);
+    margin-right: 6px;
+    font-weight: bold;
+}
+
+/* ================= EMPLOYEE CARD ================= */
+
+.badge-preview {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+}
+
+.skills-card {
+    --accent: #ffda31;
+    --accent-rgb: 255,218,49;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    min-height: 450px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 75% 0%,
+            rgba(var(--accent-rgb),.19),
+            transparent 65%
+        ),
+        linear-gradient(145deg,#292936,#101018,#222230);
+    border: 1px solid var(--accent);
+    border-top: 5px solid var(--accent);
+    border-radius: 15px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.55);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #454555;
+    padding-bottom: 12px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.card-header span {
+    color: var(--accent);
+}
+
+.card-profile {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: #11111a;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--accent);
+}
+
+.card-profile strong {
+    display: block;
+    font-size: 14px;
+}
+
+.card-profile small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.card-level {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.card-score {
+    padding: 16px;
+    background: #090910;
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--accent);
+}
+
+.card-score strong {
+    display: block;
+    font-size: 60px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.card-score small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.card-stats div {
+    background: #0e0e15;
+    padding: 12px;
+    border: 1px solid var(--border);
+}
+
+.card-stats strong {
+    display: block;
+    font-size: 22px;
+}
+
+.card-stats small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.qr-demo {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border: 4px solid white;
+    background: conic-gradient(
+        #15151c 25%,
+        white 0 50%,
+        #15151c 0 75%,
+        white 0
+    );
+    background-size: 10px 10px;
+}
+
+.demo-caption {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* ================= STATS ================= */
+
+.stats-bar {
+    background: #15151f;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 26px 0;
+    text-align: center;
+}
+
+.stat {
+    padding: 8px;
+    border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+    border: 0;
+}
+
+.stat strong {
+    display: block;
+    color: var(--yellow);
+    font-size: 27px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.stat span {
+    text-transform: uppercase;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+/* ================= PROCESS ================= */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.process-card {
+    background: linear-gradient(145deg,#242432,#15151e);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px;
+    border-top: 3px solid var(--yellow);
+}
+
+.process-card:nth-child(2) {
+    border-top-color: #ff795f;
+}
+
+.process-card:nth-child(3) {
+    border-top-color: #ed55ae;
+}
+
+.process-card:nth-child(4) {
+    border-top-color: #995eef;
+}
+
+.process-icon {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.process-card h3 {
+    text-transform: uppercase;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    font-size: 15px;
+}
+
+.process-time {
+    display: block;
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 20px;
+}
+
+/* ================= COMPARISON ================= */
+
+.comparison {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.comparison th,
+.comparison td {
+    width: 50%;
+    padding: 22px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.comparison th {
+    background: #242432;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.comparison th:last-child {
+    color: var(--green);
+    background: #1c2a25;
+}
+
+.comparison td:first-child {
+    border-right: 1px solid var(--border);
+}
+
+.comparison td:last-child {
+    background: rgba(56,230,139,.035);
+}
+
+.comparison td strong {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.comparison td p {
+    font-size: 14px;
+}
+
+.bad {
+    color: #ff6b78;
+}
+
+.good {
+    color: var(--green);
+}
+
+/* ================= BADGE LEVEL UP ================= */
+
+.badge-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.badge-demo {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #452c654d,
+            transparent 70%
+        ),
+        var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 35px;
+}
+
+.badge-demo .skills-card {
+    max-width: 310px;
+    margin: auto;
+}
+
+.level-controls {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.level-btn {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: #11111a;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 14px 5px;
+}
+
+.level-btn.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: black;
+}
+
+.badge-copy > p {
+    margin-top: 22px;
+    font-size: 18px;
+}
+
+.lifecycle {
+    margin-top: 25px;
+}
+
+.lifecycle-item {
+    display: grid;
+    grid-template-columns: 43px 1fr;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.lifecycle-number {
+    height: 40px;
+    background: #30281a;
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    border: 1px solid #7b662a;
+    border-radius: 4px;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.lifecycle-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.lifecycle-item p {
+    font-size: 15px;
+}
+
+.notice {
+    border-left: 3px solid var(--yellow);
+    background: #262419;
+    padding: 16px;
+    color: #d9d5c7;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* ================= DEPARTMENTS ================= */
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+}
+
+.department {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 20px;
+    transition: .2s;
+}
+
+.department:hover {
+    border-color: var(--yellow);
+    transform: translateY(-3px);
+}
+
+.department-icon {
+    font-size: 28px;
+}
+
+.department h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.department p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ================= PRICING ================= */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.price-card {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg,#232330,#15151e);
+    border: 1px solid var(--border);
+    border-top: 4px solid #9155f4;
+    border-radius: 7px;
+    padding: 32px;
+}
+
+.price-card.featured {
+    border-color: #bba32c;
+    border-top: 4px solid var(--yellow);
+}
+
+.price-card h3 {
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+.price {
+    font-size: clamp(44px,5vw,72px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: var(--yellow);
+    margin-top: 22px;
+}
+
+.price-card.enterprise .price {
+    color: white;
+}
+
+.price-period {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.price-description {
+    margin-top: 20px;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.checklist li {
+    position: relative;
+    padding: 7px 0 7px 25px;
+    color: #dfdfe8;
+}
+
+.checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.price-card .btn {
+    margin-top: auto;
+}
+
+/* ================= ROI CALCULATOR ================= */
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 7px;
+    margin-top: 30px;
+}
+
+.calculator label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.calculator output {
+    color: var(--yellow);
+}
+
+.calculator input[type="range"] {
+    width: 100%;
+    accent-color: var(--yellow);
+    margin-top: 10px;
+}
+
+.calculator-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-content: center;
+}
+
+.result-box {
+    background: #0e0e16;
+    border: 1px solid var(--border);
+    border-bottom: 3px solid #9155f4;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.result-box span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.result-box strong {
+    display: block;
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--yellow);
+    line-height: 1.3;
+    letter-spacing: -1px;
+}
+
+.calculator-note {
+    font-size: 12px;
+    grid-column: 1 / -1;
+}
+
+/* ================= FAQ ================= */
+
+.faq {
+    max-width: 1000px;
+}
+
+.faq details {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.faq summary {
+    padding: 20px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.faq details p {
+    padding: 0 20px 20px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-section {
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #543b315e,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #4938655e,
+            transparent 65%
+        ),
+        #11111a;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.contact-grid h2 {
+    margin-bottom: 22px;
+}
+
+.contact-form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 4px solid #ed55ae;
+    border-radius: 7px;
+    padding: 28px;
+}
+
+.contact-form h3 {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field.full {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    background: #0d0d15;
+    border: 1px solid #505064;
+    border-radius: 4px;
+    padding: 12px;
+    width: 100%;
+    min-height: 48px;
+    color: white;
+}
+
+.form-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid var(--yellow);
+}
+
+.form-note {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    border-top: 1px solid var(--border);
+    background: #08080e;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-grid h4 {
+    margin: 0 0 15px;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.footer-grid p {
+    font-size: 14px;
+    margin-top: 18px;
+    max-width: 350px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.footer-links a:hover {
+    color: var(--yellow);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width: 1050px) {
+    .nav {
+        gap: 14px;
+    }
+
+    .nav a {
+        font-size: 10px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .badge-layout {
+        gap: 30px;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .header-inner {
+        min-height: 72px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo strong {
+        font-size: 25px;
+    }
+
+    .logo small {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #15151f;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    .header-inner > .btn {
+        font-size: 11px;
+        min-height: 38px;
+        padding: 9px 12px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        min-height: auto;
+        padding: 45px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(44px,11vw,70px);
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-heading p {
+        font-size: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+        padding: 0;
+    }
+
+    .stat {
+        padding: 22px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .process-grid {
+        gap: 10px;
+    }
+
+    .process-card {
+        padding: 18px;
+    }
+
+    .process-card h3 {
+        font-size: 15px;
+    }
+
+    .process-card p {
+        font-size: 13px;
+    }
+
+    .comparison th,
+    .comparison td {
+        padding: 14px;
+    }
+
+    .comparison th {
+        font-size: 13px;
+    }
+
+    .comparison td strong {
+        font-size: 14px;
+    }
+
+    .comparison td p {
+        font-size: 12px;
+    }
+
+    .badge-layout {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    .badge-demo {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .department-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .department {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .department h3 {
+        font-size: 13px;
+    }
+
+    .pricing-grid,
+    .calculator,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .price-card,
+    .calculator,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .result-box {
+        padding: 14px;
+    }
+
+    .result-box strong {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 360px) {
+
+    .process-grid,
+    .department-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field.full {
+        grid-column: auto;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="wj-header">
+    <div class="container header-inner">
+
+        <a href="https://warehousejobz.com/" class="logo">
+            WAREHOUSE
+            <strong>JOBZ</strong>
+            <small>THE SIMULATOR</small>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+        >☰</button>
+
+        <nav class="nav" id="navigation">
+            <a href="https://warehousejobz.com/#departments">Game Modes</a>
+            <a href="https://warehousejobz.com/leaderboard#game">Leaderboard</a>
+            <a href="https://warehousejobz.com/?dashboard=candidate#game">My Career</a>
+            <a href="https://warehousejobz.com/#recruiters">Talent Scout</a>
+            <a href="#top" class="active">Job Fairs</a>
+            <a href="https://warehousejobz.com/warehouse-badges/">Warehouse Badges</a>
+            <a href="https://warehousejobz.com/job-fair/">Job Fair</a>
+        </nav>
+
+        <a href="https://warehousejobz.com/#game" class="btn">
+            ▶ Play Free
+        </a>
+
+    </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container hero-inner">
+
+        <div>
+            <div class="eyebrow">
+                The Future of Warehouse Job Fairs
+            </div>
+
+            <h1>
+                Play Before<br>
+                <span class="yellow">The Fair.</span><br>
+                <span class="gradient">Get Discovered.</span>
+            </h1>
+
+            <p>
+                Stop hiring résumés alone. Warehouse Jobz transforms
+                warehouse job fairs into skills-first recruiting events
+                where applicants play before they arrive, demonstrate
+                their abilities and receive personalized employee
+                trading cards.
+            </p>
+
+            <p style="margin-top:16px">
+                Once hired, their trading card becomes their employee
+                skills badge until they earn their next level.
+            </p>
+
+            <div class="buttons">
+                <a href="#book" class="btn">Book a Job Fair</a>
+                <a href="#employee-badge" class="btn btn-secondary">
+                    Explore Employee Badges
+                </a>
+            </div>
+
+            <div class="hero-benefits">
+                <span>Free for candidates</span>
+                <span>Desktop and mobile</span>
+                <span>Preprinted skills cards</span>
+            </div>
+        </div>
+
+        <div class="badge-preview">
+
+            <article class="skills-card">
+
+                <div class="card-header">
+                    <strong>WAREHOUSE <span>JOBZ</span></strong>
+                    <span>SKILLS PASSPORT</span>
+                </div>
+
+                <div class="card-profile">
+                    <div class="avatar">WJ</div>
+                    <div>
+                        <strong>PLAYER WJ-10482</strong>
+                        <small>Atlanta Metro, Georgia</small>
+                    </div>
+                </div>
+
+                <div class="card-level">
+                    Level 02 — Shift Ready
+                </div>
+
+                <div class="card-score">
+                    <strong>8,450</strong>
+                    <small>SIMULATION SCORE</small>
+                </div>
+
+                <div class="card-stats">
+
+                    <div>
+                        <strong>96%</strong>
+                        <small>Task Accuracy</small>
+                    </div>
+
+                    <div>
+                        <strong>12</strong>
+                        <small>Missions Completed</small>
+                    </div>
+
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        SKILLS PASSPORT<br>
+                        <span class="green">Ready for recruiter review</span>
+                    </div>
+                    <div class="qr-demo" aria-label="Sample QR illustration"></div>
+                </div>
+
+            </article>
+
+            <p class="demo-caption">
+                Illustrative employee card and fictional performance data.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- KEY FEATURES -->
+
+<section class="stats-bar">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <strong>FREE</strong>
+            <span>Candidate Gameplay</span>
+        </div>
+
+        <div class="stat">
+            <strong>9</strong>
+            <span>Playable Departments</span>
+        </div>
+
+        <div class="stat">
+            <strong>PRE-PRINTED</strong>
+            <span>Employee Skills Cards</span>
+        </div>
+
+        <div class="stat">
+            <strong>LEVEL UP</strong>
+            <span>Career Progression</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">A Smarter Recruiting Process</div>
+
+            <h2>
+                The Fair Starts
+                <span class="yellow">Before The Doors Open.</span>
+            </h2>
+
+            <p>
+                Move candidate screening away from long registration
+                lines and into a measurable, interactive recruiting
+                experience before your event.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <article class="process-card">
+                <div class="process-icon">📋</div>
+                <h3>Register</h3>
+                <p>
+                    Candidates register for the job fair, create a
+                    free profile and select the warehouse department
+                    they want to work in.
+                </p>
+                <span class="process-time">Before the Fair</span>
+            </article>
+
+            <article class="process-card">
+                <div class="process-icon">🎮</div>
+                <h3>Play & Prove</h3>
+                <p>
+                    Candidates complete relevant warehouse simulations
+                    to measure accuracy, task completion, safety
+                    decisions and procedural knowledge.
+                </p>
+                <span class="process-time">Before the Fair</span>
+            </article>
+
+            <article class="process-card">
+                <div class="process-icon">🪪</div>
+                <h3>Print Their Cards</h3>
+                <p>
+                    Eligible scores are used to create personalized
+                    physical skills cards, printed before candidates
+                    arrive at the job fair.
+                </p>
+                <span class="process-time">Before the Fair</span>
+            </article>
+
+            <article class="process-card">
+                <div class="process-icon">🤝</div>
+                <h3>Interview & Hire</h3>
+                <p>
+                    Recruiters review digital Skills Passports,
+                    conduct targeted interviews and identify
+                    candidates who may fit available roles.
+                </p>
+                <span class="process-time">At the Fair</span>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PAIN POINTS -->
+
+<section class="section section-alt" id="benefits">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">The Hiring Problem</div>
+
+            <h2>
+                AI Can Write A Résumé.<br>
+                <span class="gradient">It Can't Prove Your Skills.</span>
+            </h2>
+
+            <p>
+                Warehouse Jobz gives employers another way to evaluate
+                applicants based on demonstrated simulation performance,
+                not just how well their résumé is written.
+            </p>
+        </div>
+
+        <table class="comparison">
+
+            <thead>
+                <tr>
+                    <th>Traditional Job Fair</th>
+                    <th>Warehouse Jobz Job Fair</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ AI-Generated Résumés</strong>
+                        <p>Applicants can exaggerate their abilities on paper.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Demonstrated Skills</strong>
+                        <p>Employers review job-relevant simulation performance.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ Long Registration Lines</strong>
+                        <p>Recruiters collect basic information during the event.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Pre-Event Registration</strong>
+                        <p>Candidate profiles and cards are prepared before arrival.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ Repetitive Interviews</strong>
+                        <p>Recruiters spend time asking the same screening questions.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Targeted Interviews</strong>
+                        <p>Recruiters arrive with relevant assessment information.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ Entry-Level Talent Overlooked</strong>
+                        <p>Applicants without work history struggle to stand out.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Skills-First Opportunity</strong>
+                        <p>New workers have another way to demonstrate potential.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ No Clear Training Insights</strong>
+                        <p>Employers may discover training gaps after hiring.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Identify Potential Training Needs</strong>
+                        <p>Department-specific results support focused onboarding.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ Disposable Paper Résumés</strong>
+                        <p>Candidate records become outdated or get lost.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Living Skills Passport</strong>
+                        <p>Digital records can be updated when workers level up.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong class="bad">✕ Limited Event Analytics</strong>
+                        <p>Employers struggle to measure recruiting outcomes.</p>
+                    </td>
+                    <td>
+                        <strong class="good">✓ Post-Event Reports</strong>
+                        <p>Review assessment completion, interviews and hiring outcomes.</p>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+</section>
+
+<!-- EMPLOYEE BADGE -->
+
+<section class="section" id="employee-badge">
+    <div class="container badge-layout">
+
+        <div class="badge-demo">
+
+            <article class="skills-card" id="interactiveBadge">
+
+                <div class="card-header">
+                    <strong>WAREHOUSE <span>JOBZ</span></strong>
+                    <span>EMPLOYEE BADGE</span>
+                </div>
+
+                <div class="card-profile">
+                    <div class="avatar">WJ</div>
+                    <div>
+                        <strong>PLAYER WJ-10482</strong>
+                        <small>Order Picking Department</small>
+                    </div>
+                </div>
+
+                <div class="card-level" id="badgeLevel">
+                    Level 02 — Shift Ready
+                </div>
+
+                <div class="card-score">
+                    <strong id="badgeScore">8,450</strong>
+                    <small>SIMULATION SCORE</small>
+                </div>
+
+                <div class="card-stats">
+
+                    <div>
+                        <strong id="badgeAccuracy">96%</strong>
+                        <small>Task Accuracy</small>
+                    </div>
+
+                    <div>
+                        <strong id="badgeMissions">12</strong>
+                        <small>Missions Completed</small>
+                    </div>
+
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        DIGITAL SKILLS PASSPORT<br>
+                        <span id="badgeStatus" style="color:var(--accent)">
+                            Level 02 Badge
+                        </span>
+                    </div>
+                    <div class="qr-demo" aria-label="Sample QR illustration"></div>
+                </div>
+
+            </article>
+
+            <div class="level-controls">
+                <button class="level-btn" data-level="0" aria-pressed="false">
+                    Rookie
+                </button>
+                <button class="level-btn active" data-level="1" aria-pressed="true">
+                    Shift Ready
+                </button>
+                <button class="level-btn" data-level="2" aria-pressed="false">
+                    Legend
+                </button>
+            </div>
+
+            <p class="demo-caption" id="badgeMessage" aria-live="polite">
+                Select a level to preview the employee badge upgrade.
+                Scores and levels are illustrative.
+            </p>
+
+        </div>
+
+        <div class="badge-copy">
+
+            <div class="eyebrow">
+                Your Score Becomes Your Badge
+            </div>
+
+            <h2>
+                Earn It.<br>
+                Wear It.<br>
+                <span class="gradient">Level It Up.</span>
+            </h2>
+
+            <p>
+                What if every employee wore a badge that represented
+                their skills and career progression instead of just
+                their name and employee number?
+            </p>
+
+            <div class="lifecycle">
+
+                <div class="lifecycle-item">
+                    <div class="lifecycle-number">01</div>
+                    <div>
+                        <strong>Earn Your First Skills Card</strong>
+                        <p>
+                            Before the job fair, a candidate completes
+                            the game and receives a personalized
+                            trading card featuring their assessment score.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lifecycle-item">
+                    <div class="lifecycle-number">02</div>
+                    <div>
+                        <strong>Your Card Becomes Your Employee Badge</strong>
+                        <p>
+                            Once hired and identity-verified, the skills
+                            card can become the employee's visible
+                            warehouse badge.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lifecycle-item">
+                    <div class="lifecycle-number">03</div>
+                    <div>
+                        <strong>Wear Your Current Level</strong>
+                        <p>
+                            Your printed badge displays your last
+                            approved score until you complete additional
+                            missions, training or reassessments.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lifecycle-item">
+                    <div class="lifecycle-number">04</div>
+                    <div>
+                        <strong>Level Up & Unlock a New Badge</strong>
+                        <p>
+                            When your next level is approved, receive
+                            an upgraded physical badge with your new
+                            score, color and level.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lifecycle-item">
+                    <div class="lifecycle-number">05</div>
+                    <div>
+                        <strong>Build Your Career Passport</strong>
+                        <p>
+                            Your digital Skills Passport can track
+                            approved achievements and training records
+                            over time, with appropriate consent.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                Simulation scores supplement traditional hiring and
+                training. They do not constitute forklift certification,
+                guarantee employment or automatically grant building
+                access. Badge and assessment data should be handled
+                with appropriate privacy protections.
+            </div>
+
+            <div class="buttons">
+
+                <a
+                    class="btn"
+                    href="https://warehousejobz.com/warehouse-badges/"
+                >
+                    Explore Warehouse Badges
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- WAREHOUSE DEPARTMENTS -->
+
+<section class="section section-alt" id="departments">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Department-Specific Assessments</div>
+
+            <h2>
+                Recruit For
+                <span class="yellow">The Job You Need.</span>
+            </h2>
+
+            <p>
+                Give candidates an opportunity to demonstrate
+                relevant simulation skills across nine warehouse
+                career departments.
+            </p>
+        </div>
+
+        <div class="department-grid">
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">🚜</div>
+                <div>
+                    <h3>Forklift Operations</h3>
+                    <p>Equipment inspection and pallet handling.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">📦</div>
+                <div>
+                    <h3>Order Picking</h3>
+                    <p>Location scanning and picking accuracy.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">🚚</div>
+                <div>
+                    <h3>Inbound Receiving</h3>
+                    <p>Receiving and freight verification.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">📫</div>
+                <div>
+                    <h3>Packing</h3>
+                    <p>Order verification and shipment preparation.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">📋</div>
+                <div>
+                    <h3>Inventory Control</h3>
+                    <p>Cycle counting and inventory accuracy.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">🚛</div>
+                <div>
+                    <h3>Outbound Shipping</h3>
+                    <p>Shipment staging and coordination.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">🔍</div>
+                <div>
+                    <h3>Quality Assurance</h3>
+                    <p>Product inspection and defect recognition.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">🏗️</div>
+                <div>
+                    <h3>Dock & Yard</h3>
+                    <p>Dock assignments and freight coordination.</p>
+                </div>
+            </a>
+
+            <a href="https://warehousejobz.com/#game" class="department">
+                <div class="department-icon">📊</div>
+                <div>
+                    <h3>Warehouse Management</h3>
+                    <p>Operational priorities and decision-making.</p>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Simple Employer Pricing</div>
+
+            <h2>
+                Build Your Crew.<br>
+                <span class="yellow">Not Your Résumé Pile.</span>
+            </h2>
+
+            <p>
+                Candidates always play for free. Warehouses pay for
+                the recruiting experience, assessment coordination,
+                personalized employee skills cards and agreed
+                post-event reporting.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <article class="price-card featured">
+
+                <h3>Company Job Fair</h3>
+
+                <div class="price">$4,995</div>
+
+                <div class="price-period">
+                    Per Event · Single Warehouse Facility
+                </div>
+
+                <p class="price-description">
+                    Designed for warehouse companies looking to
+                    modernize their high-volume recruiting events.
+                </p>
+
+                <ul class="checklist">
+                    <li>Up to 500 registered candidates</li>
+                    <li>Pre-event warehouse gaming assessments</li>
+                    <li>AI-assisted skills summaries with human review</li>
+                    <li>Up to 500 personalized printed skills cards</li>
+                    <li>QR-enabled digital Skills Passports</li>
+                    <li>Recruiter candidate dashboard</li>
+                    <li>Department-specific recruiting insights</li>
+                    <li>Digital event check-in</li>
+                    <li>Post-event recruiting report</li>
+                    <li>30-day event dashboard access</li>
+                </ul>
+
+                <a class="btn btn-block booking"
+                   data-package="Company Job Fair"
+                   href="#book">
+                    Request a Company Event
+                </a>
+
+            </article>
+
+            <article class="price-card enterprise">
+
+                <h3>Enterprise Partnership</h3>
+
+                <div class="price">Custom</div>
+
+                <div class="price-period">
+                    Annual Partnership · Consultation Required
+                </div>
+
+                <p class="price-description">
+                    Designed for national distribution centers,
+                    staffing agencies and multi-location
+                    warehouse operators.
+                </p>
+
+                <ul class="checklist">
+                    <li>Multiple warehouse facilities</li>
+                    <li>Recurring warehouse job fairs</li>
+                    <li>Custom candidate capacity</li>
+                    <li>Company-branded employee skills badges</li>
+                    <li>Employee badge level-up and reissue program</li>
+                    <li>Custom warehouse assessment planning</li>
+                    <li>Corporate recruiting dashboards</li>
+                    <li>ATS integration options</li>
+                    <li>Training and retention analytics</li>
+                    <li>Dedicated account management</li>
+                </ul>
+
+                <a class="btn btn-secondary btn-block booking"
+                   data-package="Enterprise Partnership"
+                   href="#book">
+                    Discuss Enterprise
+                </a>
+
+            </article>
+
+        </div>
+
+        <p style="font-size:13px;margin-top:20px">
+            Proposed launch packages. Final scope, availability,
+            staffing, badge reprints and integrations are confirmed
+            during the event consultation.
+        </p>
+
+        <!-- COST PER HIRE CALCULATOR -->
+
+        <div class="calculator">
+
+            <div>
+
+                <h3>Calculate Your Event Cost Per Hire</h3>
+
+                <p style="font-size:14px;margin-top:8px">
+                    Estimate the Warehouse Jobz service fee for
+                    your recruiting goals.
+                </p>
+
+                <label for="hires">
+                    Projected Hires
+                    <output id="hiresValue">50</output>
+                </label>
+
+                <input type="range"
+                       id="hires"
+                       min="10"
+                       max="100"
+                       step="5"
+                       value="50">
+
+                <label for="applicants">
+                    Registered Applicants
+                    <output id="applicantValue">500</output>
+                </label>
+
+                <input type="range"
+                       id="applicants"
+                       min="100"
+                       max="500"
+                       step="25"
+                       value="500">
+
+            </div>
+
+            <div class="calculator-results">
+
+                <div class="result-box">
+                    <span>Service Fee Per Hire</span>
+                    <strong id="costPerHire">$99.90</strong>
+                </div>
+
+                <div class="result-box">
+                    <span>Service Fee Per Applicant</span>
+                    <strong id="costPerApplicant">$9.99</strong>
+                </div>
+
+                <p class="calculator-note">
+                    Calculations are based on the $4,995 service fee.
+                    Actual hiring costs and outcomes will vary.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section section-alt" id="faq">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Employer & Candidate Support</div>
+
+            <h2>
+                Frequently Asked
+                <span class="yellow">Questions.</span>
+            </h2>
+        </div>
+
+        <div class="faq">
+
+            <details>
+                <summary>Do candidates pay to participate?</summary>
+                <p>
+                    No. Warehouse Jobz gameplay is free for candidates.
+                    Employers pay for the agreed job-fair services.
+                </p>
+            </details>
+
+            <details>
+                <summary>When are employee trading cards printed?</summary>
+                <p>
+                    Eligible candidate cards are prepared before
+                    the job fair using approved assessment scores
+                    collected by the event submission deadline.
+                </p>
+            </details>
+
+            <details>
+                <summary>Does the trading card become an employee badge?</summary>
+                <p>
+                    Yes, subject to employer approval and identity
+                    verification. The card can become the employee's
+                    skills badge after onboarding.
+                </p>
+            </details>
+
+            <details>
+                <summary>What happens when an employee levels up?</summary>
+                <p>
+                    The employee's approved digital record is updated.
+                    Under the employer's badge program, a replacement
+                    physical badge is produced featuring the new
+                    score and level.
+                </p>
+            </details>
+
+            <details>
+                <summary>Does a high score guarantee employment?</summary>
+                <p>
+                    No. Employers retain responsibility for interviews,
+                    job-related hiring decisions, training and
+                    required certifications.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can this replace forklift certification?</summary>
+                <p>
+                    No. Warehouse Jobz simulation scores do not
+                    replace required hands-on training and evaluation.
+                </p>
+            </details>
+
+            <details>
+                <summary>What if an applicant cannot play the game?</summary>
+                <p>
+                    Employers should provide reasonable accommodations,
+                    access to compatible devices or equivalent
+                    accessible job-related assessments.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can staffing agencies book multiple events?</summary>
+                <p>
+                    Yes. Enterprise partnerships can be scoped
+                    for recurring job fairs, multiple facilities
+                    and ongoing employee badge programs.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+
+<section class="section contact-section" id="book">
+    <div class="container contact-grid">
+
+        <div>
+
+            <div class="eyebrow">
+                Bring Warehouse Jobz To Your Facility
+            </div>
+
+            <h2>
+                Your Next<br>
+                <span class="yellow">Job Fair</span><br>
+                <span class="gradient">Starts Here.</span>
+            </h2>
+
+            <p>
+                Stop spending valuable recruiting time screening
+                applicants from scratch. Bring an interactive
+                skills-first recruiting experience to your next
+                warehouse job fair.
+            </p>
+
+            <div class="buttons">
+                <a href="https://warehousejobz.com/#game"
+                   class="btn btn-secondary">
+                    ▶ Try the Game Free
+                </a>
+            </div>
+
+            <p style="margin-top:25px">
+                Enterprise inquiries:<br>
+                <a class="yellow"
+                   href="mailto:warehousejobz@icloud.com">
+                    warehousejobz@icloud.com
+                </a>
+            </p>
+
+        </div>
+
+        <form id="bookingForm" class="contact-form">
+
+            <h3>Request a Warehouse Job Fair</h3>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="name">Full Name</label>
+                    <input id="name"
+                           name="name"
+                           autocomplete="name"
+                           placeholder="Your name"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="company">Company</label>
+                    <input id="company"
+                           name="company"
+                           autocomplete="organization"
+                           placeholder="Company name"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Work Email</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           autocomplete="email"
+                           placeholder="you@company.com"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="location">Event Location</label>
+                    <input id="location"
+                           name="location"
+                           placeholder="City, State"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="package">Package</label>
+                    <select name="package" id="package">
+                        <option value="Company Job Fair">
+                            Company Job Fair — $4,995
+                        </option>
+                        <option value="Enterprise Partnership">
+                            Enterprise Partnership
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="attendees">Expected Candidates</label>
+                    <select id="attendees" name="attendees">
+                        <option>Under 100</option>
+                        <option>100–250</option>
+                        <option selected>250–500</option>
+                        <option>500+</option>
+                        <option>Not Sure Yet</option>
+                    </select>
+                </div>
+
+                <div class="form-field full">
+                    <label for="date">Preferred Event Date</label>
+                    <input type="date" id="date" name="date">
+                </div>
+
+                <div class="form-field full">
+                    <label for="message">Hiring Goals & Event Details</label>
+                    <textarea id="message"
+                              name="message"
+                              placeholder="How many employees are you hiring? Which warehouse departments?"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-block">
+                Open Email Inquiry
+            </button>
+
+            <p class="form-note">
+                Opens a prefilled email draft in your email app.
+                Review the draft before sending.
+            </p>
+
+            <p id="formStatus"
+               class="green"
+               style="font-size:13px;margin-top:10px"
+               aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <a href="https://warehousejobz.com/" class="logo">
+                    WAREHOUSE
+                    <strong>JOBZ</strong>
+                    <small>THE SIMULATOR</small>
+                </a>
+
+                <p>
+                    Clock in. Level up. Get discovered.
+                    Warehouse simulation gaming with
+                    real-world career opportunities.
+                </p>
+            </div>
+
+            <div>
+                <h4>The Game</h4>
+
+                <div class="footer-links">
+                    <a href="https://warehousejobz.com/#game">Play Free</a>
+                    <a href="https://warehousejobz.com/#departments">Game Modes</a>
+                    <a href="https://warehousejobz.com/leaderboard#game">Leaderboard</a>
+                    <a href="https://warehousejobz.com/?dashboard=candidate#game">My Career</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Recruitment</h4>
+
+                <div class="footer-links">
+                    <a href="#how-it-works">Warehouse Job Fairs</a>
+                    <a href="https://warehousejobz.com/warehouse-badges/">Employee Badges</a>
+                    <a href="https://warehousejobz.com/?dashboard=recruiter#game">Employer Dashboard</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#book">Contact Sales</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="copyrightYear">2027</span> Warehouse Jobz.
+            All rights reserved.
+
+            <p style="margin-top:7px">
+                Simulation scores do not constitute professional
+                certification or guarantee employment.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+(function () {
+
+    "use strict";
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navigation = document.getElementById("navigation");
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navigation.classList.toggle("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    });
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navigation.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    // INTERACTIVE EMPLOYEE BADGE
+
+    const levels = [
+
+        {
+            name: "Level 01 — Rookie",
+            score: "2,450",
+            accuracy: "82%",
+            missions: "3",
+            status: "Level 01 Badge",
+            color: "#acb4c4",
+            rgb: "172,180,196"
+        },
+
+        {
+            name: "Level 02 — Shift Ready",
+            score: "8,450",
+            accuracy: "96%",
+            missions: "12",
+            status: "Level 02 Badge",
+            color: "#ffda31",
+            rgb: "255,218,49"
+        },
+
+        {
+            name: "Level 03 — Warehouse Legend",
+            score: "12,800",
+            accuracy: "99%",
+            missions: "24",
+            status: "Level 03 Badge",
+            color: "#38e68b",
+            rgb: "56,230,139"
+        }
+
+    ];
+
+    const levelButtons = document.querySelectorAll(".level-btn");
+    const badge = document.getElementById("interactiveBadge");
+
+    levelButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const level = levels[Number(button.dataset.level)];
+
+            if (!level) return;
+
+            badge.style.setProperty("--accent", level.color);
+            badge.style.setProperty("--accent-rgb", level.rgb);
+
+            document.getElementById("badgeLevel").textContent =
+                level.name;
+
+            document.getElementById("badgeScore").textContent =
+                level.score;
+
+            document.getElementById("badgeAccuracy").textContent =
+                level.accuracy;
+
+            document.getElementById("badgeMissions").textContent =
+                level.missions;
+
+            document.getElementById("badgeStatus").textContent =
+                level.status;
+
+            document.getElementById("badgeMessage").textContent =
+                "Preview: " + level.name +
+                " | Score: " + level.score +
+                " | Illustrative badge.";
+
+            levelButtons.forEach(function (item) {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+        });
+
+    });
+
+    // COST-PER-HIRE CALCULATOR
+
+    const eventPrice = 4995;
+
+    const hires = document.getElementById("hires");
+
+    const applicants = document.getElementById("applicants");
+
+    const currency = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+    });
+
+    function updateCalculator() {
+
+        const totalHires = Number(hires.value);
+
+        const totalApplicants = Number(applicants.value);
+
+        document.getElementById("hiresValue").textContent =
+            totalHires;
+
+        document.getElementById("applicantValue").textContent =
+            totalApplicants;
+
+        document.getElementById("costPerHire").textContent =
+            currency.format(eventPrice / totalHires);
+
+        document.getElementById("costPerApplicant").textContent =
+            currency.format(eventPrice / totalApplicants);
+
+    }
+
+    hires.addEventListener("input", updateCalculator);
+
+    applicants.addEventListener("input", updateCalculator);
+
+    updateCalculator();
+
+    // SELECT PRICING PACKAGE
+
+    document.querySelectorAll(".booking").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            document.getElementById("package").value =
+                link.dataset.package;
+
+        });
+
+    });
+
+    // EMPLOYER EMAIL INQUIRY FORM
+
+    document.getElementById("bookingForm")
+        .addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const data = new FormData(event.target);
+
+            const subject =
+                "Warehouse Jobz Job Fair Inquiry — " +
+                data.get("company");
+
+            const body = [
+                "Hello Warehouse Jobz,",
+                "",
+                "I would like to discuss booking a warehouse job fair.",
+                "",
+                "Name: " + data.get("name"),
+                "Company: " + data.get("company"),
+                "Email: " + data.get("email"),
+                "Event Location: " + data.get("location"),
+                "Package: " + data.get("package"),
+                "Expected Candidates: " + data.get("attendees"),
+                "Preferred Date: " + data.get("date"),
+                "",
+                "Hiring Goals:",
+                data.get("message")
+            ].join("\n");
+
+            document.getElementById("formStatus").textContent =
+                "Your email draft is ready. Review it in your email app.";
+
+            window.location.href =
+                "mailto:warehousejobz@icloud.com" +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+        });
+
+    // AUTOMATIC COPYRIGHT YEAR
+
+    document.getElementById("copyrightYear").textContent =
+        new Date().getFullYear();
+
+})();
+</script>
+
+</body>
+</html>
