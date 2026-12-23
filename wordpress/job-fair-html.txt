@@ -290,7 +290,7 @@ h3 {
             rgba(11,11,18,.98),
             rgba(11,11,18,.82),
             rgba(11,11,18,.65)),
-        url('/assets/jobfair-hero.webp'),
+        url('/images/warehouse-hero.webp'),
         linear-gradient(135deg,#171725,#292039);
     background-size: cover;
     background-position: center;

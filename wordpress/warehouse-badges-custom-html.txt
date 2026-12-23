@@ -341,7 +341,7 @@ Use the SEO plugin for title, description, canonical and social image. Unfiltere
 <a class="skip" href="#wj-badge-badge-main">Skip to badge service</a>
 <header class="head"><div class="wrap nav-wrap">
 <a class="logo" href="/" aria-label="Warehouse Jobz simulator home">WAREHOUSE<b>JOBZ</b><small>WORKFORCE ID</small></a>
-<nav id="wj-badge-badge-nav" class="nav" aria-label="Badge service navigation"><a href="/">Simulator</a><a href="#wj-badge-departments">Department IDs</a><a href="#wj-badge-styles">Badge styles</a><a href="#wj-badge-packages">Pricing</a><a href="#wj-badge-express">Express delivery</a></nav>
+<nav id="wj-badge-badge-nav" class="nav" aria-label="Badge service navigation"><a href="/">Simulator</a><a href="/job-fair/">Job Fairs</a><a href="#wj-badge-departments">Department IDs</a><a href="#wj-badge-styles">Badge styles</a><a href="#wj-badge-packages">Pricing</a><a href="#wj-badge-express">Express delivery</a></nav>
 <a href="#wj-badge-quote" class="btn">Get a quote <span aria-hidden="true">›</span></a>
 <button type="button" class="menu" aria-label="Open menu" aria-controls="wj-badge-badge-nav" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
